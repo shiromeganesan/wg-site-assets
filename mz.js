@@ -4,6 +4,9 @@
  * 中身は記事ページの head にあった11本のスクリプトを、同じ順番で並べたもの（2026-12-01）。
  * 1本が失敗しても残りが動くよう、それぞれ try で包んでいる。
  */
+/* ---- wg-mzcss-preload ---- */
+try{document.write('<link rel="preload" as="style" href="https://shiromeganesan.github.io/wg-site-assets/mz.css">')}catch(e){}
+
 
 /* ---- wg-ep-hash ---- */
 try{
@@ -176,3 +179,8 @@ var c=rd();if(c){add(c.m);draw(c.r);show()}else{ol.classList.add("wg-rkwait");se
 fetch(EX).then(function(r){return r.json()}).then(function(j){if(!j||!j.rank)return;wr(j.rank,j.map);if(!c&&ol.classList.contains("wg-rkwait")){add(j.map);draw(j.rank)}}).catch(function(){}).then(show,show)}
 function fit(){var s=document.querySelector(".mz-rail .mz-stk");if(!s)return;var t=Math.min(130,innerHeight-s.offsetHeight-16);s.style.top=t+"px"}window.addEventListener("resize",fit);window.addEventListener("load",function(){fit();setTimeout(fit,1500)});if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",run);else run()})();
 }catch(e){try{console.warn("[mz] wg-railrank",e)}catch(_){}}
+/* ---- wg-epsize ---- */
+try{
+/* epsize: consultant role lines in .mz-ep/.mz-cmt break only at phrase boundaries (20261201) */
+(function(){function f(){document.querySelectorAll('.wgmz .mz-ep div:has(>img.mz-av) p,.wgmz .mz-cmt div:has(>img.mz-av) p').forEach(function(p){if(!/font-size: ?13px/.test(p.getAttribute('style')||''))return;p.style.setProperty('word-break','keep-all','important');p.style.setProperty('overflow-wrap','anywhere','important')})}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',f);else f();setTimeout(f,2500);setTimeout(f,4500)})();
+}catch(e){try{console.warn("[mz] wg-epsize",e)}catch(_){}}

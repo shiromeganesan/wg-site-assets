@@ -7,3 +7,8 @@
 jsDelivr 経由で配信しています：`https://cdn.jsdelivr.net/gh/shiromeganesan/wg-site-assets@main/mz.js`
 
 個人情報・社内データ・認証情報は置きません。
+
+## mz.css（2026-12-01追加）
+- キャリアマガジン記事の見た目（書体・右カラム・ボタンなど）をまとめたCSS。各記事の本文内にあった style を1つにまとめたもの。
+- 配信は GitHub Pages（https://shiromeganesan.github.io/wg-site-assets/mz.css、ブラウザの保存は10分）。記事側は本文の `<style id="mz-css">@import url(...)</style>` で読み込む。
+- 直すときはこのファイルを編集して Commit するだけ（10分ほどで全記事に反映）。
