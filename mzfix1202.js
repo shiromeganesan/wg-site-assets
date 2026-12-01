@@ -31,7 +31,12 @@ var C={
  ['半数の人が420万〜520万円に収まります','ボリュームゾーン（中央50%の範囲）は420万〜520万円です'],
  ['@cell:9割','90.9%'],['@cell:6割弱','56.2%'],['@cell:6割強','66.2%']],
 'marketer-market-value':[
- ['年収が上がった人は約6割','年収が上がった人は64.2%']]
+ ['年収が上がった人は約6割','年収が上がった人は64.2%']],
+'ad-ops-ai-future':[
+ ['AIや自動化に触れている求人は約2割ありましたが、必須条件にまで入れている求人はまだ1割未満でした','AIや自動化に触れている求人は22.7%ありましたが、必須条件にまで入れている求人はまだ3.9%でした'],
+ ['AIに触れる求人は約2割','AIに触れる求人は22.7%'],
+ ['必須条件に入れている求人は、全体の1割未満です','必須条件に入れている求人は、全体の3.9%です']
+]
 };
 var list=C[slug];if(!list)return 'no config';
 function rep(root,from,to){var tw=d.createTreeWalker(root,NodeFilter.SHOW_TEXT),t,ns=[],full='',map=[];while(t=tw.nextNode()){if(t.parentNode&&/^(SCRIPT|STYLE)$/.test(t.parentNode.nodeName))continue;for(var i=0;i<t.data.length;i++){var ch=t.data[i];if(ch==='⁠'||ch==='​')continue;map.push([ns.length,i]);full+=ch}ns.push(t)}
