@@ -193,9 +193,9 @@ try{
 /* h1phr: article titles break only at phrase boundaries; a short tail after the last "、" moves as one unit (20261201) */
 (function(){var K=/[一-鿿々゠-ヿA-Za-z0-9０-９Ａ-ｚ]/,H=/^[぀-ゟー]+$/,PU=/^[、。，．？！」』）】・…\s⁠​]+$/,D=/[0-9０-９]$/;
 function bounds(s){var segs;try{segs=Array.from(new Intl.Segmenter('ja',{granularity:'word'}).segment(s)).map(function(x){return x.segment})}catch(e){return null}
-var ph=[],cur='';segs.forEach(function(w){if(!cur){cur=w;return}var last=cur.slice(-1),first=w.charAt(0),attach=false;
+var ph=[],cur='';segs.forEach(function(w,wi){if(!cur){cur=w;return}var last=cur.slice(-1),first=w.charAt(0),attach=false;
 if(PU.test(w)||H.test(w))attach=true;else if(/^[「『（【]/.test(last))attach=true;else if(D.test(cur)&&K.test(first))attach=true;
-else if(K.test(last)&&K.test(first))attach=true;else if(w.length===1&&/[一-鿿]/.test(w))attach=true;
+else if(K.test(last)&&K.test(first))attach=true;else if(w.length===1&&/[一-鿿]/.test(w)&&!(segs[wi+1]&&/^[ぁ-ゟ]/.test(segs[wi+1])))attach=true;
 if(attach)cur+=w;else{ph.push(cur);cur=w}});if(cur)ph.push(cur);if(ph.length>1&&ph[ph.length-1].replace(/[、。，．？！」』）】・…\s\u2060\u200b]/g,'').length<=2){var lp=ph.pop();ph[ph.length-1]+=lp}
 var b=[],p=0;ph.forEach(function(x,i){p+=x.length;if(i<ph.length-1)b.push(p)});
 var body=s.replace(/[？！。\s⁠]+$/,''),ci=body.lastIndexOf('、');if(ci>=0){var tl=body.length-ci-1;if(tl>=2&&tl<=10)b=b.filter(function(x){return x<=ci+1})}
@@ -208,7 +208,7 @@ while(n=tw.nextNode()){if(n.nodeType===1&&n.tagName==='BR')groups.push([]);else 
 groups.forEach(function(ns){var s=ns.map(function(x){return x.nodeValue}).join('');if(!s.replace(/\s/g,''))return;var b=bounds(s);if(!b)return;
 var pos=0;ns.forEach(function(x){var len=x.nodeValue.length,cuts=b.filter(function(c){return c>pos&&c<pos+len}).map(function(c){return c-pos}).reverse();
 cuts.forEach(function(c){var r=x.splitText(c);var w=document.createElement('wbr');w.className='mzh';r.parentNode.insertBefore(w,r)});pos+=len})});
-var tw2=document.createTreeWalker(h,NodeFilter.SHOW_TEXT),t2;while(t2=tw2.nextNode()){if(/\u30fb(?=[^\u2060])/.test(t2.nodeValue))t2.nodeValue=t2.nodeValue.replace(/\u30fb(?=[^\u2060])/g,'\u30fb\u2060')}
+var tw2=document.createTreeWalker(h,NodeFilter.SHOW_TEXT),t2;while(t2=tw2.nextNode()){if(/[\u30fb\u300d\u300f\uff09](?=[^\u2060])/.test(t2.nodeValue))t2.nodeValue=t2.nodeValue.replace(/([\u30fb\u300d\u300f\uff09])(?=[^\u2060])/g,'$1\u2060')}
 [h].concat(Array.prototype.slice.call(h.querySelectorAll('*'))).forEach(function(e){e.style.setProperty('word-break','keep-all','important');e.style.setProperty('overflow-wrap','break-word','important');e.style.setProperty('white-space','normal','important');if(e!==h&&!/^(BR|WBR)$/.test(e.tagName)&&!e.classList.contains('mz-h1sub'))e.style.setProperty('display','inline','important')});h.setAttribute('data-ph','1')}
 function run(){document.querySelectorAll('.wgmz h1.mz-title').forEach(function(h){try{h.removeAttribute('data-ph');fix(h)}catch(e){}})}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();setTimeout(run,2500);setTimeout(run,4500)})();
