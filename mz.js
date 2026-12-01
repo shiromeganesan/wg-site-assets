@@ -188,3 +188,27 @@ try{
 try{
 /* tdshort: short table cells keep phrase units (wgob) together (20261201) */
 (function(){function f(){document.querySelectorAll('.wgmz td').forEach(function(td){var t=td.textContent.replace(/[\u2060\u200b\s]/g,'');if(t.length<=16)td.classList.add('mz-tdshort')})}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',f);else f();setTimeout(f,2500)})();}catch(e){try{console.warn("[mz] wg-tdshort",e)}catch(_){}}
+/* ---- wg-h1phr ---- */
+try{
+/* h1phr: article titles break only at phrase boundaries; a short tail after the last "、" moves as one unit (20261201) */
+(function(){var K=/[一-鿿々゠-ヿA-Za-z0-9０-９Ａ-ｚ]/,H=/^[぀-ゟー]+$/,PU=/^[、。，．？！」』）】・…\s⁠​]+$/,D=/[0-9０-９]$/;
+function bounds(s){var segs;try{segs=Array.from(new Intl.Segmenter('ja',{granularity:'word'}).segment(s)).map(function(x){return x.segment})}catch(e){return null}
+var ph=[],cur='';segs.forEach(function(w){if(!cur){cur=w;return}var last=cur.slice(-1),first=w.charAt(0),attach=false;
+if(PU.test(w)||H.test(w))attach=true;else if(/^[「『（【]/.test(last))attach=true;else if(D.test(cur)&&K.test(first))attach=true;
+else if(K.test(last)&&K.test(first))attach=true;else if(w.length===1&&/[一-鿿]/.test(w))attach=true;
+if(attach)cur+=w;else{ph.push(cur);cur=w}});if(cur)ph.push(cur);
+var b=[],p=0;ph.forEach(function(x,i){p+=x.length;if(i<ph.length-1)b.push(p)});
+var body=s.replace(/[？！。\s⁠]+$/,''),ci=body.lastIndexOf('、');if(ci>=0){var tl=body.length-ci-1;if(tl>=2&&tl<=10)b=b.filter(function(x){return x<=ci+1})}
+return b}
+function fix(h){if(h.getAttribute('data-ph')==='1')return;
+h.querySelectorAll('.mz-tail').forEach(function(t){while(t.firstChild)t.parentNode.insertBefore(t.firstChild,t);t.parentNode.removeChild(t)});
+h.querySelectorAll('wbr').forEach(function(w){w.parentNode.removeChild(w)});h.normalize();
+var tw=document.createTreeWalker(h,NodeFilter.SHOW_TEXT|NodeFilter.SHOW_ELEMENT),n,groups=[[]];
+while(n=tw.nextNode()){if(n.nodeType===1&&n.tagName==='BR')groups.push([]);else if(n.nodeType===3)groups[groups.length-1].push(n)}
+groups.forEach(function(ns){var s=ns.map(function(x){return x.nodeValue}).join('');if(!s.replace(/\s/g,''))return;var b=bounds(s);if(!b)return;
+var pos=0;ns.forEach(function(x){var len=x.nodeValue.length,cuts=b.filter(function(c){return c>pos&&c<pos+len}).map(function(c){return c-pos}).reverse();
+cuts.forEach(function(c){var r=x.splitText(c);var w=document.createElement('wbr');w.className='mzh';r.parentNode.insertBefore(w,r)});pos+=len})});
+h.setAttribute('data-ph','1')}
+function run(){document.querySelectorAll('.wgmz h1.mz-title').forEach(function(h){try{h.removeAttribute('data-ph');fix(h)}catch(e){}})}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();setTimeout(run,2500);setTimeout(run,4500)})();
+}catch(e){try{console.warn("[mz] wg-h1phr",e)}catch(_){}}
