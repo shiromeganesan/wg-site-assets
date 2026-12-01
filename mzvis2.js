@@ -26,6 +26,10 @@ tws.forEach(function(tw,ti){var tb=tw.querySelector('table');if(!tb)return;
   var L1=R.map(function(r){return r[0]}).filter(Boolean),L2=R.map(function(r){return r[1]}).filter(Boolean);
   html='<div class="mz-vs mz-vs2"><p class="mz-vt">AIに移った作業と、人が決めること</p><div class="mz-vsg"><div class="mz-vsc"><p class="mz-vsh">'+E(H[0])+'</p><ul>'+L1.map(function(x){return '<li>'+E(x)+'</li>'}).join('')+'</ul></div><div class="mz-vsc b"><p class="mz-vsh b">'+E(H[1])+'</p><ul>'+L2.map(function(x){return '<li>'+E(x)+'</li>'}).join('')+'</ul></div></div></div>';
  }
+ var CT={'原因':'「やめとけ」の原因と、転職で解決しやすいか','状態':'今の状態ごとの目安','見送りの理由':'見送りの理由と、準備でできること','型':'話し方の2つの型','書けないもの':'書けないものと、代わりに書くもの','社内での言い方':'社内の言い方を、社外で伝わる言い方に'};
+ if(!html&&CT[h0]&&R.length>=2&&R.length<=6){var cls=R.length===2?'mz-trio mz-trio-2':R.length===4?'mz-trio mz-trio-4':R.length>=5?'mz-trio mz-trio-6':'mz-trio';
+  html='<div class="'+cls+'"><p class="mz-vt">'+E(CT[h0])+'</p><div class="mz-trw">'+R.map(function(r,i){var b='';for(var k=1;k<r.length;k++)if(r[k])b+=(b?'<br>':'')+'<b>'+E(H[k])+'</b>：'+E(r[k]);return '<div class="mz-trc"><p class="mz-trn">'+(i+1)+'</p><p class="mz-trh">'+E(r[0])+'</p><p class="mz-trb">'+b+'</p></div>'}).join('')+'</div></div>'}
+ if(!html&&h0==='ブロック'&&R.length>=2){html='<div class="mz-flow"><p class="mz-vt">職務経歴書の組み立て</p><div class="mz-flw">'+R.map(function(r,i){var extra='';for(var k=2;k<r.length;k++)if(r[k])extra+='<br>'+E(H[k])+'：'+E(r[k]);return '<div class="mz-flc'+(i===R.length-1?' hl':'')+'"><p class="mz-flh">'+E(r[0])+'</p><p class="mz-flb">'+E(r[1]||'')+extra+'</p></div>'}).join('')+'</div></div>'}
  if(!html)return;
  var tmp=d.createElement('div');tmp.innerHTML=html;var el=tmp.firstElementChild;el.setAttribute('data-vis',key);wrap(tw,el);log.push(ti+':'+el.className);
 });
