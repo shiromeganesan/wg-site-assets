@@ -210,3 +210,5 @@ groups.forEach(function(ns){var s=ns.map(function(x){return x.nodeValue}).join('
 function run(){document.querySelectorAll('.wgmz h1.mz-title').forEach(function(h){try{h.removeAttribute('data-ph');fix(h)}catch(e){}})}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();setTimeout(run,2500);setTimeout(run,4500)})();
 }catch(e){try{console.warn("[mz] wg-h1phr",e)}catch(_){}}
+
+try{(function(){function run(){document.querySelectorAll('article.wgmz > ol > li').forEach(function(li){if(li.getAttribute('data-stl'))return;li.setAttribute('data-stl','1');var f=li.firstChild;if(!f||f.nodeType!==3)return;var t=f.data.replace(/^\s+/,'');var i=t.indexOf('：');if(i<1||i>14)return;var b=document.createElement('b');b.className='mz-stl';b.textContent=t.slice(0,i).replace(/[⁠​]/g,'');f.data=t.slice(i+1);li.insertBefore(b,f)})}if(document.readyState!=='loading')run();else document.addEventListener('DOMContentLoaded',run);setTimeout(run,1500)})()}catch(e){}
