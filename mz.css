@@ -190,3 +190,9 @@ html body .wgmz .mz-share .mz-lt button,html body .wgmz .mz-share .mz-lt button.
 html body .wgmz:not(#zz0):not(#zz1):not(#zz2) :is(.mz-ep,.mz-cmt) div:has(>img.mz-av) p:is([style*="font-size:13px"],[style*="font-size: 13px"]){font-size:13px!important;line-height:1.6!important;color:#4a5566!important;word-break:keep-all!important;overflow-wrap:anywhere!important}
 html body .wgmz:not(#zz0):not(#zz1):not(#zz2) :is(.mz-ep,.mz-cmt) div:has(>img.mz-av) p:is([style*="font-size:13px"],[style*="font-size: 13px"]) wbr{display:inline!important}
 @media(max-width:374px){html body .wgmz:not(#zz0):not(#zz1):not(#zz2) :is(.mz-ep,.mz-cmt) img.mz-av{width:48px!important;height:48px!important;min-width:48px!important}html body .wgmz:not(#zz0):not(#zz1):not(#zz2) :is(.mz-ep,.mz-cmt) div:has(>img.mz-av){gap:12px!important}html body .wgmz:not(#zz0):not(#zz1):not(#zz2) :is(.mz-ep,.mz-cmt) div:has(>img.mz-av) p:is([style*="font-size:13px"],[style*="font-size: 13px"]){font-size:12px!important}}
+
+/* tdlabel 20261201: short table cells (mzph) break only at phrase marks; longer cells flow to the line end */
+html body .wgmz:not(#zz0):not(#zz1):not(#zz2):not(#zz3):not(#zz4) :is(td,th).mzph{word-break:keep-all!important;overflow-wrap:break-word!important;text-wrap:wrap!important}
+html body .wgmz:not(#zz0):not(#zz1):not(#zz2):not(#zz3):not(#zz4) :is(td,th).mzph wbr{display:inline!important}
+html body .wgmz:not(#zz0):not(#zz1):not(#zz2):not(#zz3):not(#zz4) td.mz-tdshort .wgob{display:inline-block!important;white-space:nowrap!important;max-width:100%}
+html body .wgmz:not(#zz0):not(#zz1):not(#zz2):not(#zz3):not(#zz4) td{text-wrap:wrap!important}

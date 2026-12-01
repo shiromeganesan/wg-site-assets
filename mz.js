@@ -184,3 +184,7 @@ try{
 /* epsize: consultant role lines in .mz-ep/.mz-cmt break only at phrase boundaries (20261201) */
 (function(){function f(){document.querySelectorAll('.wgmz .mz-ep div:has(>img.mz-av) p,.wgmz .mz-cmt div:has(>img.mz-av) p').forEach(function(p){if(!/font-size: ?13px/.test(p.getAttribute('style')||''))return;p.style.setProperty('word-break','keep-all','important');p.style.setProperty('overflow-wrap','anywhere','important')})}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',f);else f();setTimeout(f,2500);setTimeout(f,4500)})();
 }catch(e){try{console.warn("[mz] wg-epsize",e)}catch(_){}}
+/* ---- wg-tdshort ---- */
+try{
+/* tdshort: short table cells keep phrase units (wgob) together (20261201) */
+(function(){function f(){document.querySelectorAll('.wgmz td').forEach(function(td){var t=td.textContent.replace(/[\u2060\u200b\s]/g,'');if(t.length<=16)td.classList.add('mz-tdshort')})}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',f);else f();setTimeout(f,2500)})();}catch(e){try{console.warn("[mz] wg-tdshort",e)}catch(_){}}
