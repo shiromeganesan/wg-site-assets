@@ -196,7 +196,7 @@ function bounds(s){var segs;try{segs=Array.from(new Intl.Segmenter('ja',{granula
 var ph=[],cur='';segs.forEach(function(w){if(!cur){cur=w;return}var last=cur.slice(-1),first=w.charAt(0),attach=false;
 if(PU.test(w)||H.test(w))attach=true;else if(/^[「『（【]/.test(last))attach=true;else if(D.test(cur)&&K.test(first))attach=true;
 else if(K.test(last)&&K.test(first))attach=true;else if(w.length===1&&/[一-鿿]/.test(w))attach=true;
-if(attach)cur+=w;else{ph.push(cur);cur=w}});if(cur)ph.push(cur);
+if(attach)cur+=w;else{ph.push(cur);cur=w}});if(cur)ph.push(cur);if(ph.length>1&&ph[ph.length-1].replace(/[、。，．？！」』）】・…\s\u2060\u200b]/g,'').length<=2){var lp=ph.pop();ph[ph.length-1]+=lp}
 var b=[],p=0;ph.forEach(function(x,i){p+=x.length;if(i<ph.length-1)b.push(p)});
 var body=s.replace(/[？！。\s⁠]+$/,''),ci=body.lastIndexOf('、');if(ci>=0){var tl=body.length-ci-1;if(tl>=2&&tl<=10)b=b.filter(function(x){return x<=ci+1})}
 return b}
