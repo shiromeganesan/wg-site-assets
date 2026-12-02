@@ -253,3 +253,7 @@ html body .wgmz:not(#zy0):not(#zy1):not(#zy2):not(#zy3):not(#zy4) br.phx{display
 
 /* 1203 persona grid: never wider than the column (iPhone SE overflow fix) */
 html body .wgmz:not(#zz0):not(#zz1):not(#zz2) .mz-persona{grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr))!important}
+
+/* h1 stable 1203 */html body .wgmz:not(#zt0):not(#zt1):not(#zt2):not(#zt3):not(#zt4):not(#zt5):not(#zt6) h1.mz-title,html body .wgmz:not(#zt0):not(#zt1):not(#zt2):not(#zt3):not(#zt4):not(#zt5):not(#zt6) h1.mz-title *{word-break:keep-all!important;overflow-wrap:break-word!important;line-break:strict!important}html body .wgmz:not(#zt0):not(#zt1):not(#zt2):not(#zt3):not(#zt4):not(#zt5):not(#zt6) h1.mz-title wbr.mzh{display:inline!important}html body .wgmz:not(#zt0):not(#zt1):not(#zt2):not(#zt3):not(#zt4):not(#zt5):not(#zt6) h1.mz-title :is(.wgob,mz-k,.mz-kin,.mz-tail,[data-brk]){display:inline!important;white-space:normal!important}
+
+@media(max-width:340px){html body .wgmz:not(#zt0):not(#zt1):not(#zt2):not(#zt3):not(#zt4):not(#zt5):not(#zt6) h1.mz-title{font-size:20px!important}}
