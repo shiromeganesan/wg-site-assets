@@ -7,6 +7,7 @@
       var li=d.createElement('li');li.innerHTML='<a href="https://whiteglasses.co.jp/magazine/marketer-generalist/">マーケター（全般）</a>';ul.insertBefore(li,ul.firstElementChild);out.push('zk+');
     }
     ul.querySelectorAll('a[href*="/magazine/inhouse-marketer/"]').forEach(function(a){if(a.textContent.trim()!=='事業会社のマーケター'){a.textContent='事業会社のマーケター';out.push('zkinh');}});
+    ul.querySelectorAll('a').forEach(function(a){var t=a.textContent.trim();if(t==='SEO・コンテンツ'){a.textContent='SEO・コンテンツマーケティング';out.push('seo');}if(t==='CRM・MA'){a.textContent='CRMマーケティング';out.push('crm');}});
   });
   // cur mark on own page
   var can=(d.querySelector('link[rel=canonical]')||{}).href||location.href;
