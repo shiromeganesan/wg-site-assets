@@ -228,3 +228,7 @@ function go(){try{strip()}catch(e){}}
 if(document.readyState!=='loading')go();else document.addEventListener('DOMContentLoaded',go);
 window.addEventListener('load',function(){go();setTimeout(go,500);setTimeout(go,1700);setTimeout(go,3000);setTimeout(go,5000)});
 }catch(e){try{console.warn('[mz] flow',e)}catch(_){}}})();
+
+/* kpi number+unit 1202 */
+(function(){function run(){try{document.querySelectorAll('.mz-kpin').forEach(function(p){if(p.getAttribute('data-nw'))return;p.setAttribute('data-nw','1');[].slice.call(p.querySelectorAll('small')).forEach(function(sm){var t=sm.previousSibling;if(!t||t.nodeType!==3)return;var m=t.nodeValue.match(/^([\s\S]*?)([0-9][0-9,.]*)$/);if(!m)return;var w=document.createElement('span');w.className='mz-nw';w.style.whiteSpace='nowrap';t.nodeValue=m[1];w.appendChild(document.createTextNode(m[2]));sm.parentNode.insertBefore(w,sm);w.appendChild(sm)})});var L=[['求人の年収（下限と上限の中央値）','求人に書かれた年収（下限の中央値〜上限の中央値）'],['求人に書かれた年収の幅（下限と上限の中央値）','求人に書かれた年収の幅（下限の中央値〜上限の中央値）']];var a=document.querySelector('article.wgmz');if(!a)return;var tw=document.createTreeWalker(a,NodeFilter.SHOW_TEXT);var n;while(n=tw.nextNode()){L.forEach(function(r){if(n.nodeValue.indexOf(r[0])>=0)n.nodeValue=n.nodeValue.split(r[0]).join(r[1])})}}catch(e){}}
+if(document.readyState!=='loading')run();else document.addEventListener('DOMContentLoaded',run);setTimeout(run,1500)})();
