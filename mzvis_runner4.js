@@ -1,0 +1,10 @@
+(async function(slug,doc){var d=doc;if(!d){d=[...document.querySelectorAll('iframe')].map(function(f){try{return f.contentDocument}catch(e){return null}}).find(function(x){return x&&x.querySelector('article.wgmz')})}
+if(!window.__mzv4){window.__mzv4=await (await fetch('https://raw.githubusercontent.com/shiromeganesan/wg-site-assets/main/mzvis_20261202c.json?c='+Date.now())).json()}
+var ops=window.__mzv4[slug]||[];var art=d.querySelector('article.wgmz');var N=function(s){return (s||'').replace(/[\s⁠​]/g,'')};var log=[];
+ops.forEach(function(o,i){var key=slug+'-r4-'+i;if(d.querySelector('[data-vis="'+key+'"]')){log.push(i+':exists');return}
+var p=[...art.querySelectorAll((o.where==='beforebegin_h3'||o.where==='afterh3')?'h3':'p')].find(function(x){return N(x.textContent).indexOf(N(o.find))>=0&&!x.closest('[data-vis]')});if(!p){log.push(i+':notfound');return}
+var tmp=d.createElement('div');tmp.innerHTML=o.html;var el=tmp.firstElementChild;el.setAttribute('data-vis',key);
+if(o.where==='ba'){var tw=p.nextElementSibling;while(tw&&!tw.matches('.mz-tw'))tw=tw.nextElementSibling;if(!tw){log.push(i+':notw');return}tw.parentNode.insertBefore(el,tw);var det=d.createElement('details');det.className='mz-numtbl';det.innerHTML='<summary>表で見る</summary>';tw.parentNode.insertBefore(det,tw);det.appendChild(tw)}
+else if(o.where==='beforebegin_h3')p.insertAdjacentElement('beforebegin',el);else if(o.where==='afterh3')p.insertAdjacentElement('afterend',el);else{p.insertAdjacentElement('afterend',el);if(o.wrapNext){var t2=el.nextElementSibling;while(t2&&!t2.matches('.mz-tw')&&!t2.matches('h2,h3'))t2=t2.nextElementSibling;if(t2&&t2.matches('.mz-tw')){var dt=d.createElement('details');dt.className='mz-numtbl';dt.innerHTML='<summary>\u8868\u3067\u898b\u308b</summary>';t2.parentNode.insertBefore(dt,t2);dt.appendChild(t2)}}}
+(o.hide||[]).forEach(function(h){var x=[...art.querySelectorAll('li,p')].find(function(y){return N(y.textContent).indexOf(N(h))===0&&!y.closest('[data-vis]')});if(!x)return;var c=x.tagName==='LI'?x.closest('ul,ol'):x;if(c&&!c.closest('[data-vis]'))c.remove()});
+log.push(i+':ok')});return slug+' '+log.join(',')})
