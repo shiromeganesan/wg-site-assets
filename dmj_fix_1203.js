@@ -18,13 +18,13 @@ if(tw){var tb=tw.querySelector('table');while(tw.firstChild&&tw.firstChild!==tb)
 // 2) group box redesign
 var grw=a.querySelector('.mz-grw');
 if(grw){var box=grw.parentElement;var fln=box.querySelector('.mz-fln');if(fln)fln.remove();
- var chip=function(n,t){return '<span class="mz-g2chip"><b>'+n+'</b>'+t+'</span>'};
- var html='<p class="mz-g2lab">ゼネラリスト（全般）</p><div class="mz-g2gen"><p class="mz-g2n"><span style="white-space:nowrap">41.9<small>%</small></span></p><div><p class="mz-g2t">① マーケター（全般）</p><p class="mz-g2s">職種名が「マーケター」「デジタルマーケター」「マーケティング担当」など。事業会社が中心</p></div></div>'+
- '<p class="mz-g2lab mz-g2lab2">スペシャリスト（専門）</p><div class="mz-g2cols">'+
- '<div class="mz-g2col"><p class="mz-g2ch">支援会社で多い</p>'+chip('②','アカウントプランナー・広告営業')+chip('③','広告運用')+chip('④','マーケティングコンサルタント')+'</div>'+
- '<div class="mz-g2col"><p class="mz-g2ch">事業会社で多い</p>'+chip('⑤','CRM・MA')+chip('⑥','グロース・プロダクトマーケティング')+chip('⑦','ブランドマネージャー')+chip('⑧','販促・プロモーション・宣伝')+'</div>'+
- '<div class="mz-g2col"><p class="mz-g2ch">どちらにもある</p>'+chip('⑨','SEO・コンテンツマーケティング')+chip('⑩','SNSマーケティング')+chip('⑪','データアナリスト・リサーチ')+'</div></div>'+
- '<p class="mz-g2foot">割合は求人に占める割合（2026年11月、編集部集計）</p>';
+ var chip=function(n,t){return '<span class="mz-g2chip" style="font-size:13.5px!important;line-height:1.5!important"><b style="font-weight:700!important;margin-right:5px">'+n+'</b>'+t+'</span>'};
+ var html='<p class="mz-g2lab" style="font-size:12.5px!important;color:#5b6b85!important;font-weight:700!important;letter-spacing:.08em;margin:0 0 8px!important">ゼネラリスト（全般）</p><div class="mz-g2gen"><p class="mz-g2n"><span style="white-space:nowrap!important;font-size:28px!important;font-weight:700!important;line-height:1!important;color:#fff!important">41.9<small style="font-size:14px!important">%</small></span></p><div><p class="mz-g2t" style="font-size:16.5px!important;font-weight:700!important;color:#fff!important;margin:0!important">① マーケター（全般）</p><p class="mz-g2s" style="font-size:13px!important;color:#D6E6F5!important;line-height:1.6!important;margin:2px 0 0!important">職種名が「マーケター」「デジタルマーケター」「マーケティング担当」など。事業会社が中心</p></div></div>'+
+ '<p class="mz-g2lab mz-g2lab2" style="font-size:12.5px!important;color:#5b6b85!important;font-weight:700!important;letter-spacing:.08em;margin:18px 0 8px!important">スペシャリスト（専門）</p><div class="mz-g2cols">'+
+ '<div class="mz-g2col"><p class="mz-g2ch" style="font-size:12.5px!important;color:#5b6b85!important;font-weight:700!important;margin:0 0 8px!important">支援会社で多い</p>'+chip('②','アカウントプランナー・広告営業')+chip('③','広告運用')+chip('④','マーケティングコンサルタント')+'</div>'+
+ '<div class="mz-g2col"><p class="mz-g2ch" style="font-size:12.5px!important;color:#5b6b85!important;font-weight:700!important;margin:0 0 8px!important">事業会社で多い</p>'+chip('⑤','CRM・MA')+chip('⑥','グロース・プロダクトマーケティング')+chip('⑦','ブランドマネージャー')+chip('⑧','販促・プロモーション・宣伝')+'</div>'+
+ '<div class="mz-g2col"><p class="mz-g2ch" style="font-size:12.5px!important;color:#5b6b85!important;font-weight:700!important;margin:0 0 8px!important">どちらにもある</p>'+chip('⑨','SEO・コンテンツマーケティング')+chip('⑩','SNSマーケティング')+chip('⑪','データアナリスト・リサーチ')+'</div></div>'+
+ '<p class="mz-g2foot" style="font-size:12px!important;color:#5b6b85!important;margin:10px 0 0!important">割合は求人に占める割合（2026年11月、編集部集計）</p>';
  var nw=doc.createElement('div');nw.className='mz-g2';nw.innerHTML=html;grw.replaceWith(nw);
  var css=doc.getElementById('mz-g2-css')||doc.createElement('style');css.id='mz-g2-css';
  css.textContent='html body article.wgmz .mz-g2{margin:6px 0 0}html body article.wgmz .mz-g2 p{margin:0!important;line-height:1.6!important}'+
