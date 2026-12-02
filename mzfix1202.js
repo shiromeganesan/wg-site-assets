@@ -36,7 +36,16 @@ var C={
  ['AIや自動化に触れている求人は約2割ありましたが、必須条件にまで入れている求人はまだ1割未満でした','AIや自動化に触れている求人は22.7%ありましたが、必須条件にまで入れている求人はまだ3.9%でした'],
  ['AIに触れる求人は約2割','AIに触れる求人は22.7%'],
  ['必須条件に入れている求人は、全体の1割未満です','必須条件に入れている求人は、全体の3.9%です']
+],
+'agency-to-inhouse':[
+ ['マーケター職に転職した人の約9割は','マーケター職に転職した人の85.7%は'],
+ ['約9割が年収を上げていました','85.7%が年収を上げていました'],
+ ['年収が上がった人は約6割でした','年収が上がった人は57.1%でした'],
+ ['上がった人は約6割でした','上がった人は57.1%でした'],
+ ['市場全体の割合を示すものではありません。割合は「約○割」で示しています。','市場全体の割合を示すものではありません。'],
+ ['@cell:約3割','35.7%'],['@cell:約1割','14.3%'],['@cell:約5割','50.0%']
 ]
+
 };
 var list=C[slug];if(!list)return 'no config';
 function rep(root,from,to){var tw=d.createTreeWalker(root,NodeFilter.SHOW_TEXT),t,ns=[],full='',map=[];while(t=tw.nextNode()){if(t.parentNode&&/^(SCRIPT|STYLE)$/.test(t.parentNode.nodeName))continue;for(var i=0;i<t.data.length;i++){var ch=t.data[i];if(ch==='⁠'||ch==='​')continue;map.push([ns.length,i]);full+=ch}ns.push(t)}
