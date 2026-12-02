@@ -1,6 +1,6 @@
 (function(doc){
 var a=doc.querySelector('article.wgmz');if(!a)return'noart';var log=[];
-var S='html body article.wgmz:not(#mz0):not(#mz1) ';
+var S='html body article.wgmz:not(#mz0):not(#mz1):not(#mz2):not(#mz3):not(#mz4):not(#mz5) ';
 var css=S+'.mz-rgtk>span{white-space:nowrap!important;word-break:keep-all!important}'+S+'.mz-rgtk>span:last-child{transform:translateX(-100%)!important}'+S+'.mz-rgtk>span:first-child{transform:none!important}'+
 S+'.mz-hbleg .mz-rgk{display:inline-block!important;margin:0 14px 4px 0!important}'+S+'.mz-hbleg .mz-rgk>i{display:inline-block!important;vertical-align:-1px!important;margin-right:6px!important}';
 var st=doc.getElementById('mz-rgfix');if(!st){st=doc.createElement('style');st.id='mz-rgfix';a.insertBefore(st,a.firstChild)}st.textContent=css;log.push('css');
