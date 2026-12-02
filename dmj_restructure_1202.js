@@ -2,6 +2,8 @@
 var a=doc.querySelector('article.wgmz');if(!a)return 'noart';
 if(a.getAttribute('data-r1202'))return 'already';
 var NEW='マーケター（全般）',log=[];
+function R(s,f,t){var re=new RegExp(f.split('').map(function(c){return c.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}).join('[\\u2060\\u200b]*'),'g');return s.replace(re,t);}
+
 var IH='https://whiteglasses.co.jp/magazine/inhouse-marketer/';
 function textNodes(root){var w=doc.createTreeWalker(root,NodeFilter.SHOW_TEXT),o=[];while(w.nextNode())o.push(w.currentNode);return o;}
 var grw=a.querySelector('.mz-grw'),def=a.querySelector('#mz-def-marketer');
@@ -10,9 +12,9 @@ function skip(t){return (grw&&grw.contains(t))||(def&&def.contains(t));}
 var map={'①':'②','②':'③','③':'④','④':'①'},n=0;
 textNodes(a).forEach(function(t){if(skip(t))return;var s=t.nodeValue,o=s;
  s=s.replace(/[①②③④]/g,function(c){return map[c]});
- s=s.split('マーケター・デジタルマーケター').join(NEW);
+ s=R(s,'マーケター・デジタルマーケター',NEW);
  s=s.replace(/SEO・コンテンツ(?!マーケ)/g,'SEO・コンテンツマーケティング');
- s=s.split('データ分析・リサーチ').join('データアナリスト・リサーチ');
+ s=R(s,'データ分析・リサーチ','データアナリスト・リサーチ');
  if(s!==o){t.nodeValue=s;n++;}});
 log.push('text:'+n);
 // 2) reorder rows so ① comes before ②
