@@ -19,7 +19,7 @@ if(tw){var tb=tw.querySelector('table');while(tw.firstChild&&tw.firstChild!==tb)
 var grw=a.querySelector('.mz-grw');
 if(grw){var box=grw.parentElement;var fln=box.querySelector('.mz-fln');if(fln)fln.remove();
  var chip=function(n,t){return '<span class="mz-g2chip"><b>'+n+'</b>'+t+'</span>'};
- var html='<p class="mz-g2lab">ゼネラリスト（全般）</p><div class="mz-g2gen"><p class="mz-g2n">41.9<small>%</small></p><div><p class="mz-g2t">① マーケター（全般）</p><p class="mz-g2s">職種名が「マーケター」「デジタルマーケター」「マーケティング担当」など。事業会社が中心</p></div></div>'+
+ var html='<p class="mz-g2lab">ゼネラリスト（全般）</p><div class="mz-g2gen"><p class="mz-g2n"><span style="white-space:nowrap">41.9<small>%</small></span></p><div><p class="mz-g2t">① マーケター（全般）</p><p class="mz-g2s">職種名が「マーケター」「デジタルマーケター」「マーケティング担当」など。事業会社が中心</p></div></div>'+
  '<p class="mz-g2lab mz-g2lab2">スペシャリスト（専門）</p><div class="mz-g2cols">'+
  '<div class="mz-g2col"><p class="mz-g2ch">支援会社で多い</p>'+chip('②','アカウントプランナー・広告営業')+chip('③','広告運用')+chip('④','マーケティングコンサルタント')+'</div>'+
  '<div class="mz-g2col"><p class="mz-g2ch">事業会社で多い</p>'+chip('⑤','CRM・MA')+chip('⑥','グロース・プロダクトマーケティング')+chip('⑦','ブランドマネージャー')+chip('⑧','販促・プロモーション・宣伝')+'</div>'+
@@ -30,7 +30,7 @@ if(grw){var box=grw.parentElement;var fln=box.querySelector('.mz-fln');if(fln)fl
  css.textContent='html body article.wgmz .mz-g2{margin:6px 0 0}html body article.wgmz .mz-g2 p{margin:0!important;line-height:1.6!important}'+
  'html body article.wgmz .mz-g2lab{font-size:12.5px!important;letter-spacing:.08em;color:#5b6b85!important;font-weight:700!important;margin:0 0 8px!important}html body article.wgmz .mz-g2lab2{margin-top:18px!important}'+
  'html body article.wgmz .mz-g2gen{background:#063067;color:#fff;padding:14px 18px;display:flex;align-items:center;gap:16px}'+
- 'html body article.wgmz .mz-g2n{font-size:30px!important;font-weight:700!important;line-height:1!important;white-space:nowrap;color:#fff!important;font-family:"Noto Sans JP",sans-serif!important}html body article.wgmz .mz-g2n small{font-size:15px}'+
+ 'html body article.wgmz .mz-g2n{flex:0 0 auto;word-break:keep-all!important;font-size:30px!important;font-weight:700!important;line-height:1!important;white-space:nowrap;color:#fff!important;font-family:"Noto Sans JP",sans-serif!important}html body article.wgmz .mz-g2n small{font-size:15px}'+
  'html body article.wgmz .mz-g2t{font-size:16.5px!important;font-weight:700!important;color:#fff!important}html body article.wgmz .mz-g2s{font-size:13px!important;color:#D6E6F5!important;margin-top:2px!important}'+
  'html body article.wgmz .mz-g2cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}html body article.wgmz .mz-g2col{background:#f4f7fb;padding:12px}'+
  'html body article.wgmz .mz-g2ch{font-size:12.5px!important;color:#5b6b85!important;font-weight:700!important;margin:0 0 8px!important}'+
