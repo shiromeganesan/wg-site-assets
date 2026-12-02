@@ -23,14 +23,15 @@ var P=[
 ['CRM・MA（1.8%）','CRMマーケティング（1.8%）'],
 ['CRM・MA（47.7%）','CRMマーケティング（47.7%）'],
 ['⑤ CRM・MA','⑤ CRMマーケティング']];
+function across(el,f,to){var tw=doc.createTreeWalker(el,4),n,ns=[];while(n=tw.nextNode()){if(n.parentNode&&/^(SCRIPT|STYLE)$/.test(n.parentNode.tagName))continue;ns.push(n)}
+ var S='',map=[];ns.forEach(function(x,ni){for(var i=0;i<x.nodeValue.length;i++){var c=x.nodeValue.charAt(i);if(c==='⁠'||c==='​')continue;S+=c;map.push([ni,i])}});
+ var k=0,cnt=0;while((k=S.indexOf(f,k))>=0){var a=map[k],b=map[k+f.length-1];var na=ns[a[0]],nb=ns[b[0]];
+  if(na===nb){na.nodeValue=na.nodeValue.slice(0,a[1])+to+na.nodeValue.slice(b[1]+1)}else{var tail=nb.nodeValue.slice(b[1]+1);na.nodeValue=na.nodeValue.slice(0,a[1])+to;for(var j=a[0]+1;j<b[0];j++)ns[j].nodeValue='';nb.nodeValue=tail}
+  cnt++;return cnt+across(el,f,to)}return cnt}
 roots.forEach(function(root){
- // phrase replacements on deepest containing elements
- P.forEach(function(pr){var f=N(pr[0]);var els=[root].concat([].slice.call(root.querySelectorAll('*'))).filter(function(e){return !/^(SCRIPT|STYLE)$/.test(e.tagName)&&N(e.textContent).indexOf(f)>=0&&![].slice.call(e.children).some(function(c){return N(c.textContent).indexOf(f)>=0})});
-  els.forEach(function(e){var h=e.innerHTML,n=h.replace(rx(pr[0]),pr[1]);if(n!==h){e.innerHTML=n;L(pr[0].slice(0,12))}})});
- // exact labels
- [].slice.call(root.querySelectorAll('a,span,div,p,th,td,li,b')).forEach(function(e){if(e.children.length&&!(e.children.length===1&&e.children[0].tagName==='B'))return;
-  if(e.children.length===1){var t=e.lastChild;if(t&&t.nodeType===3&&N(t.nodeValue)==='CRM・MA'){t.nodeValue='CRMマーケティング';L('chip')}return}
-  if(N(e.textContent)==='CRM・MA'){e.textContent='CRMマーケティング';L('label')}});
+ P.forEach(function(pr){var f=pr[0].replace(/[⁠​]/g,'');var els=[root].concat([].slice.call(root.querySelectorAll('*'))).filter(function(e){return !/^(SCRIPT|STYLE)$/.test(e.tagName)&&e.textContent.replace(/[⁠​]/g,'').indexOf(f)>=0&&![].slice.call(e.children).some(function(c){return c.textContent.replace(/[⁠​]/g,'').indexOf(f)>=0})});
+  els.forEach(function(e){var c=across(e,f,pr[1]);if(c)L(pr[0].slice(0,12))})});
+ [].slice.call(root.querySelectorAll('a,span,div,p,th,td,li')).forEach(function(e){var x=N(e.textContent);if((x==='CRM・MA'||x==='⑤CRM・MA')&&![].slice.call(e.children).some(function(c){return N(c.textContent)===x})){if(across(e,'CRM・MA','CRMマーケティング'))L('label')}});
 });
 // crm-ma h1
 var h1=doc.querySelector('article.wgmz h1.mz-title');
