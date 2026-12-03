@@ -257,3 +257,6 @@ html body .wgmz:not(#zz0):not(#zz1):not(#zz2) .mz-persona{grid-template-columns:
 /* h1 stable 1203 */html body .wgmz:not(#zt0):not(#zt1):not(#zt2):not(#zt3):not(#zt4):not(#zt5):not(#zt6) h1.mz-title,html body .wgmz:not(#zt0):not(#zt1):not(#zt2):not(#zt3):not(#zt4):not(#zt5):not(#zt6) h1.mz-title *{word-break:keep-all!important;overflow-wrap:break-word!important;line-break:strict!important}html body .wgmz:not(#zt0):not(#zt1):not(#zt2):not(#zt3):not(#zt4):not(#zt5):not(#zt6) h1.mz-title wbr.mzh{display:inline!important}html body .wgmz:not(#zt0):not(#zt1):not(#zt2):not(#zt3):not(#zt4):not(#zt5):not(#zt6) h1.mz-title :is(.wgob,mz-k,.mz-kin,.mz-tail,[data-brk]){display:inline!important;white-space:normal!important}
 
 @media(max-width:340px){html body .wgmz:not(#zt0):not(#zt1):not(#zt2):not(#zt3):not(#zt4):not(#zt5):not(#zt6) h1.mz-title{font-size:20px!important}}
+
+/* rail label: keep phrase chunks together, arrow at right (1203) */
+html body .wgmz:not(#zz0):not(#zz1):not(#zz2) .mz-zk li a{justify-content:flex-start!important;gap:0!important}html body .wgmz:not(#zz0):not(#zz1):not(#zz2) .mz-zk li a:after{margin-left:auto!important;padding-left:8px!important;flex:none}
