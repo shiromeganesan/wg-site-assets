@@ -1,0 +1,5 @@
+(function(d){var o=[];var r=d.querySelector('#wg-mzrel');if(!r)return 'norel';var ul=r.querySelector('ul');var st=ul.querySelector('a').getAttribute('style');
+var C=[['/magazine/saas-jobs/','SaaSの職種一覧：The Modelの分業と6職種の違い・年収'],['/magazine/product-manager/','プロダクトマネージャー（PdM）とは？仕事内容・プロジェクトマネージャーとの違い・年収'],['/magazine/business-planning/','事業企画の仕事内容とは？経営企画との違い・BizOps・向いている人'],['/magazine/corporate-planning/','経営企画の仕事内容とは？必要なスキル・事業企画との違い・年収']];
+C.slice().reverse().forEach(function(c){if(r.querySelector('a[href="'+c[0]+'"]'))return;var li=d.createElement('li');li.innerHTML='<a href="'+c[0]+'" style="'+st+'">'+c[1]+'</a>';ul.insertBefore(li,ul.firstElementChild);o.push(c[0].split('/')[2])});
+var det=r.querySelector('details.wg-mzmore');if(det){var ul2=det.querySelector('ul');var n=ul.children.length;while(ul.children.length>8){ul2.insertBefore(ul.lastElementChild,ul2.firstElementChild)}var s=det.querySelector('summary');s.textContent='ほかの記事も見る（'+ul2.children.length+'本）';o.push('more'+ul2.children.length)}
+return o.join(',')})
