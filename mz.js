@@ -147,7 +147,8 @@ function run(){
 }
 function attach(bar,hero,foc){
  var hd=document.getElementById('section-27');
- function pos(){var t=0;if(hd){if(getComputedStyle(hd).position==='fixed'){var r=hd.getBoundingClientRect();if(r.bottom>0)t=Math.round(r.bottom)}}bar.style.top=t+'px';var show=hero?hero.getBoundingClientRect().bottom<t:scrollY>300;if(show!==bar.classList.contains('on')){bar.classList.toggle('on',show);bar.setAttribute('aria-hidden',show?'false':'true');foc.forEach(function(b){b.tabIndex=show?0:-1})}}
+ var ly=scrollY,hid=false,sup=0;function hold(){sup=Date.now()+1200;hid=true}document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('a[href^="#"]');if(a&&!bar.contains(a))hold()},true);addEventListener('hashchange',hold);
+ function pos(){var t=0;if(hd){if(getComputedStyle(hd).position==='fixed'){var r=hd.getBoundingClientRect();if(r.bottom>0)t=Math.round(r.bottom)}}bar.style.top=t+'px';var show=hero?hero.getBoundingClientRect().bottom<t:scrollY>300;var y=scrollY;if(Date.now()<sup)hid=true;else if(y>ly+8)hid=true;else if(y<ly-8)hid=false;if(Math.abs(y-ly)>8||Date.now()<sup)ly=y;show=show&&!hid;if(show!==bar.classList.contains('on')){bar.classList.toggle('on',show);bar.setAttribute('aria-hidden',show?'false':'true');foc.forEach(function(b){b.tabIndex=show?0:-1})}}
  var tk=false;addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(function(){tk=false;pos()})}},{passive:true});addEventListener('resize',pos);pos();if(hd&&window.ResizeObserver)new ResizeObserver(pos).observe(hd);if(hd)hd.addEventListener('transitionend',pos,true);
 }
 function runArt(art){
