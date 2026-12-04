@@ -275,3 +275,4 @@ html body article.wgmz .mz-cmt.mz-cmt-c .mz-cmt-suf{display:inline!important;fon
 html body article.wgmz .mz-cmt .mz-cmt-suf{display:none}
 html body article.wgmz .mz-cmt.mz-cmt-c .mz-corow+div{padding:6px 0 0!important}
 html body article.wgmz .mz-cmt.mz-cmt-c .mz-corow+div>p{padding:0 16px 14px!important}
+@media (max-width:360px){html body article.wgmz .mz-cmt.mz-cmt-c .mz-corow{gap:6px!important;padding:10px 12px 0!important}html body article.wgmz .mz-cmt.mz-cmt-c .mz-coinfo>p:first-child{column-gap:4px!important;row-gap:0!important}html body article.wgmz .mz-cmt.mz-cmt-c .mz-coinfo>p:first-child a{font-size:14px!important}html body article.wgmz .mz-cmt.mz-cmt-c .mz-en{font-size:9px!important;letter-spacing:.04em!important}html body article.wgmz .mz-cmt.mz-cmt-c .mz-cmt-suf{font-size:12px!important}html body article.wgmz .mz-cmt.mz-cmt-c .mz-corow+div>p{padding:0 12px 12px!important}}
