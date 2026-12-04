@@ -260,3 +260,11 @@ if(document.fonts&&document.fonts.check&&!document.fonts.check('22px "Shippori M
 
 /* rail 1204: 右カラム「職種図鑑」の箱は rail.html が正本。rail.js が差し替える */
 try{(function(){if(document.getElementById('wg-railjs'))return;var s=document.createElement('script');s.id='wg-railjs';s.src='https://shiromeganesan.github.io/wg-site-assets/rail.js?v='+Math.floor(Date.now()/600000);s.async=true;(document.head||document.documentElement).appendChild(s)})()}catch(e){}
+
+/* cmtc 1204: 解説カードの2回目以降をコンパクトに（CSSは mz.css の cmtc） */
+try{(function(){function f(){var seen={};document.querySelectorAll('article.wgmz .mz-cmt').forEach(function(c){if(c.getAttribute('data-cmtc'))return;c.setAttribute('data-cmtc','1');
+c.querySelectorAll('a').forEach(function(a){if(/プロフィールを見る/.test(a.textContent)){var p=a.closest('p');if(p&&p.parentNode===c)p.classList.add('mz-cmt-pl')}});
+var a=c.querySelector('.mz-corow a[href*="/member/"]');var img=c.querySelector('img.mz-av');var k=a?a.getAttribute('href').replace(/\/?$/,'/'):(img?img.getAttribute('alt'):'');if(!k)return;
+var en=c.querySelector('.mz-coinfo .mz-en');if(en&&!c.querySelector('.mz-cmt-suf')){var s=document.createElement('span');s.className='mz-cmt-suf';s.textContent='の解説';en.parentNode.insertBefore(s,en.nextSibling)}
+if(seen[k]){c.classList.add('mz-cmt-c');if(img){['width','height','min-width','max-width'].forEach(function(p){img.style.setProperty(p,'28px','important')});img.style.setProperty('border-radius','50%','important')}}else seen[k]=1})}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',f);else f()})()}catch(e){}
