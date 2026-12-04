@@ -3,7 +3,10 @@
 (function(){
   if(window.__wgRail)return;window.__wgRail=1;
   var KEY='wgRailSync1',SRC='https://shiromeganesan.github.io/wg-site-assets/rail.html';
-  function norm(s){return String(s||'').replace(/\s+class="mz-cur"/g,'').replace(/<span class="mz-zk6"[^>]*>(.*?)<\/span>/g,'$1').replace(/\s+/g,' ').trim()}
+  function sig(el){
+    var hs=[].map.call(el.querySelectorAll('a'),function(a){return a.getAttribute('href')}).join('|');
+    return (el.textContent||'').replace(/[\s\u200b\u2060\u00ad]/g,'')+'#'+hs;
+  }
   function parse(html){
     var t=document.createElement('div');t.innerHTML=html;
     var m=t.querySelector('.mz-zk:not(.mz-zk-saas)'),s=t.querySelector('.mz-zk-saas');
@@ -33,7 +36,7 @@
     [['.mz-zk:not(.mz-zk-saas)','m'],['.mz-zk-saas','s']].forEach(function(x){
       document.querySelectorAll(x[0]).forEach(function(old){
         var nw=src[x[1]].cloneNode(true);
-        if(norm(old.outerHTML)!==norm(nw.outerHTML)){old.replaceWith(nw);old=nw;done=true}
+        if(sig(old)!==sig(nw)){old.replaceWith(nw);old=nw;done=true}
         cur(old);nb(old);
       });
     });
