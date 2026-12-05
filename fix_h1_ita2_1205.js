@@ -1,0 +1,1 @@
+(function(d){var h=d.querySelector('article.wgmz h1');if(!h)return 'noh1';var sub=h.querySelector('.mz-h1sub');var s=sub?sub.outerHTML:'';h.innerHTML='事業会社のマーケターが、広告代理店などの支援会社へ転職するのはあり？'+s;h.removeAttribute('data-ph');return 'h1'})
