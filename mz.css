@@ -276,3 +276,6 @@ html body article.wgmz .mz-cmt .mz-cmt-suf{display:none}
 html body article.wgmz .mz-cmt.mz-cmt-c .mz-corow+div{padding:6px 0 0!important}
 html body article.wgmz .mz-cmt.mz-cmt-c .mz-corow+div>p{padding:0 16px 14px!important}
 @media (max-width:360px){html body article.wgmz .mz-cmt.mz-cmt-c .mz-corow{gap:6px!important;padding:10px 12px 0!important}html body article.wgmz .mz-cmt.mz-cmt-c .mz-coinfo>p:first-child{column-gap:4px!important;row-gap:0!important}html body article.wgmz .mz-cmt.mz-cmt-c .mz-coinfo>p:first-child a{font-size:14px!important}html body article.wgmz .mz-cmt.mz-cmt-c .mz-en{font-size:9px!important;letter-spacing:.04em!important}html body article.wgmz .mz-cmt.mz-cmt-c .mz-cmt-suf{font-size:12px!important}html body article.wgmz .mz-cmt.mz-cmt-c .mz-corow+div>p{padding:0 12px 12px!important}}
+
+/*zkblk 20261206 右カラムの職種名を1つの文として流す（幅が狭いと「（PdM）」が分かれて折り返すため）*/
+html body .wgmz:not(#zz0):not(#zz1):not(#zz2):not(#zz3) .mz-zk li a{display:block!important;position:relative!important;padding-right:24px!important}html body .wgmz:not(#zz0):not(#zz1):not(#zz2):not(#zz3) .mz-zk li a:after{position:absolute!important;right:2px!important;top:10px!important;margin:0!important;padding:0!important}
