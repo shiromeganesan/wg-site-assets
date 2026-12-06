@@ -280,7 +280,7 @@ function info(e){var tw=document.createTreeWalker(e,NodeFilter.SHOW_TEXT),nd,sta
 function good(I,n){if(I.n>n)return false;for(var i=1;i<I.starts.length;i++){if(BAD.test(I.starts[i]))return false;if(I.bd&&!I.bd[I.offs[i]])return false;if(/[っッー]/.test(I.txt[I.offs[i]-1]||''))return false}return I.n<2||I.last>=I.first*0.35}
 function g(){var A=document.querySelector('article.wgmz')||document.querySelector('.wgmz');if(!A)return;
 A.querySelectorAll('p,li,figcaption,dd,dt,span,div,h3,h4,td,th').forEach(function(e){
- if(e.closest('.mz-rail'))return;
+ if(e.closest('.mz-rail')||e.classList.contains('mz-c2'))return;
  var cs=getComputedStyle(e),ta=cs.textAlign;if(cs.display==='none')return;
  for(var i=0;i<e.children.length;i++){var d=getComputedStyle(e.children[i]).display;if(d==='block'||d==='flex'||d==='grid'||d==='table')return;}
  var t=(e.innerText||'').replace(/\s/g,'');if(t.length<6)return;
@@ -381,4 +381,4 @@ var n=b.nextSibling;while(n&&(n.nodeName==='BR'||(n.nodeType===3&&!n.nodeValue.t
 var w2=document.createTreeWalker(p,NodeFilter.SHOW_TEXT),u;while(u=w2.nextNode()){if(b.contains(u))continue;var m2=u.nodeValue.match(/^\s*A[.．]\s*/);if(m2){u.nodeValue=u.nodeValue.slice(m2[0].length);var a=document.createElement('span');a.className='fq-a';a.setAttribute('aria-hidden','true');a.textContent='A';u.parentNode.insertBefore(a,u);}break}
 var br=b.nextElementSibling;if(br&&br.tagName==='BR')br.style.display='none';p.setAttribute('data-fq','1')})}
 if(document.readyState!=='loading')run();else document.addEventListener('DOMContentLoaded',run);setTimeout(run,1500);setTimeout(run,4000)})();
-/*cta2 1207: short 2-line CTA text centered on PC*/(function(){function run(){document.querySelectorAll('.wgmz .mz-cta p:not(.mz-ctat):not(.mz-ctalink)').forEach(function(p){if(p.querySelector('br.mz-br')&&p.textContent.replace(/[\s⁠​]/g,'').length<=90)p.classList.add('mz-c2')})}if(document.readyState!=='loading')run();else document.addEventListener('DOMContentLoaded',run);setTimeout(run,1500)})();
+/*cta2 1207: short 2-line CTA text centered on PC*/(function(){function run(){document.querySelectorAll('.wgmz .mz-cta p:not(.mz-ctat):not(.mz-ctalink)').forEach(function(p){if(p.querySelector('br.mz-br')&&p.textContent.replace(/[\s⁠​]/g,'').length<=90){p.classList.add('mz-c2');p.removeAttribute('data-wgid')}})}if(document.readyState!=='loading')run();else document.addEventListener('DOMContentLoaded',run);setTimeout(run,1500)})();
