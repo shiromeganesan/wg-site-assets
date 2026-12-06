@@ -375,3 +375,9 @@ shield:'<path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2
 };function run(){document.querySelectorAll('.wgmz .ig-i[data-i]:not([data-done])').forEach(function(e){var k=e.getAttribute('data-i');if(!I[k])return;e.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+I[k]+'</svg>';e.setAttribute('data-done','1');e.setAttribute('aria-hidden','true')});
 document.querySelectorAll('.wgmz .ig-ba .ig-ar:not([data-done])').forEach(function(e){e.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';e.setAttribute('data-done','1')})}
 if(document.readyState!=='loading')run();else document.addEventListener('DOMContentLoaded',run);setTimeout(run,1500);window.__igRun=run;})();
+
+/*faq badges 1207*/(function(){function run(){document.querySelectorAll('.wgmz .mz-faq>p:not([data-fq])').forEach(function(p){var b=p.querySelector('b');if(!b)return;var w=document.createTreeWalker(b,NodeFilter.SHOW_TEXT),t;while(t=w.nextNode()){var m=t.nodeValue.match(/^\s*Q[.．]\s*/);if(m){t.nodeValue=t.nodeValue.slice(m[0].length);var s=document.createElement('span');s.className='fq-q';s.setAttribute('aria-hidden','true');s.textContent='Q';b.insertBefore(s,b.firstChild);break}if(t.nodeValue.trim())break}
+var n=b.nextSibling;while(n&&(n.nodeName==='BR'||(n.nodeType===3&&!n.nodeValue.trim())))n=n.nextSibling;
+var w2=document.createTreeWalker(p,NodeFilter.SHOW_TEXT),u;while(u=w2.nextNode()){if(b.contains(u))continue;var m2=u.nodeValue.match(/^\s*A[.．]\s*/);if(m2){u.nodeValue=u.nodeValue.slice(m2[0].length);var a=document.createElement('span');a.className='fq-a';a.setAttribute('aria-hidden','true');a.textContent='A';u.parentNode.insertBefore(a,u);}break}
+var br=b.nextElementSibling;if(br&&br.tagName==='BR')br.style.display='none';p.setAttribute('data-fq','1')})}
+if(document.readyState!=='loading')run();else document.addEventListener('DOMContentLoaded',run);setTimeout(run,1500);setTimeout(run,4000)})();
