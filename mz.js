@@ -311,3 +311,36 @@ try{
 (function(){function f(){document.querySelectorAll('.wgmz p.mz-kpis,.wgmz .mz-sum li').forEach(function(p){p.classList.remove('mzph');p.classList.add('mzbody');p.setAttribute('data-flow','');p.style.setProperty('word-break','normal','important');p.style.setProperty('line-break','strict','important');p.style.setProperty('overflow-wrap','anywhere','important');p.style.setProperty('text-wrap','wrap','important');p.querySelectorAll('wbr').forEach(function(w){w.remove()});p.querySelectorAll('.wgob,mz-k').forEach(function(s){s.style.setProperty('display','inline','important');s.style.setProperty('white-space','normal','important')})})}
 function g(){f();setTimeout(f,600);setTimeout(f,1800);setTimeout(f,4000)}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',g);else g();window.addEventListener('load',function(){setTimeout(f,300)})})();
 }catch(e){try{console.warn("[mz] wg-kpisflow",e)}catch(_){}}
+;/* 2026-12-06 記事の途中の相談の入口（.mz-mid）。2つ目のh2の前（最初の節を読み終えたところ）に1つだけ置く。リンクは /entry/?from=magazine-<slug>-mid */
+(function(){
+var T={
+ sal:['自分の年収が、業界の相場で見てどの位置か確かめたい方へ','キャリア設計面談では、業界出身のコンサルタントがご経験と年収をうかがい、いまの立ち位置と次の選択肢を一緒に整理します。'],
+ doc:['書類や面接の準備を、一人で抱えていませんか','キャリア設計面談では、これまでの経験のどこが評価につながるかを一緒に言葉にし、応募先ごとの書類と面接の準備までお手伝いします。'],
+ sel:['転職するか残るかも含めて、選択肢を整理したい方へ','ホワイトグラッシーズは、転職を前提としないキャリア設計支援です。キャリア設計面談では、いまの会社で続ける道も含めて、次の一手を一緒に考えます。'],
+ inexp:['未経験からの一歩を、どこから踏み出すか迷っている方へ','キャリア設計面談では、いまのご経験が生きる職種と、未経験から入りやすい会社の選び方を一緒に整理します。'],
+ job:['この仕事に、自分の経験がどう生きるか確かめたい方へ','キャリア設計面談では、業界出身のコンサルタントがご経験と志向をうかがい、合う職種と会社の選び方を一緒に整理します。']
+};
+var M={'marketer-salary':'sal','marketer-market-value':'sal','marketer-resume':'doc','marketer-interview':'doc','interview-pass-reasons':'doc','interview-rejection-reasons':'doc','agency-to-inhouse':'sel','agency-stay-or-leave':'sel','inhouse-to-agency':'sel','ad-ops-ai-future':'sel','ad-ops-next-career':'sel','career-change-to-ad-ops':'inexp'};
+function css(){if(document.getElementById('mz-mid-css'))return;var s=document.createElement('style');s.id='mz-mid-css';
+s.textContent='html body article.wgmz .mz-mid{margin:34px 0 38px;padding:22px 22px 24px;background:#fff;border:1px solid #c9d4e2;border-top:4px solid #063067}'
++'html body article.wgmz .mz-mid p.mz-midt{margin:0 0 10px!important;font-weight:700!important;color:#063067!important;font-size:17px!important;line-height:1.6!important}'
++'html body article.wgmz .mz-mid p.mz-midp{margin:0 0 8px!important;font-size:15px!important;line-height:1.85!important;word-break:normal!important;line-break:strict!important}'
++'html body article.wgmz .mz-mid p.mz-midn{margin:0 0 16px!important;font-size:13px!important;color:#4a5a70!important;line-height:1.7!important}'
++'html body article.wgmz .mz-mid a.mz-midb{display:block;max-width:420px;margin:0 auto;padding:14px 12px;background:#063067;color:#fff!important;text-align:center;text-decoration:none!important;font-weight:700;font-size:16px;letter-spacing:.04em;border-radius:2px}'
++'html body article.wgmz .mz-mid a.mz-midb:hover{opacity:.88}'
++'html body article.wgmz .mz-mid a.mz-midb{white-space:nowrap}'+'@media(max-width:400px){html body article.wgmz .mz-mid{padding:18px 16px 20px}html body article.wgmz .mz-mid p.mz-midt{font-size:16px!important}html body article.wgmz .mz-mid a.mz-midb{font-size:15px;letter-spacing:0;padding:14px 8px}}';
+(document.head||document.documentElement).appendChild(s)}
+function go(){try{
+var a=document.querySelector('article.wgmz');if(!a||a.querySelector('.mz-mid'))return;
+var slug=(location.pathname.match(/\/magazine\/([^\/]+)/)||[])[1];if(!slug)return;
+var hs=[].filter.call(a.querySelectorAll('h2'),function(h){return !h.closest('.mz-faq,#mz-faq,.mz-cta,.mz-related,aside')&&!/よくある質問|支援エピソード|関連/.test(h.textContent)});
+if(hs.length<2)return;var at=hs[1];
+var k=M[slug]||'job',t=T[k];css();
+var d=document.createElement('div');d.className='mz-mid';d.setAttribute('data-mid',k);
+d.innerHTML='<p class="mz-midt">'+t[0]+'</p><p class="mz-midp mzbody" data-flow>'+t[1]+'</p><p class="mz-midn mzbody" data-flow>ご相談は無料です。オンライン対面型で、60〜90分ほどお話をうかがいます。</p><a class="mz-midb" href="https://whiteglasses.co.jp/entry/?from=magazine-'+slug+'-mid">キャリア設計面談を申し込む</a>';
+at.parentNode.insertBefore(d,at);
+d.querySelector('a').addEventListener('click',function(){try{window.gtag&&gtag('event','magazine_mid_cta_click',{slug:slug,theme:k})}catch(e){}});
+}catch(e){}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
+setTimeout(go,1500);
+})();
