@@ -304,3 +304,10 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){set
 setTimeout(run,2500);setTimeout(run,5000);
 var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){RU={};css();run()},300)});
 })()}catch(e){}
+
+/* ---- wg-kpisflow ---- */
+try{
+/* kpisflow: KPIの注記（p.mz-kpis）は文節改行をかけず行末まで流し込む (20261206) */
+(function(){function f(){document.querySelectorAll('.wgmz p.mz-kpis').forEach(function(p){p.classList.remove('mzph');p.classList.add('mzbody');p.setAttribute('data-flow','');p.style.setProperty('word-break','normal','important');p.style.setProperty('line-break','strict','important');p.style.setProperty('overflow-wrap','anywhere','important');p.style.setProperty('text-wrap','wrap','important');p.querySelectorAll('wbr').forEach(function(w){w.remove()});p.querySelectorAll('.wgob,mz-k').forEach(function(s){s.style.setProperty('display','inline','important');s.style.setProperty('white-space','normal','important')})})}
+function g(){f();setTimeout(f,600);setTimeout(f,1800);setTimeout(f,4000)}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',g);else g();window.addEventListener('load',function(){setTimeout(f,300)})})();
+}catch(e){try{console.warn("[mz] wg-kpisflow",e)}catch(_){}}
