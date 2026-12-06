@@ -288,3 +288,4 @@ html body article.wgmz .mz-sum{margin:6px 0 26px}
 html body article.wgmz .mz-sum ul{padding-left:1.2em}
 html body article.wgmz .mz-sum li{margin:0 0 6px}
 html body article.wgmz .mz-sum li:last-child{margin-bottom:0}
+/*like-heart 1207*/html body .wgmz:not(#zz0):not(#zz1) .mz-share .mz-lt button .mzi>svg{height:17px!important;top:1px!important}@media (max-width:767px){html body .wgmz:not(#zz0):not(#zz1) .mz-share .mz-lt button .mzi>svg{top:2px!important}}
