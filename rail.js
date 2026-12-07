@@ -53,5 +53,14 @@
       if(t!==c){try{localStorage.setItem(KEY,t)}catch(e){}apply(t)}
     }).catch(function(){});
   }
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+  /* 2026-12-07 予備：右カラムの箱（aside.mz-rail）がページから消えていたら、正本 rail_aside.html から戻す（GA4に wg_rail_missing を送る） */
+  function heal(){
+    var art=document.querySelector('article.wgmz.mz-hasrail');
+    if(!art||art.querySelector('aside.mz-rail'))return run();
+    try{if(window.gtag)gtag('event','wg_rail_missing',{page_path:location.pathname})}catch(e){}
+    fetch('https://shiromeganesan.github.io/wg-site-assets/rail_aside.html?v='+Math.floor(Date.now()/600000)).then(function(r){return r.ok?r.text():null}).then(function(t){
+      if(t&&!art.querySelector('aside.mz-rail'))art.insertAdjacentHTML('beforeend',t);run();
+    }).catch(function(){run()});
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',heal);else heal();
 })();
