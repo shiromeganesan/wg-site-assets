@@ -70,3 +70,6 @@
 
 /*2026-12-11 一覧カードのハートと件数をPCだけ小さく（scale 1.7→1.25。noteのいいねと同じくらいの大きさ）。スマホは押しやすさ優先で1.7のまま*/
 (function(){if(document.getElementById('mz-cl-pc'))return;var s=document.createElement('style');s.id='mz-cl-pc';s.textContent='@media (min-width:768px){html body .wgmz-idx .mz-cards a.mz-card .mz-cl{transform:scale(1.25)!important}}';(document.head||document.documentElement).appendChild(s)})();
+
+/*2026-12-11 PCの一覧カードで、ハートの高さを「記事を読む」の行にそろえる（カードごとに文章量で行の位置が変わるため、位置を測って合わせる）*/
+(function(){function al(){var pc=innerWidth>=768;[].forEach.call(document.querySelectorAll('.wgmz-idx .mz-cards a.mz-card'),function(c){var h=c.querySelector('.mz-cl');if(!h)return;h.style.removeProperty('bottom');if(!pc)return;var m=null,all=c.querySelectorAll('*');for(var i=all.length-1;i>=0;i--){if(all[i]!==h&&!h.contains(all[i])&&/記事を読む/.test(all[i].textContent)){m=all[i];break}}if(!m)return;var cr=c.getBoundingClientRect(),hr=h.getBoundingClientRect(),mr=m.getBoundingClientRect();var d=((hr.top+hr.bottom)-(mr.top+mr.bottom))/2;if(Math.abs(d)<1)return;var b=parseFloat(getComputedStyle(h).bottom)||12;h.style.setProperty('bottom',Math.max(4,b+d)+'px','important')})}var t;function q(){clearTimeout(t);t=setTimeout(al,120)}if(document.readyState==='complete')q();else addEventListener('load',q);addEventListener('resize',q);setTimeout(q,1500);setTimeout(q,4000)})();
