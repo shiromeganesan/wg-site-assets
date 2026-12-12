@@ -8,7 +8,7 @@ var css='.wg-g{font-family:'+G+'!important}.wg-g4{font-weight:400!important}.wg-
 function addCss(){if(document.getElementById('wg-sitefont-css'))return;var r=document.head||document.documentElement;if(!r)return;var st=document.createElement('style');st.id='wg-sitefont-css';st.textContent=css;r.appendChild(st)}addCss();
 var KEEP=/^(野崎 ?大輔|原口 ?暢之|渡邊 ?裕太朗|爾見 ?一樹|下口 ?直美)/;
 var JP=/[぀-ヿ㐀-鿿]/;
-var MIN_HEAD=20; // px: this size and up stays Mincho
+var MIN_HEAD=20;function LONG(x){return (x.textContent||'').replace(/\s+/g,'').length>30} // px: this size and up stays Mincho
 function txt(e){var s='';for(var n=e.firstChild;n;n=n.nextSibling)if(n.nodeType===3)s+=n.data;return s.replace(/\s+/g,'')}
 function run(){addCss();var b=document.body;if(!b)return;var all=b.getElementsByTagName('*'),todo=[],i,e,t,cs,fs;
  for(i=0;i<all.length;i++){e=all[i];if(e.classList.contains('wg-g')||e.classList.contains('wg-gk'))continue;
@@ -17,7 +17,9 @@ function run(){addCss();var b=document.body;if(!b)return;var all=b.getElementsBy
   fs=parseFloat(cs.fontSize);
   if(fs>=MIN_HEAD||e.closest('h1,h2,h3,h4')||KEEP.test(t)){todo.push([e,0]);continue}
   todo.push([e,1,cs.fontWeight==='500',JP.test(t)&&(parseFloat(cs.letterSpacing)||0)>fs*0.04]);}
- for(i=0;i<todo.length;i++){var x=todo[i],el=x[0];if(!x[1]){el.classList.add('wg-gk');continue}el.classList.add('wg-g');el.style.setProperty('font-family',G,'important');el.style.setProperty('text-wrap','wrap','important');var pa=el.parentElement;if(pa&&getComputedStyle(el).display==='inline'&&!pa.classList.contains('wg-gk')&&!pa.closest('h1,h2,h3,h4'))pa.style.setProperty('text-wrap','wrap','important');if(x[2]){el.classList.add('wg-g4');el.style.setProperty('font-weight','400','important')}if(x[3]){el.classList.add('wg-gs');el.style.setProperty('letter-spacing','.02em','important')}}}
+ for(i=0;i<todo.length;i++){var x=todo[i],el=x[0];if(!x[1]){el.classList.add('wg-gk');continue}el.classList.add('wg-g');el.style.setProperty('font-family',G,'important');if(LONG(el)){el.classList.add('wg-gl');el.style.setProperty('text-wrap','wrap','important');el.style.setProperty('word-break','normal','important');var pa=el.parentElement;if(pa&&getComputedStyle(el).display==='inline'&&!pa.classList.contains('wg-gk')&&!pa.closest('h1,h2,h3,h4')&&LONG(pa))pa.style.setProperty('text-wrap','wrap','important');}if(x[2]){el.classList.add('wg-g4');el.style.setProperty('font-weight','400','important')}if(x[3]){el.classList.add('wg-gs');el.style.setProperty('letter-spacing','.02em','important')}}}
+function flow(){var bs=document.querySelectorAll('.wg-gl'),k,j;for(k=0;k<bs.length;k++){var bl=bs[k];if(bl.closest('h1,h2,h3,h4')||bl.dataset.wgFlow)continue;var sp=bl.querySelectorAll('span');for(j=0;j<sp.length;j++){var c=getComputedStyle(sp[j]);if(c.display!=='inline-block')continue;if(c.backgroundColor!=='rgba(0, 0, 0, 0)'||parseFloat(c.paddingLeft)>0||parseFloat(c.borderLeftWidth)>0||sp[j].querySelector('img,svg'))continue;sp[j].style.setProperty('display','inline','important');sp[j].style.setProperty('white-space','normal','important')}bl.dataset.wgFlow='1'}}
+var _run=run;run=function(){_run();flow()};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
 window.addEventListener('load',run);setTimeout(run,2500);
 }catch(e){try{console.warn('[wg-sitefont]',e)}catch(_){}}})();
