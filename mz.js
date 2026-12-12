@@ -389,3 +389,32 @@ var w2=document.createTreeWalker(p,NodeFilter.SHOW_TEXT),u;while(u=w2.nextNode()
 var br=b.nextElementSibling;if(br&&br.tagName==='BR')br.style.display='none';p.setAttribute('data-fq','1')})}
 if(document.readyState!=='loading')run();else document.addEventListener('DOMContentLoaded',run);setTimeout(run,1500);setTimeout(run,4000)})();
 /*cta2 1207: short 2-line CTA text centered on PC*/(function(){function run(){document.querySelectorAll('.wgmz .mz-cta p:not(.mz-ctat):not(.mz-ctalink)').forEach(function(p){if(p.querySelector('br.mz-br')&&p.textContent.replace(/[\s⁠​]/g,'').length<=90){p.classList.add('mz-c2');p.removeAttribute('data-wgid')}})}if(document.readyState!=='loading')run();else document.addEventListener('DOMContentLoaded',run);setTimeout(run,1500)})();
+/* ---- wg-sitefont ---- */
+/* same rule as corporate pages (site-font.js); on /magazine/ it only touches header, menu, footer, breadcrumb */
+/* WG site font split (2026-12-13): headings / large / emphasis = Mincho (as-is), reading text = device gothic.
+   Source of truth: github.com/shiromeganesan/wg-site-assets/site-font.js. Excluded paths are handled elsewhere or frozen. */
+(function(){try{
+var P=location.pathname;
+var MZ=/^\/magazine(\/|$)/.test(P);if(MZ&&window.__wgSfMz)return;if(MZ)window.__wgSfMz=1;var SCOPE=MZ?'.m_navigation,.p-header,header,.p-footer,.wg-fnav,nav.mzph,#wg-bc':null;
+var G='"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic Medium","Yu Gothic",YuGothic,Meiryo,"Noto Sans CJK JP",sans-serif';
+var css='.wg-g{font-family:'+G+'!important}.wg-g4{font-weight:400!important}.wg-gs{letter-spacing:.02em!important}';
+function addCss(){if(document.getElementById('wg-sitefont-css'))return;var r=document.head||document.documentElement;if(!r)return;var st=document.createElement('style');st.id='wg-sitefont-css';st.textContent=css;r.appendChild(st)}addCss();
+var KEEP=/^(野崎 ?大輔|原口 ?暢之|渡邊 ?裕太朗|爾見 ?一樹|下口 ?直美)/;
+var JP=/[぀-ヿ㐀-鿿]/;
+var MIN_HEAD=20;function LONG(x){return (x.textContent||'').replace(/\s+/g,'').length>30} // px: this size and up stays Mincho
+function txt(e){var s='';for(var n=e.firstChild;n;n=n.nextSibling)if(n.nodeType===3)s+=n.data;return s.replace(/\s+/g,'')}
+function run(){addCss();var b=document.body;if(!b)return;var all=SCOPE?[].concat.apply([],[].map.call(document.querySelectorAll(SCOPE),function(r){return [r].concat([].slice.call(r.getElementsByTagName('*')))})):b.getElementsByTagName('*'),todo=[],i,e,t,cs,fs;
+ for(i=0;i<all.length;i++){e=all[i];if(e.classList.contains('wg-g')||e.classList.contains('wg-gk'))continue;
+  var tn=e.tagName;if(tn==='SCRIPT'||tn==='STYLE'||tn==='NOSCRIPT'||tn==='svg')continue;
+  t=txt(e);if(!t)continue;cs=getComputedStyle(e);if(!/Mincho/i.test(cs.fontFamily))continue;
+  fs=parseFloat(cs.fontSize);
+  if(fs>=MIN_HEAD||e.closest('h1,h2,h3,h4')||KEEP.test(t)){todo.push([e,0]);continue}
+  todo.push([e,1,cs.fontWeight==='500',JP.test(t)&&(parseFloat(cs.letterSpacing)||0)>fs*0.04,t.length<=4]);}
+ var keep=todo.filter(function(x){return !x[1]}).map(function(x){return x[0]});
+ for(i=0;i<todo.length;i++){var y=todo[i];if(!y[1]||!y[4])continue;var pp=y[0].parentElement;for(var q=0;q<keep.length;q++){var kq=keep[q];if(kq===pp||kq.parentElement===pp){y[1]=0;break}}}
+ for(i=0;i<todo.length;i++){var x=todo[i],el=x[0];if(!x[1]){el.classList.add('wg-gk');continue}el.classList.add('wg-g');el.style.setProperty('font-family',G,'important');if(LONG(el)){el.classList.add('wg-gl');el.style.setProperty('text-wrap','wrap','important');el.style.setProperty('word-break','normal','important');var pa=el.parentElement;if(pa&&getComputedStyle(el).display==='inline'&&!pa.classList.contains('wg-gk')&&!pa.closest('h1,h2,h3,h4')&&LONG(pa))pa.style.setProperty('text-wrap','wrap','important');}if(x[2]){el.classList.add('wg-g4');el.style.setProperty('font-weight','400','important')}if(x[3]){el.classList.add('wg-gs');el.style.setProperty('letter-spacing','.02em','important')}}}
+function flow(){var bs=document.querySelectorAll('.wg-gl'),k,j;for(k=0;k<bs.length;k++){var bl=bs[k];if(bl.closest('h1,h2,h3,h4')||bl.dataset.wgFlow)continue;var sp=bl.querySelectorAll('span');for(j=0;j<sp.length;j++){var c=getComputedStyle(sp[j]);if(c.display!=='inline-block')continue;if(c.backgroundColor!=='rgba(0, 0, 0, 0)'||parseFloat(c.paddingLeft)>0||parseFloat(c.borderLeftWidth)>0||sp[j].querySelector('img,svg'))continue;sp[j].style.setProperty('display','inline','important');sp[j].style.setProperty('white-space','normal','important')}bl.dataset.wgFlow='1'}}
+var _run=run;run=function(){_run();flow()};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+window.addEventListener('load',run);setTimeout(run,2500);
+}catch(e){try{console.warn('[wg-sitefont]',e)}catch(_){}}})();

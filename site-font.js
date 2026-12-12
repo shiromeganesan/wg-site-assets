@@ -2,7 +2,7 @@
    Source of truth: github.com/shiromeganesan/wg-site-assets/site-font.js. Excluded paths are handled elsewhere or frozen. */
 (function(){try{
 var P=location.pathname;
-if(/^\/magazine(\/|$)/.test(P))return;
+var MZ=/^\/magazine(\/|$)/.test(P);if(MZ&&window.__wgSfMz)return;if(MZ)window.__wgSfMz=1;var SCOPE=MZ?'.m_navigation,.p-header,header,.p-footer,.wg-fnav,nav.mzph,#wg-bc':null;
 var G='"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic Medium","Yu Gothic",YuGothic,Meiryo,"Noto Sans CJK JP",sans-serif';
 var css='.wg-g{font-family:'+G+'!important}.wg-g4{font-weight:400!important}.wg-gs{letter-spacing:.02em!important}';
 function addCss(){if(document.getElementById('wg-sitefont-css'))return;var r=document.head||document.documentElement;if(!r)return;var st=document.createElement('style');st.id='wg-sitefont-css';st.textContent=css;r.appendChild(st)}addCss();
@@ -10,7 +10,7 @@ var KEEP=/^(野崎 ?大輔|原口 ?暢之|渡邊 ?裕太朗|爾見 ?一樹|下�
 var JP=/[぀-ヿ㐀-鿿]/;
 var MIN_HEAD=20;function LONG(x){return (x.textContent||'').replace(/\s+/g,'').length>30} // px: this size and up stays Mincho
 function txt(e){var s='';for(var n=e.firstChild;n;n=n.nextSibling)if(n.nodeType===3)s+=n.data;return s.replace(/\s+/g,'')}
-function run(){addCss();var b=document.body;if(!b)return;var all=b.getElementsByTagName('*'),todo=[],i,e,t,cs,fs;
+function run(){addCss();var b=document.body;if(!b)return;var all=SCOPE?[].concat.apply([],[].map.call(document.querySelectorAll(SCOPE),function(r){return [r].concat([].slice.call(r.getElementsByTagName('*')))})):b.getElementsByTagName('*'),todo=[],i,e,t,cs,fs;
  for(i=0;i<all.length;i++){e=all[i];if(e.classList.contains('wg-g')||e.classList.contains('wg-gk'))continue;
   var tn=e.tagName;if(tn==='SCRIPT'||tn==='STYLE'||tn==='NOSCRIPT'||tn==='svg')continue;
   t=txt(e);if(!t)continue;cs=getComputedStyle(e);if(!/Mincho/i.test(cs.fontFamily))continue;
