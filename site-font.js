@@ -17,7 +17,7 @@ function run(){addCss();var b=document.body;if(!b)return;var all=b.getElementsBy
   fs=parseFloat(cs.fontSize);
   if(fs>=MIN_HEAD||e.closest('h1,h2,h3,h4')||KEEP.test(t)){todo.push([e,0]);continue}
   todo.push([e,1,cs.fontWeight==='500',JP.test(t)&&(parseFloat(cs.letterSpacing)||0)>fs*0.04]);}
- for(i=0;i<todo.length;i++){var x=todo[i];if(!x[1]){x[0].classList.add('wg-gk');continue}x[0].classList.add('wg-g');if(x[2])x[0].classList.add('wg-g4');if(x[3])x[0].classList.add('wg-gs')}}
+ for(i=0;i<todo.length;i++){var x=todo[i],el=x[0];if(!x[1]){el.classList.add('wg-gk');continue}el.classList.add('wg-g');el.style.setProperty('font-family',G,'important');if(x[2]){el.classList.add('wg-g4');el.style.setProperty('font-weight','400','important')}if(x[3]){el.classList.add('wg-gs');el.style.setProperty('letter-spacing','.02em','important')}}}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
 window.addEventListener('load',run);setTimeout(run,2500);
 }catch(e){try{console.warn('[wg-sitefont]',e)}catch(_){}}})();
