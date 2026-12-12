@@ -16,7 +16,9 @@ function run(){addCss();var b=document.body;if(!b)return;var all=b.getElementsBy
   t=txt(e);if(!t)continue;cs=getComputedStyle(e);if(!/Mincho/i.test(cs.fontFamily))continue;
   fs=parseFloat(cs.fontSize);
   if(fs>=MIN_HEAD||e.closest('h1,h2,h3,h4')||KEEP.test(t)){todo.push([e,0]);continue}
-  todo.push([e,1,cs.fontWeight==='500',JP.test(t)&&(parseFloat(cs.letterSpacing)||0)>fs*0.04]);}
+  todo.push([e,1,cs.fontWeight==='500',JP.test(t)&&(parseFloat(cs.letterSpacing)||0)>fs*0.04,t.length<=4]);}
+ var keep=todo.filter(function(x){return !x[1]}).map(function(x){return x[0]});
+ for(i=0;i<todo.length;i++){var y=todo[i];if(!y[1]||!y[4])continue;var pp=y[0].parentElement;for(var q=0;q<keep.length;q++){var kq=keep[q];if(kq===pp||kq.parentElement===pp){y[1]=0;break}}}
  for(i=0;i<todo.length;i++){var x=todo[i],el=x[0];if(!x[1]){el.classList.add('wg-gk');continue}el.classList.add('wg-g');el.style.setProperty('font-family',G,'important');if(LONG(el)){el.classList.add('wg-gl');el.style.setProperty('text-wrap','wrap','important');el.style.setProperty('word-break','normal','important');var pa=el.parentElement;if(pa&&getComputedStyle(el).display==='inline'&&!pa.classList.contains('wg-gk')&&!pa.closest('h1,h2,h3,h4')&&LONG(pa))pa.style.setProperty('text-wrap','wrap','important');}if(x[2]){el.classList.add('wg-g4');el.style.setProperty('font-weight','400','important')}if(x[3]){el.classList.add('wg-gs');el.style.setProperty('letter-spacing','.02em','important')}}}
 function flow(){var bs=document.querySelectorAll('.wg-gl'),k,j;for(k=0;k<bs.length;k++){var bl=bs[k];if(bl.closest('h1,h2,h3,h4')||bl.dataset.wgFlow)continue;var sp=bl.querySelectorAll('span');for(j=0;j<sp.length;j++){var c=getComputedStyle(sp[j]);if(c.display!=='inline-block')continue;if(c.backgroundColor!=='rgba(0, 0, 0, 0)'||parseFloat(c.paddingLeft)>0||parseFloat(c.borderLeftWidth)>0||sp[j].querySelector('img,svg'))continue;sp[j].style.setProperty('display','inline','important');sp[j].style.setProperty('white-space','normal','important')}bl.dataset.wgFlow='1'}}
 var _run=run;run=function(){_run();flow()};
