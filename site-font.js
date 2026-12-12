@@ -4,7 +4,7 @@
 var P=location.pathname;
 var MZ=/^\/magazine(\/|$)/.test(P);if(MZ&&window.__wgSfMz)return;if(MZ)window.__wgSfMz=1;var SCOPE=MZ?'.m_navigation,.p-header,header,.p-footer,.wg-fnav,nav.mzph,#wg-bc':null;
 var G='"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic Medium","Yu Gothic",YuGothic,Meiryo,"Noto Sans CJK JP",sans-serif';
-var css='.wg-g{font-family:'+G+'!important}.wg-g4{font-weight:400!important}.wg-gs{letter-spacing:.02em!important}';
+var css='.wg-g{font-family:'+G+'!important}.wg-g4{font-weight:400!important}.wg-gs{letter-spacing:.02em!important}'+(MZ?'':'@media (max-width:600px){html body [class*="card"]>:last-child,html body [class*="-box"]>:last-child{margin-bottom:0!important}html body .wgmk .mk-card{padding:20px!important}html body .wgmk section{padding-top:32px!important;padding-bottom:32px!important}}');
 function addCss(){if(document.getElementById('wg-sitefont-css'))return;var r=document.head||document.documentElement;if(!r)return;var st=document.createElement('style');st.id='wg-sitefont-css';st.textContent=css;r.appendChild(st)}addCss();
 var KEEP=/^(野崎 ?大輔|原口 ?暢之|渡邊 ?裕太朗|爾見 ?一樹|下口 ?直美)/;
 var JP=/[぀-ヿ㐀-鿿]/;
