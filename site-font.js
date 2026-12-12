@@ -1,0 +1,23 @@
+/* WG site font split (2026-12-13): headings / large / emphasis = Mincho (as-is), reading text = device gothic.
+   Source of truth: github.com/shiromeganesan/wg-site-assets/site-font.js. Excluded paths are handled elsewhere or frozen. */
+(function(){try{
+var P=location.pathname;
+if(/^\/(magazine|marketing|saas)(\/|$)/.test(P))return;
+var G='"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic Medium","Yu Gothic",YuGothic,Meiryo,"Noto Sans CJK JP",sans-serif';
+var css='.wg-g{font-family:'+G+'!important}.wg-g4{font-weight:400!important}.wg-gs{letter-spacing:.02em!important}';
+var st=document.createElement('style');st.id='wg-sitefont-css';st.textContent=css;(document.head||document.documentElement).appendChild(st);
+var KEEP=/^(野崎 ?大輔|原口 ?暢之|渡邊 ?裕太朗|爾見 ?一樹|下口 ?直美)/;
+var JP=/[぀-ヿ㐀-鿿]/;
+var MIN_HEAD=20; // px: this size and up stays Mincho
+function txt(e){var s='';for(var n=e.firstChild;n;n=n.nextSibling)if(n.nodeType===3)s+=n.data;return s.replace(/\s+/g,'')}
+function run(){var b=document.body;if(!b)return;var all=b.getElementsByTagName('*'),todo=[],i,e,t,cs,fs;
+ for(i=0;i<all.length;i++){e=all[i];if(e.classList.contains('wg-g')||e.classList.contains('wg-gk'))continue;
+  var tn=e.tagName;if(tn==='SCRIPT'||tn==='STYLE'||tn==='NOSCRIPT'||tn==='svg')continue;
+  t=txt(e);if(!t)continue;cs=getComputedStyle(e);if(!/Mincho/i.test(cs.fontFamily))continue;
+  fs=parseFloat(cs.fontSize);
+  if(fs>=MIN_HEAD||e.closest('h1,h2,h3,h4')||KEEP.test(t)){todo.push([e,0]);continue}
+  todo.push([e,1,cs.fontWeight==='500',JP.test(t)&&(parseFloat(cs.letterSpacing)||0)>fs*0.04]);}
+ for(i=0;i<todo.length;i++){var x=todo[i];if(!x[1]){x[0].classList.add('wg-gk');continue}x[0].classList.add('wg-g');if(x[2])x[0].classList.add('wg-g4');if(x[3])x[0].classList.add('wg-gs')}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+window.addEventListener('load',run);setTimeout(run,2500);
+}catch(e){try{console.warn('[wg-sitefont]',e)}catch(_){}}})();
