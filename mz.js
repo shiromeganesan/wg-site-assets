@@ -1,3 +1,4 @@
+(function(){try{var D=document.documentElement;if(!D.classList.contains('wg-fh0')){D.classList.add('wg-fh0','wg-fhold');var st=document.createElement('style');st.id='wg-fhold';st.textContent='html.wg-fhold body{opacity:0!important}';(document.head||D).appendChild(st);var done=0,rel=function(){if(done)return;done=1;requestAnimationFrame(function(){requestAnimationFrame(function(){D.classList.remove('wg-fhold')})})};setTimeout(rel,2500);var go=function(){var t=setTimeout(rel,600);try{if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){clearTimeout(t);setTimeout(rel,30)})}catch(e){}};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()}}catch(e){}})();
 /*! WHITEGLASSES キャリアマガジン「キャリアの解像度」共通スクリプト
  * 置き場所：https://github.com/shiromeganesan/wg-site-assets（mz.js）
  * 各記事の head から <script src="https://cdn.jsdelivr.net/gh/shiromeganesan/wg-site-assets@main/mz.js"></script> で読み込む。
