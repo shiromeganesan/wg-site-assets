@@ -448,3 +448,6 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
 
 
+
+/*thumbfix 20261214: 職種一覧のカード画像 v11（11職種）→ v12（12職種）*/
+(function(){var A='d41c59b6-ca45-4f28-86a8-2e18a3fc857b/card_digital-marketing-jobs_v11_w720.jpg',B='9c40113e-d028-4c44-b1a0-d55bd26f131f/card_digital-marketing-jobs_v12_w720.jpg',n=0;function f(){[].forEach.call(document.querySelectorAll('img[src*="digital-marketing-jobs_v11"],[data-img*="digital-marketing-jobs_v11"],img[srcset*="digital-marketing-jobs_v11"]'),function(e){['src','data-img','srcset','data-src'].forEach(function(a){var v=e.getAttribute(a);if(v&&v.indexOf(A)>-1)e.setAttribute(a,v.split(A).join(B))})});if(++n<20)setTimeout(f,500)}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',f);else f()})();
