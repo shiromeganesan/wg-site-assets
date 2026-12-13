@@ -412,7 +412,7 @@ function run(){addCss();var b=document.body;if(!b)return;var all=SCOPE?[].concat
   var tn=e.tagName;if(tn==='SCRIPT'||tn==='STYLE'||tn==='NOSCRIPT'||tn==='svg')continue;
   t=txt(e);if(!t)continue;cs=getComputedStyle(e);if(!/Mincho/i.test(cs.fontFamily))continue;
   fs=parseFloat(cs.fontSize);
-  if(/\d/.test(t)&&NUMT.test(t)&&!e.closest('h1,h2,h3,form,select,option,label')&&(BT(e)<=t.replace(/[\s\u2060]+/g,'').length+6||NB(e))){e.classList.add('wg-num');todo.push([e,1,false,(parseFloat(cs.letterSpacing)||0)>fs*0.04,false]);continue}
+  if(fs>=18&&/\d/.test(t)&&NUMT.test(t)&&!e.closest('h1,h2,h3,form,select,option,label')&&(BT(e)<=t.replace(/[\s\u2060]+/g,'').length+6||NB(e))){e.classList.add('wg-num');todo.push([e,1,false,(parseFloat(cs.letterSpacing)||0)>fs*0.04,false]);continue}
   if(fs>=MIN_HEAD||e.closest('h1,h2,h3,h4')||(KEEP.test(t)&&!/[のX]/.test(t.replace(KEEP,''))&&(fs>=16||parseInt(cs.fontWeight,10)>=600)&&!e.closest(NAVX))||(fs>=17&&cs.textAlign==='center'&&BT(e)<=60&&!e.closest('a,button,label,[class*="btn"],[class*="button"],'+NAVX))||(fs>=17&&parseInt(cs.fontWeight,10)>=600&&BT(e)<=40&&!e.closest('a,button,label,[class*="btn"],[class*="button"],'+NAVX))){todo.push([e,0]);continue}
   todo.push([e,1,cs.fontWeight==='500',JP.test(t)&&(parseFloat(cs.letterSpacing)||0)>fs*0.04,t.length<=4&&UNIT.test(t)]);}
  var keep=todo.filter(function(x){return !x[1]}).map(function(x){return x[0]});
@@ -434,6 +434,7 @@ window.addEventListener('load',run);setTimeout(run,2500);
 var _sch=0;function watch(){try{new MutationObserver(function(){if(_sch)return;_sch=1;requestAnimationFrame(function(){_sch=0;run()})}).observe(document.body,{childList:true,subtree:true})}catch(_){}}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',watch);else watch();
 }catch(e){try{console.warn('[wg-sitefont]',e)}catch(_){}}})();
+
 
 
 
