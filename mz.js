@@ -42,7 +42,7 @@ var w=document.createElement('div');w.className='mz-like';w.innerHTML='<p class=
 var ref=a.querySelector('.mz-related')||a.querySelector('.mz-cta');if(ref)ref.parentNode.insertBefore(w,ref);else a.appendChild(w);
 var b=w.querySelector('button'),t=w.querySelector('.mz-like-n'),bs=[b];
 function base(){t.classList.remove('msg');t.textContent=''}
-function show(v){if(typeof v==='number'){cur=v;got=true}[].forEach.call(document.querySelectorAll('.wgmz .mz-lc'),function(c){c.textContent=got?cur.toLocaleString():''});bs.forEach(function(x){x.classList.toggle('on',liked);x.setAttribute('aria-pressed',liked?'true':'false');x.title=liked?'もう一度押すと取り消せます':'解像度が上がった'});[].forEach.call(document.querySelectorAll('.mz-lth,.mz-like-h'),function(h){h.classList.toggle('off',liked)});if(!tm)base()}
+function show(v){if(typeof v==='number'){cur=v;got=true}[].forEach.call(document.querySelectorAll('.wgmz span.mz-lc'),function(c){c.textContent=got?cur.toLocaleString():''});bs.forEach(function(x){x.classList.toggle('on',liked);x.setAttribute('aria-pressed',liked?'true':'false');x.title=liked?'もう一度押すと取り消せます':'解像度が上がった'});[].forEach.call(document.querySelectorAll('.mz-lth,.mz-like-h'),function(h){h.classList.toggle('off',liked)});if(!tm)base()}
 function flash(msg){}
 function tog(x,pl){liked=!liked;try{liked?localStorage.setItem(k,'1'):localStorage.removeItem(k)}catch(e){}cur=Math.max(0,cur+(liked?1:-1));x.classList.remove('go','undo');void x.offsetWidth;x.classList.add(liked?'go':'undo');show();flash(liked?'ありがとうございます。\n編集部の励みになります。':'取り消しました。');
 fetch(EX+'?a='+(liked?'likeup':'likedown')+'&s='+s).then(function(r){return r.json()}).then(function(j){var v=Number(j.n);if(!isNaN(v)){try{localStorage.setItem('wgLikeN_'+s,String(v))}catch(e){}show(v)}}).catch(function(){});
