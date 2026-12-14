@@ -469,3 +469,20 @@ else if(boxed){if(r.height>90||r.width>640)return;a.classList.add('wg-b2');strip
 else if(alone){a.classList.add('wg-tl');if(!/←/.test(t)){stripArrow(a);a.classList.add('wg-tla')}}
 else return;a.setAttribute('data-wgbr','1');sty(a)})}
 function go(){run();setTimeout(run,800);setTimeout(run,2500)}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()})();
+
+/*label hierarchy 1214*/
+(function(){try{
+var c='html body article.wgmz .mz-tags>span{background:#eef3f9!important;color:#063067!important;box-shadow:inset 0 0 0 1px #c9d6e6!important}'
++'html body article.wgmz .mz-tags>span a{color:#063067!important}'
++'html body article.wgmz span.wg-lbl{background:transparent!important;color:#063067!important;padding:0 0 0 9px!important;border-left:3px solid #063067!important;letter-spacing:.06em!important;font-weight:700!important;line-height:1.3!important;display:inline-block!important}'
++'html body article.wgmz .mz-kpis,html body .mz-pknote{font-size:12px!important}'
++'@media(min-width:769px){html body .wgmz:not(#zh0):not(#zh1):not(#zh2):not(#zh3):not(#zh4) figure.mz-rng div.mz-hbl{word-break:keep-all!important;overflow-wrap:anywhere!important}}'
++'html body article.wgmz .wg-lft{text-align:left!important}';
+var st=document.createElement('style');st.id='wg-lblh';st.textContent=c;(document.head||document.documentElement).appendChild(st);
+function run(){
+ document.querySelectorAll('article.wgmz :is(.mz-cmt,.mz-ep) span').forEach(function(e){var t=(e.textContent||'').replace(/[⁠​\s]/g,'');if(/^(コンサルタントの視点|担当コンサルタント|支援エピソード)$/.test(t))e.classList.add('wg-lbl')});
+ document.querySelectorAll('article.wgmz p').forEach(function(p){if(p.closest('figure,table,.mz-kpi,.mz-tags,.mz-like,.wg-share,[class*=share]'))return;var cs=getComputedStyle(p);if(cs.textAlign!=='center')return;if(parseInt(cs.fontWeight)>=600||/Mincho|Serif|明朝/i.test(cs.fontFamily))return;var lh=parseFloat(cs.lineHeight)||parseFloat(cs.fontSize)*1.7;if(p.getBoundingClientRect().height/lh>2.6)p.classList.add('wg-lft')});
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+setTimeout(run,800);setTimeout(run,2500);
+}catch(e){}})();
