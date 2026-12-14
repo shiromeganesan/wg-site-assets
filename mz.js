@@ -481,8 +481,9 @@ var c='html body article.wgmz .mz-tags>span{background:#eef3f9!important;color:#
 var st=document.createElement('style');st.id='wg-lblh';st.textContent=c;(document.head||document.documentElement).appendChild(st);
 function run(){
  document.querySelectorAll('article.wgmz :is(.mz-cmt,.mz-ep) span').forEach(function(e){var t=(e.textContent||'').replace(/[⁠​\s]/g,'');if(/^(コンサルタントの視点|担当コンサルタント|支援エピソード)$/.test(t))e.classList.add('wg-lbl')});
+ if(innerWidth>768)document.querySelectorAll('figure.mz-rng .mz-hbl').forEach(function(e){function k(){if(e.style.getPropertyValue('word-break')!=='keep-all'){e.style.setProperty('word-break','keep-all','important');e.style.setProperty('overflow-wrap','anywhere','important')}}k();if(!e.__wgk){e.__wgk=1;try{new MutationObserver(k).observe(e,{attributes:true,attributeFilter:['style']})}catch(x){}}});
  document.querySelectorAll('article.wgmz p').forEach(function(p){if(p.closest('figure,table,.mz-kpi,.mz-tags,.mz-like,.wg-share,[class*=share]'))return;var cs=getComputedStyle(p);if(cs.textAlign!=='center')return;if(parseInt(cs.fontWeight)>=600||/Mincho|Serif|明朝/i.test(cs.fontFamily))return;var lh=parseFloat(cs.lineHeight)||parseFloat(cs.fontSize)*1.7;if(p.getBoundingClientRect().height/lh>2.6)p.classList.add('wg-lft')});
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
-setTimeout(run,800);setTimeout(run,2500);
+setTimeout(run,800);setTimeout(run,2500);setTimeout(run,5000);
 }catch(e){}})();
