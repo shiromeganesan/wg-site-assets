@@ -1,0 +1,8 @@
+const {chromium}=require('playwright');const fs=require('fs');
+const f=process.argv[2];const SF=f?fs.readFileSync(f,'utf8'):null;
+(async()=>{const b=await chromium.launch();
+for(const u of ['voice/','faq/','about/','business/','recruit/','']){const p=await b.newPage({viewport:{width:1280,height:900}});await p.route(/googletagmanager|google-analytics|analytics\.google|doubleclick|a=(view|like)/,x=>x.abort());if(SF)await p.route(/site-font\.js/,x=>x.fulfill({body:SF,contentType:'application/javascript'}));
+await p.addInitScript(()=>{window.__snaps=[];const snap=()=>{if(!document.body)return;const vis=getComputedStyle(document.documentElement).visibility!=='hidden'&&getComputedStyle(document.body).visibility!=='hidden'&&getComputedStyle(document.body).opacity!=='0';if(!vis)return;const a=[...document.querySelectorAll('.pera1-section div')].slice(0,800).map(e=>{const r=e.getBoundingClientRect();return Math.round(r.width)+','+Math.round(r.left)});window.__snaps.push([performance.now()|0,a])};const t=setInterval(snap,100);setTimeout(()=>clearInterval(t),5000)});
+await p.goto('https://whiteglasses.co.jp/'+u,{waitUntil:'load'});await p.waitForTimeout(5500);
+const r=await p.evaluate(()=>{const s=window.__snaps;if(!s.length)return 'nosnap';const first=s[0],last=s[s.length-1];let ch=0;for(let i=0;i<Math.min(first[1].length,last[1].length);i++)if(first[1][i]!==last[1][i])ch++;let lastChange=0;for(let k=1;k<s.length;k++){let c=0;for(let i=0;i<Math.min(s[k][1].length,s[k-1][1].length);i++)if(s[k][1][i]!==s[k-1][1][i])c++;if(c)lastChange=s[k][0]}return {firstVisible:first[0],changedEls:ch,lastChangeAt:lastChange}});
+console.log(u||'/',JSON.stringify(r));await p.close()}await b.close()})();
