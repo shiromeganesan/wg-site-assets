@@ -1,0 +1,1 @@
+(function(d){var u=d.querySelector('.mz-related ul');if(!u)return 'norel';if(u.querySelector('a[href="/magazine/retail-media-career/"]'))return 'exists';u.insertAdjacentHTML('afterbegin','<li><a data-wgo="1" href="/magazine/retail-media-career/">リテールメディアへの転職はありか？市場の伸びと、伸びる領域でキャリアをつくる勝ちパターン</a></li>');return 'added '+u.children.length})
