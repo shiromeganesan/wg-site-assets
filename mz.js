@@ -557,7 +557,7 @@ if(t==='sns'){
  var out=h('div','mzt-out');out.setAttribute('aria-live','polite');
  box.appendChild(seg('今のSNSの経験に近いものは？',P,function(i){first();var p=P[i];var s='<div class="mzt-card"><p class="mzt-ct">'+esc(p.l)+'</p><p class="mzt-cr">'+esc(p.r)+'</p><p class="mzt-cw">'+esc(p.n)+'</p></div>';
   s+='<p class="mzt-next">'+p.a.map(function(x){return '<a href="/magazine/'+x[1]+'/">'+esc(x[0])+'</a>'}).join('　')+'</p>';
-  s+='<p class="mzt-note">年収は、ホワイトグラッシーズが紹介できるSNSマーケティングの求人に書かれた金額の中央値（下限〜上限、2026年12月6日時点）です。</p>';
+  s+='<p class="mzt-note">年収と割合は、ホワイトグラッシーズが紹介できるSNSマーケティングの求人（2026年12月6日時点）をもとにしています。年収は求人に書かれた金額の中央値（下限〜上限）です。</p>';
   out.innerHTML=s;ev('result',{choice:p.l})}));
  box.appendChild(out);
 }
