@@ -563,3 +563,10 @@ if(t==='sns'){
 }
 }catch(e){}}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();setTimeout(go,1500)})();
+
+/* wg-railcc 2026-12-20：右カラム「［キャリア］の選び方」（#mz-cc）のクリックをGA4に送る */
+(function(){try{if(window.__wgRailCc)return;window.__wgRailCc=1;
+document.addEventListener('click',function(e){try{var a=e.target&&e.target.closest&&e.target.closest('#mz-cc a');if(!a||!window.gtag)return;
+var p=new URL(a.href,location.href).pathname.split('/').filter(Boolean);
+gtag('event','magazine_rail_click',{box:'career',link_slug:p[1]||'list',page_slug:location.pathname.split('/')[2]||''});}catch(x){}},true);
+}catch(e){}})();
