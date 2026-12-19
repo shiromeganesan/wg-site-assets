@@ -519,11 +519,11 @@ if(t==='salary'){
  var out=h('div','mzt-out');out.setAttribute('aria-live','polite');box.appendChild(out);var done=false;
  function bar(r,y){var mn=380,mx=800;function x(v){return Math.max(0,Math.min(100,(v-mn)/(mx-mn)*100))}
   var s='<div class="mzt-bar"><span class="mzt-band" style="left:'+x(r.lo)+'%;width:'+(x(r.hi)-x(r.lo))+'%"></span><span class="mzt-med" style="left:'+x(r.m)+'%"></span>'+(y!=null?'<span class="mzt-you" style="left:'+x(y)+'%"></span>':'')+'</div>';return s}
- function where(r,y){if(y==null)return '';if(y<r.lo)return '今の年収は、この幅より下にあります。';if(y>r.hi)return '今の年収は、この幅より上にあります。転職で年収を上げるには、この幅の方よりも大きい役割を任されることが前提になります。';return '今の年収は、この幅の中にあります。'}
+ function where(r,y){if(y==null)return '';if(y<r.lo)return '今の年収は、この幅より下にあります。';if(y>r.hi)return '今の年収は、この幅より上にあります。転職で年収を上げるには、この幅で決まった方よりも大きい役割を任されることが前提になります。';return '今の年収は、この幅の中にあります。'}
  function card(title,r,y){return '<div class="mzt-card"><p class="mzt-ct">'+esc(title)+'</p><p class="mzt-cn">中央値 約'+yen(r.m)+'</p><p class="mzt-cr">ボリュームゾーン '+r.lo+'万〜'+yen(r.hi)+'</p>'+bar(r,y)+'<p class="mzt-cw">'+where(r,y)+'</p></div>'}
  function draw(){if(st.a<0&&st.j<0){out.innerHTML='';return}var y=st.y,s='';
-  if(st.a>=0)s+=card('年齢 '+AG[st.a].l+' で入社が決まった方',AG[st.a],y);
-  if(st.j>=0)s+=card(JB[st.j].l+' として入社が決まった方',JB[st.j],y);
+  if(st.a>=0)s+=card(AG[st.a].l+'で入社が決まった方',AG[st.a],y);
+  if(st.j>=0)s+=card(JB[st.j].l+'として入社が決まった方',JB[st.j],y);
   s+='<p class="mzt-lg"><span class="mzt-lb"></span>ボリュームゾーン　<span class="mzt-lm"></span>中央値'+(y!=null?'　<span class="mzt-ly"></span>今の年収':'')+'</p>';
   s+='<p class="mzt-note">ホワイトグラッシーズの支援で入社が決まった方の、入社時の年収です（2022年10月〜2026年11月）。年齢と職種は別々に集計しているため、2つを掛け合わせた数字ではありません。市場全体の統計ではなく、関東圏・20代後半〜30代前半の方が中心です。</p>';
   if(st.a>=0&&st.j>=0){s+='<p class="mzt-next">この幅のどこで決まるかは、書類と面接で「入社後に任せられる役割」をどう伝えるかで変わります。今の経歴でどこを狙えるかは、<a href="/entry/?from=magazine-'+slug+'">キャリア設計面談</a>で一緒に整理できます。</p>';if(!done){done=true;ev('result',{age:AG[st.a].l,job:JB[st.j].l,with_salary:y!=null?'yes':'no'})}}
