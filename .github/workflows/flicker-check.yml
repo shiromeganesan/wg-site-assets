@@ -1,0 +1,24 @@
+name: flicker-check
+# チラつき禁止（2026-12-20 白メガネ社長）。共通スクリプトを更新したときと、毎週月曜の早朝に、
+# 全ページ×PC・スマホで「表示後に文字・改行・レイアウトが動かないか」を確かめる。NGなら失敗になり、GitHubからメールが届く。
+on:
+  push:
+    branches: [main]
+    paths: ['site-font.js','jbr/**','forms/**','wg-jbr-about.js','tools/linecheck.js']
+  schedule:
+    - cron: '0 20 * * 0'   # 月曜 5:00（日本時間）
+  workflow_dispatch:
+jobs:
+  linecheck:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '20' }
+      - run: npm i --no-save playwright@1 && npx playwright install --with-deps chromium
+      - name: wait for GitHub Pages
+        if: github.event_name == 'push'
+        run: sleep 120
+      - name: linecheck (whole page, published)
+        run: node tools/linecheck.js --full
