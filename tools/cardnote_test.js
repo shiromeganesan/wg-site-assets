@@ -30,7 +30,7 @@
       var w=document.createTreeWalker(p,4),n,d=null;while((n=w.nextNode())){if(n.parentNode.closest&&n.parentNode.closest('.mz-cl'))continue;var m=n.data.match(/(\d{4})\/(\d{1,2})\/(\d{1,2})/);if(m){d=new Date(+m[1],m[2]-1,+m[3]);break}}
       if(!d)continue;p.setAttribute('data-wgcn','1');
       var age=(now-d)/864e5,tg=a.querySelector('.mz-tags');
-      if(age>=-1&&age<=7&&tg&&!tg.querySelector('.mz-new')){var s=document.createElement('b');s.className='mz-new';s.textContent='NEW';tg.appendChild(s)}
+      if(age>=-1&&age<=7&&!/更新/.test(n.data)&&tg&&!tg.querySelector('.mz-new')){var s=document.createElement('b');s.className='mz-new';s.textContent='NEW';tg.appendChild(s)}
       var lg=document.createElement('span');lg.className='mz-cd-l';n.parentNode.insertBefore(lg,n);lg.appendChild(n);var sp=document.createElement('span');sp.className='mz-cd-s';sp.textContent=(d.getMonth()+1)+'/'+d.getDate();lg.parentNode.insertBefore(sp,lg);}
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
