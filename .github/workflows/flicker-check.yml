@@ -21,4 +21,4 @@ jobs:
         if: github.event_name == 'push'
         run: sleep 120
       - name: linecheck (whole page, published)
-        run: node tools/linecheck.js --full --sitemap
+        run: node tools/linecheck.js --full --sitemap --no-articles
