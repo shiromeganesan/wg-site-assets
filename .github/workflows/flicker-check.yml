@@ -4,7 +4,7 @@ name: flicker-check
 on:
   push:
     branches: [main]
-    paths: ['site-font.js','jbr/**','forms/**','wg-jbr-about.js','tools/linecheck.js']
+    paths: ['site-font.js','mz.js','mz.css','jbr/**','forms/**','wg-jbr-about.js','tools/linecheck.js']
   schedule:
     - cron: '0 20 * * 0'   # 月曜 5:00（日本時間）
   workflow_dispatch:
@@ -20,5 +20,8 @@ jobs:
       - name: wait for GitHub Pages
         if: github.event_name == 'push'
         run: sleep 120
-      - name: linecheck (whole page, published)
+      - name: linecheck site pages (whole page)
         run: node tools/linecheck.js --full --sitemap --no-articles
+      - name: linecheck magazine articles (first screen; below-the-fold layout is finished before it is scrolled into view)
+        if: always()
+        run: node tools/linecheck.js --sitemap --only-articles
