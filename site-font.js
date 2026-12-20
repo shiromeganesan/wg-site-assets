@@ -155,6 +155,8 @@ var n=0;(function r(){if(!fit()&&n++<20)setTimeout(r,250)})();addEventListener('
       if(age>=-1&&age<=7&&!/更新/.test(n.data)&&tg&&!tg.querySelector('.mz-new')){var s=document.createElement('b');s.className='mz-new';s.textContent='NEW';tg.appendChild(s)}
       var lg=document.createElement('span');lg.className='mz-cd-l';n.parentNode.insertBefore(lg,n);lg.appendChild(n);var sp=document.createElement('span');sp.className='mz-cd-s';sp.textContent=(d.getMonth()+1)+'/'+d.getDate();lg.parentNode.insertBefore(sp,lg);}
   }
+  /*cardnav 20261221: the platform's link handler cancels card clicks; open the article ourselves when nothing else did (heart excluded)*/
+  if(!window.__wgCardNav){window.__wgCardNav=1;addEventListener('click',function(e){try{if(!e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;var tg=e.target;if(!tg||!tg.closest||tg.closest('.mz-cl'))return;var a=tg.closest('.wgmz .mz-cards>a.mz-card[href]');if(!a)return;var h=a.getAttribute('href');if(!h||h.charAt(0)==='#')return;if(a.target==='_blank'){window.open(a.href,'_blank','noopener');return}location.href=a.href}catch(x){}},false)}
   css();run();if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);
   try{var q=0,mo=new MutationObserver(function(){if(!q)q=requestAnimationFrame(function(){q=0;run()})});mo.observe(document.documentElement,{childList:true,subtree:true});setTimeout(function(){mo.disconnect()},6000)}catch(e){}
 })();
