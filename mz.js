@@ -507,27 +507,29 @@ function seg(name,opts,onpick){var w=h('div','mzt-q');w.appendChild(h('p','mzt-q
 var started=false;function first(){if(!started){started=true;ev('start')}}
 var fb=box.querySelector('.mzt-fb');if(fb)fb.style.display='none';
 var t=box.getAttribute('data-tool');
+var HINT={salary:'選択肢をタップすると、その場で年収の目安に切り替わります（約10秒）',jobs:'3つの質問をタップで選ぶと、合いそうな職種が出ます（約10秒）',sns:'近いものをタップで選ぶと、年収の目安と次に進める道が出ます'}[t];if(HINT&&!box.querySelector('.mzt-hint'))box.appendChild(h('p','mzt-hint',esc(HINT)));
 
 if(t==='salary'){
  var AG=[{l:'25〜27歳',m:500,lo:450,hi:560},{l:'28〜30歳',m:510,lo:480,hi:580},{l:'31〜34歳',m:610,lo:550,hi:700},{l:'35歳以上',m:650,lo:590,hi:760}];
  var JB=[{l:'事業会社のマーケター（経験者）',m:620,lo:550,hi:690},{l:'支援会社の営業・アカウントプランナー（経験者）',m:570,lo:500,hi:650},{l:'支援会社の広告運用・コンサルタント（経験者）',m:520,lo:460,hi:590},{l:'未経験から支援会社の営業・広告運用など',m:450,lo:420,hi:520}];
  var st={a:-1,j:-1,y:null};
- box.appendChild(seg('入社するときの年齢',AG,function(i){st.a=i;first();draw()}));
- box.appendChild(seg('目指す職種・経験',JB,function(i){st.j=i;first();draw()}));
- var iw=h('div','mzt-q');iw.appendChild(h('p','mzt-ql','今の年収（任意・万円）'));var ip=h('input','mzt-in');ip.type='number';ip.inputMode='numeric';ip.min='200';ip.max='3000';ip.step='10';ip.placeholder='例：480';ip.setAttribute('aria-label','今の年収（万円）');
- ip.oninput=function(){var v=parseInt(ip.value,10);st.y=(v>=150&&v<=3000)?v:null;draw()};iw.appendChild(ip);box.appendChild(iw);
+ var sa=seg('① 入社するときの年齢',AG,function(i){st.a=i;first();draw()});sa.querySelector('.mzt-opts').classList.add('mzt-g2');box.appendChild(sa);
+ box.appendChild(seg('② 目指す職種・経験',JB,function(i){st.j=i;first();draw()}));
+ var iw=h('div','mzt-q');iw.appendChild(h('p','mzt-ql','③ 今の年収を入れる（任意）'));var ip=h('input','mzt-in');ip.type='number';ip.inputMode='numeric';ip.min='200';ip.max='3000';ip.step='10';ip.placeholder='例：480';ip.setAttribute('aria-label','今の年収（万円）');
+ ip.oninput=function(){var v=parseInt(ip.value,10);st.y=(v>=150&&v<=3000)?v:null;if(st.y!=null)first();draw()};var ir=h('div','mzt-inrow');ir.appendChild(ip);ir.appendChild(h('span','mzt-unit','万円'));iw.appendChild(ir);box.appendChild(iw);
  var out=h('div','mzt-out');out.setAttribute('aria-live','polite');box.appendChild(out);var done=false;
  function bar(r,y){var mn=380,mx=800;function x(v){return Math.max(0,Math.min(100,(v-mn)/(mx-mn)*100))}
-  var s='<div class="mzt-bar"><span class="mzt-band" style="left:'+x(r.lo)+'%;width:'+(x(r.hi)-x(r.lo))+'%"></span><span class="mzt-med" style="left:'+x(r.m)+'%"></span>'+(y!=null?'<span class="mzt-you" style="left:'+x(y)+'%"></span>':'')+'</div>';return s}
+  var s='<div class="mzt-bar'+(y!=null?' mzt-hasy':'')+'"><span class="mzt-band" style="left:'+x(r.lo)+'%;width:'+(x(r.hi)-x(r.lo))+'%"></span><span class="mzt-med" style="left:'+x(r.m)+'%"></span>'+(y!=null?'<span class="mzt-you" style="left:'+x(y)+'%"></span><span class="mzt-youl'+(x(y)<10?' mzt-l':x(y)>90?' mzt-r':'')+'" style="left:'+x(y)+'%">今の年収</span>':'')+'</div>';return s}
  function where(r,y){if(y==null)return '';if(y<r.lo)return '今の年収は、この幅より下にあります。';if(y>r.hi)return '今の年収は、この幅より上にあります。転職で年収を上げるには、この幅で決まった方よりも大きい役割を任されることが前提になります。';return '今の年収は、この幅の中にあります。'}
  function card(title,r,y){return '<div class="mzt-card"><p class="mzt-ct">'+esc(title)+'</p><p class="mzt-cn">中央値 約'+yen(r.m)+'</p><p class="mzt-cr">ボリュームゾーン '+r.lo+'万〜'+yen(r.hi)+'</p>'+bar(r,y)+'<p class="mzt-cw">'+where(r,y)+'</p></div>'}
- function draw(){if(st.a<0&&st.j<0){out.innerHTML='';return}var y=st.y,s='';
+ function draw(){if(st.a<0&&st.j<0){var ex=1,ej=0;out.innerHTML='<div class="mzt-ex"><p class="mzt-exl">表示例：「'+esc(AG[ex].l)+'」「'+esc(JB[ej].l)+'」を選んだ場合</p>'+card(AG[ex].l+'で入社が決まった方',AG[ex],null)+card(JB[ej].l+'として入社が決まった方',JB[ej],null)+'</div>';return}var y=st.y,s='';
   if(st.a>=0)s+=card(AG[st.a].l+'で入社が決まった方',AG[st.a],y);
   if(st.j>=0)s+=card(JB[st.j].l+'として入社が決まった方',JB[st.j],y);
   s+='<p class="mzt-lg"><span class="mzt-lb"></span>ボリュームゾーン　<span class="mzt-lm"></span>中央値'+(y!=null?'　<span class="mzt-ly"></span>今の年収':'')+'</p>';
   s+='<p class="mzt-note">ホワイトグラッシーズの支援で入社が決まった方の、入社時の年収です（2022年10月〜2026年11月）。年齢と職種は別々に集計しているため、2つを掛け合わせた数字ではありません。市場全体の統計ではなく、関東圏・20代後半〜30代前半の方が中心です。</p>';
   if(st.a>=0&&st.j>=0){s+='<p class="mzt-next">この幅のどこで決まるかは、書類と面接で「入社後に任せられる役割」をどう伝えるかで変わります。今の経歴でどこを狙えるかは、<a href="/entry/?from=magazine-'+slug+'">キャリア設計面談</a>で一緒に整理できます。</p>';if(!done){done=true;ev('result',{age:AG[st.a].l,job:JB[st.j].l,with_salary:y!=null?'yes':'no'})}}
   out.innerHTML=s}
+ draw();
 }
 
 if(t==='jobs'){
