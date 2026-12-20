@@ -9,3 +9,11 @@
 
 - 表示後のがたつき：`node tools/jumpcheck.js site-font.js` で、画面が見えてから5秒の間に要素の幅・位置が動いた数を測る（0件であること）。幅や余白を変える処理は、画面を出す前（DOMContentLoaded）に走らせる（2026-12-14、/voice/ の箱がリロード時に広がって見えた件）
 - パンくず（#wg-bc）が隠れていないか、ボタンの文字の大きさが変わっていないかも確認する（2026-12-14）
+
+## チラつき禁止（2026-12-20 白メガネ社長「チラつきは禁止」）
+- push 前に必ず `node tools/linecheck.js <対象ページ> --local` を実行し「OK: チラつき0件」を確認する。全ページに効く変更は引数なし（全20ページ×PC・スマホ）
+  - 画面が見えてから9秒間、画面内の文章の行の切れ目・位置・大きさを毎フレーム記録し、1回でも変わったら NG
+  - --local は手元の site-font.js・jbr/*.js・forms/*.js を差し込んで確かめる
+- 表示後に文字・改行・余白を変える処理を setTimeout（300ms・1.5秒・2.5秒後など）で動かさない。DOMContentLoaded で1回 → MutationObserver → requestAnimationFrame（同じフレームで描画前に反映）→ 12秒で disconnect の形にする
+- 改行の位置（文節の区切りなど）は、表示後のscriptで組み替えず、配信元の本文（entform.js など）に最初から入れる
+- 2026-12-20 の対処：pc orphan・pc width unify・biz fill を上の形に変更、ページhead の wg-orph（1.5秒後・2.5秒後）と wg-phr2 の wj／dot（load+0.6秒・2秒後）を site-font が描画前に先回りして実行（orph early 1220／phr pre 1220）、jbr/*.js の wg-rw（1.8秒後）を同じ形に、Shippori Mincho の読み込み途中で表示が始まる競合を font hold 1220（フォント読み込み完了まで最大1.8秒、表示を待つ）で解消
