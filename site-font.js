@@ -118,7 +118,7 @@ var n=0;(function r(){if(!fit()&&n++<20)setTimeout(r,250)})();addEventListener('
 /* cardnote-sp 20261221: magazine list SP cards like note/X timeline - no box, title left, square thumb right, category + NEW, small heart in meta row */
 (function(){
   if(!/\/magazine\/?$/.test(location.pathname))return;
-  var C='html body .wgmz:not(#zc0):not(#zc1):not(#zc2) .mz-cards>a.mz-card:not(.mz-feat):not(.mz-off)';
+  var C='html body .wgmz:not(#zc0):not(#zc1):not(#zc2) .mz-cards>a.mz-card:not(.mz-feat):not(.mz-off):not(:has(>.mz-fbody))';
   var CSS='@media (max-width:600px){'
   +'html body .wgmz:not(#zc0):not(#zc1):not(#zc2) .mz-cards:has(>a.mz-card:not(.mz-feat)){row-gap:0!important;gap:0!important}'
   +C+'{display:grid!important;grid-template-columns:minmax(0,1fr) 84px!important;grid-template-rows:auto auto 1fr!important;column-gap:14px!important;row-gap:0!important;padding:16px 2px!important;border:0!important;border-bottom:1px solid #e6ebf1!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;align-items:start!important;transition:background-color .15s;-webkit-tap-highlight-color:transparent}'
