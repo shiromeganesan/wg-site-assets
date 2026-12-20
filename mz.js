@@ -578,3 +578,9 @@ gtag('event','magazine_rail_click',{box:'career',link_slug:p[1]||'list',page_slu
 document.addEventListener('click',function(e){try{var a=e.target&&e.target.closest&&e.target.closest('aside.mz-salcard a');if(!a||!window.gtag)return;
 gtag('event','magazine_card_click',{card:'salary',link_location:'body',link_slug:'marketer-salary',page_slug:location.pathname.split('/')[2]||''});}catch(x){}},true);
 }catch(e){}})();
+
+/* wg-salchk 2026-12-20：右カラムの「年収セルフチェック」バナー（#mz-salchk）のクリックをGA4に送る */
+(function(){try{if(window.__wgSalChk)return;window.__wgSalChk=1;
+document.addEventListener('click',function(e){try{var a=e.target&&e.target.closest&&e.target.closest('a#mz-salchk');if(!a||!window.gtag)return;
+gtag('event','magazine_card_click',{card:'salary_check',link_location:'rail',link_slug:'marketer-salary',page_slug:location.pathname.split('/')[2]||''});}catch(x){}},true);
+}catch(e){}})();
