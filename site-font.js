@@ -82,3 +82,27 @@ function go(){run();setTimeout(run,800);setTimeout(run,2500)}if(document.readySt
 /*biz hero 1216b*/(function(){if(!/^\/business(\/|$)/.test(location.pathname))return;var S='html body #section-3 .p-article-img-full';var s=document.createElement('style');s.id='wg-bizhero';s.textContent='@media (min-width:769px){'+S+' .row{min-height:420px!important;align-items:stretch!important}'+S+' .col-sm.last-sm{position:relative!important;overflow:hidden}'+S+' .col-sm.last-sm .c-img{position:absolute!important;top:0;left:0;right:0;bottom:0;height:100%!important}'+S+' .col-sm.last-sm img{width:100%!important;height:100%!important;max-height:none!important;object-fit:cover;object-position:center}'+S+' .col-sm.start-xs{margin-top:0!important;display:flex!important;flex-direction:column;justify-content:center}'+S+'__contents>*:last-child,'+S+'__contents>*:last-child>*:last-child{margin-bottom:0!important}}';(document.head||document.documentElement).appendChild(s);
 function fit(){var c=document.querySelector('#section-3 .p-article-img-full__contents');if(!c)return false;var row=c.closest('.row'),tc=c.closest('.col-sm'),ic=row&&row.querySelector('.col-sm.last-sm');var P=['max-width','width','box-sizing','margin','padding','position','overflow','flex','left','top','bottom','justify-content'];if(innerWidth<769){[c,row,tc,ic].forEach(function(e){if(e)P.forEach(function(k){e.style.removeProperty(k)})});return true}var bc=document.querySelector('#wg-bc a'),L=bc?Math.round(bc.getBoundingClientRect().left):Math.round((document.documentElement.clientWidth-1080)/2);L=Math.max(40,L);var T=L+540;function st(e,a){a.forEach(function(x){e.style.setProperty(x[0],x[1],'important')})}st(c,[['max-width','none'],['width','100%'],['box-sizing','border-box'],['margin','0'],['padding','40px 48px 40px '+L+'px']]);if(row&&tc&&ic){st(row,[['position','relative'],['overflow','hidden'],['justify-content','flex-start']]);st(tc,[['flex','0 0 '+T+'px'],['max-width',T+'px'],['width',T+'px']]);st(ic,[['position','absolute'],['top','0'],['bottom','0'],['left',T+'px'],['width',Math.max(320,Math.round(row.getBoundingClientRect().width)-T)+'px'],['max-width','none'],['flex','none']])}return true}
 var n=0;(function r(){if(!fit()&&n++<20)setTimeout(r,250)})();addEventListener('load',fit);var t;addEventListener('resize',function(){clearTimeout(t);t=setTimeout(fit,100)})})();
+
+/* cardtail-sp 20261220: magazine list SP cards - keep the last 4 chars of a title together (no 1-2 char last line) */
+(function(){
+  if(!/\/magazine\/?$/.test(location.pathname))return;
+  var CSS='@media (max-width:600px){html body .wgmz:not(#zy0):not(#zy1):not(#zy2):not(#zy3):not(#zy4):not(#zy5) .mz-cards .mz-ct mz-k.mz-tail{white-space:nowrap!important}}';
+  function css(){if(document.getElementById('wg-cardtail-css'))return;var s=document.createElement('style');s.id='wg-cardtail-css';s.textContent=CSS;(document.head||document.documentElement).appendChild(s);}
+  function run(){
+    css();
+    if(!window.matchMedia||!matchMedia('(max-width:600px)').matches)return;
+    var ps=document.querySelectorAll('.wgmz .mz-cards>a.mz-card:not(.mz-feat) p.mz-ct');
+    for(var j=0;j<ps.length;j++){
+      var p=ps[j];if(p.querySelector('mz-k.mz-tail'))continue;
+      var w=document.createTreeWalker(p,4),n,ts=[];while((n=w.nextNode()))if(n.data&&n.data.trim())ts.push(n);
+      if(!ts.length)continue;
+      var last=ts[ts.length-1],par=last.parentNode,need=4,parts=[];
+      for(var i=ts.length-1;i>=0&&need>0;i--){var t=ts[i];if(t.parentNode!==par)break;var k=Math.min(need,t.data.length);parts.unshift([t,k]);need-=k;}
+      var txt='';for(var q=0;q<parts.length;q++){var x=parts[q];txt+=x[0].data.slice(-x[1]);x[0].data=x[0].data.slice(0,-x[1]);}
+      if(txt.length<2){last.data+=txt;continue;}
+      var m=document.createElement('mz-k');m.className='mz-tail';m.textContent=txt;par.insertBefore(m,last.nextSibling);
+    }
+  }
+  function go(){run();setTimeout(run,700);setTimeout(run,2200);setTimeout(run,3600);}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
+})();
