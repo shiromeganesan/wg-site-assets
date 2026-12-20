@@ -9,7 +9,7 @@ var CSS='html body aside a#mz-salchk{display:block!important;text-decoration:non
 +'html body aside a#mz-salchk .t{font-family:"Shippori Mincho B1",serif!important;font-size:19px!important;font-weight:700!important;line-height:1.5!important;color:#063067!important}'
 +'html body aside a#mz-salchk .s{font-size:12.5px!important;font-weight:400!important;line-height:1.7!important;color:#3a4656!important;margin:6px 0 0!important}'
 +'html body aside a#mz-salchk .b{margin:12px 0 0!important;background:#063067!important;color:#fff!important;font-size:14px!important;font-weight:700!important;text-align:center!important;padding:10px 8px!important;letter-spacing:.04em!important;line-height:1.5!important}';
-var H='<a id="mz-salchk" data-pr="sal" href="https://whiteglasses.co.jp/magazine/marketer-salary/#mz-tool"><style id="mz-salchk-css">'+CSS+'</style><span class="k">年収セルフチェック</span><span class="t">あなたの年収、<br>相場と比べると？</span><span class="s">年齢と職種を選ぶだけで、マーケターの年収の目安が分かります。</span><span class="b">約10秒でチェックする →</span></a>';
+var H='<style id="mz-salchk-css">'+CSS+'</style><a id="mz-salchk" data-pr="sal" href="https://whiteglasses.co.jp/magazine/marketer-salary/#mz-tool"><span class="k">年収セルフチェック</span><span class="t">あなたの年収、<br>相場と比べると？</span><span class="s">年齢と職種を選ぶだけで、マーケターの年収の目安が分かります。</span><span class="b">約10秒でチェックする →</span></a>';
 return function(d){
 var a=d.querySelector('aside.mz-rail')||d.querySelector('aside.mz-side');if(!a)return 'noaside';
 if(a.querySelector('#mz-salchk'))return 'has';
