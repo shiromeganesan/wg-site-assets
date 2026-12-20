@@ -4,9 +4,9 @@
 // 1つでも変化したら NG（3px以内の揺れは検証環境の代替フォントによるものとして除外）（終了コード1）。--local で手元の site-font.js と forms/*.js を差し込んで確かめる。
 const {chromium}=require('playwright');const fs=require('fs');const path=require('path');
 const ALL=['/','/about/','/business/','/recruit/','/saas/','/marketing/','/entry/','/company/','/faq/','/voice/','/case-study/','/member/','/member/nozaki/','/member/haraguchi/','/member/watanabe/','/member/shikami/','/customer-experience/','/contact/','/career-sheet/','/magazine/'];
-const arg=(process.argv[2]&&!process.argv[2].startsWith('--'))?process.argv[2]:'';const PAGES=arg?arg.split(','):ALL;const LOCAL=process.argv.includes('--local');const FULL=process.argv.includes('--full');const SIM=process.argv.includes('--sim');const crypto=require('crypto');const MAP=SIM?JSON.parse(fs.readFileSync(path.join(__dirname,'..','head','map.json'),'utf8')):{};
+const arg=(process.argv[2]&&!process.argv[2].startsWith('--'))?process.argv[2]:'';let PAGES=arg?arg.split(','):ALL;const LOCAL=process.argv.includes('--local');const FULL=process.argv.includes('--full');const SIM=process.argv.includes('--sim');const crypto=require('crypto');const MAP=SIM?JSON.parse(fs.readFileSync(path.join(__dirname,'..','head','map.json'),'utf8')):{};
 const R=path.join(__dirname,'..');
-(async()=>{const b=await chromium.launch();const bad=[];
+(async()=>{if(process.argv.includes('--sitemap')){const t=await (await fetch('https://whiteglasses.co.jp/sitemap.xml?v='+Date.now())).text();PAGES=[...t.matchAll(/<loc>https:\/\/whiteglasses\.co\.jp([^<]*)<\/loc>/g)].map(m=>m[1]||'/')}const b=await chromium.launch();const bad=[];
 for(const [nm,vp] of [['PC',{width:1440,height:900}],['SP',{width:390,height:844}]])for(const u of PAGES){
  const ctx=await b.newContext({viewport:vp,deviceScaleFactor:1,isMobile:nm==='SP',hasTouch:nm==='SP'});const p=await ctx.newPage();
  await p.route(/googletagmanager|google-analytics|analytics\.google|doubleclick|a=(view|like)/,r=>r.abort());
