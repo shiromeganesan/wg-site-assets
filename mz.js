@@ -572,3 +572,9 @@ document.addEventListener('click',function(e){try{var a=e.target&&e.target.close
 var p=new URL(a.href,location.href).pathname.split('/').filter(Boolean);
 gtag('event','magazine_rail_click',{box:'career',link_slug:p[1]||'list',page_slug:location.pathname.split('/')[2]||''});}catch(x){}},true);
 }catch(e){}})();
+
+/* wg-salcard 2026-12-20：本文中の「年収相場」カード（.mz-salcard）のクリックをGA4に送る */
+(function(){try{if(window.__wgSalCard)return;window.__wgSalCard=1;
+document.addEventListener('click',function(e){try{var a=e.target&&e.target.closest&&e.target.closest('aside.mz-salcard a');if(!a||!window.gtag)return;
+gtag('event','magazine_card_click',{card:'salary',link_location:'body',link_slug:'marketer-salary',page_slug:location.pathname.split('/')[2]||''});}catch(x){}},true);
+}catch(e){}})();
