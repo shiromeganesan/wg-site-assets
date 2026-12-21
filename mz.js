@@ -617,3 +617,5 @@ gtag('event','magazine_card_click',{card:'salary',link_location:'body',link_slug
 document.addEventListener('click',function(e){try{var a=e.target&&e.target.closest&&e.target.closest('a#mz-salchk');if(!a||!window.gtag)return;
 gtag('event','magazine_card_click',{card:'salary_check',link_location:'rail',link_slug:'marketer-salary',page_slug:location.pathname.split('/')[2]||''});}catch(x){}},true);
 }catch(e){}})();
+
+;/*ctalink flow 1221*/(function(){/* 記事末リンク（.mz-ctalink）の末尾くっつけ（nowrap）を外し、行末まで流し込む。iPhone SEで画面外にはみ出すため */function f(){[].forEach.call(document.querySelectorAll('article.wgmz .mz-cta .mz-ctalink .mz-tl'),function(s){while(s.firstChild)s.parentNode.insertBefore(s.firstChild,s);var p=s.parentNode;p.removeChild(s);p.normalize()})}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',f);else f()})();
