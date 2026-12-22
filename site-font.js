@@ -167,3 +167,20 @@ var n=0;(function r(){if(!fit()&&n++<20)setTimeout(r,250)})();addEventListener('
   css();run();if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);
   try{var q=0,mo=new MutationObserver(function(){if(!q)q=requestAnimationFrame(function(){q=0;run()})});mo.observe(document.documentElement,{childList:true,subtree:true});setTimeout(function(){mo.disconnect()},6000)}catch(e){}
 })();
+/* tagquery 20261222: /magazine/?t=TAG (article top bar) -> #t=TAG, the only form the list filter reads */
+(function(){
+  if(!/\/magazine\/?$/.test(location.pathname)||location.hash)return;
+  try{
+    var q=new URLSearchParams(location.search),t=q.get('t');
+    if(t!=='職種図鑑'&&t!=='書類・面接')return;
+    q.delete('t');var r=q.toString();
+    var early=!document.querySelector('.mz-topics[data-f]');
+    history.replaceState(history.state,'',location.pathname+(r?'?'+r:'')+'#t='+encodeURIComponent(t));
+    if(early)return;
+    var n=0;(function go(){
+      if(!document.querySelector('.mz-jobs')){if(n++<60)setTimeout(go,50);return}
+      var c=[].slice.call(document.querySelectorAll('.wgmz .mz-topics span[role=button]')).filter(function(x){return x.textContent.trim()===t})[0];
+      if(c&&!c.classList.contains('mz-on'))c.click();
+    })();
+  }catch(e){}
+})();
