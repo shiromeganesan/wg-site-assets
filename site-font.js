@@ -121,6 +121,7 @@ var n=0;(function r(){if(!fit()&&n++<20)setTimeout(r,250)})();addEventListener('
 (function(){
   if(!/\/magazine\/?$/.test(location.pathname))return;
   var C='html body .wgmz:not(#zc0):not(#zc1):not(#zc2) .mz-cards>a.mz-card:not(.mz-feat):not(.mz-off)';
+  var H='html body .wgmz:not(#zc0):not(#zc1):not(#zc2):not(#zc3)';
   var CSS=''
   +'html body .wgmz:not(#zc0):not(#zc1):not(#zc2) .mz-cards:has(>a.mz-card:not(.mz-feat)){row-gap:0!important;gap:0!important;grid-template-columns:minmax(0,1fr)!important}'
   +C+'{display:grid!important;grid-template-columns:minmax(0,1fr) 112px!important;grid-template-rows:auto auto auto 1fr!important;column-gap:14px!important;row-gap:0!important;padding:16px 2px!important;margin:0!important;border:0!important;border-bottom:1px solid #e6ebf1!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;align-items:start!important;transition:background-color .15s;-webkit-tap-highlight-color:transparent;height:auto!important;min-height:0!important}'
@@ -142,6 +143,9 @@ var n=0;(function r(){if(!fit()&&n++<20)setTimeout(r,250)})();addEventListener('
   +C+' .mz-cl.on .mz-cl-n{color:#E8467C!important}'
   +C+' p.mz-ct~p.mz-cd.mz-dup{display:none!important}'
   +'html body .wgmz .mz-cd-s{display:none!important}html body .wgmz .mz-tags>.mz-new{display:none}'
+  /*cardhide 20261222: chips hide cards by inline display:none / .mz-lim / data-jd; keep those hidden, the grid rule above was winning*/
+  +H+' .mz-cards>a.mz-card[style*="display: none"]{display:none!important}'+H+' .mz-cards>a.mz-card.mz-lim{display:none!important}'
+  +H+':not(.mz-mine):has(.mz-topics span:first-of-type.mz-on) .mz-cards>a.mz-card[data-jd]{display:none!important}'
   +'@media (min-width:601px){'+C+'{grid-template-columns:minmax(0,1fr) 220px!important;column-gap:28px!important;padding:24px 4px!important}'+C+':hover{background:#f7f9fc!important}'+C+' .mz-eyec{width:220px!important;border-radius:0!important;margin:2px 0 0!important}'+C+' p.mz-ct{font-size:19px!important;line-height:1.6!important}'+C+' p.mz-ct br{display:none!important}'
   +C+' p.mz-ct~p.mz-cd{display:-webkit-box!important;-webkit-box-orient:vertical!important;-webkit-line-clamp:2!important;overflow:hidden!important;grid-column:1!important;grid-row:3!important;margin:8px 0 0!important;font-family:\"Noto Sans JP\",\"Hiragino Sans\",sans-serif!important;font-size:13.5px!important;line-height:1.75!important;color:#5b6675!important}'
   +C+' p.mz-cd:not(.mz-ct~p){margin:12px 0 0!important;font-size:12.5px!important}'+C+' .mz-tags>:first-child,'+C+' .mz-tags>.mz-new{font-size:12px!important}}';
