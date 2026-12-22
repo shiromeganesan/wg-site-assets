@@ -1,0 +1,91 @@
+name: bake
+# 記事の「整形済み」を保存し直す（2026-12-23 白メガネ社長の承認。軽さ優先・ちらつき絶対NG）。
+# 記事か共通ファイルが変わったときだけ動き、検査（ちらつき・機能・見た目・速さ）に全部通ったら差し替える。落ちたら今までの方式に戻す。
+on:
+  push:
+    branches: [main]
+    paths: ['mz.js','mz.css','rail.*','bake/**']
+  schedule:
+    - cron: '7,37 * * * *'
+  workflow_dispatch:
+permissions: { contents: write, pages: write }
+concurrency: { group: bake, cancel-in-progress: false }
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    outputs: { list: '${{ steps.s.outputs.list }}' }
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - if: github.event_name == 'push'
+        run: sleep 90   # GitHub Pages の反映待ち
+      - id: s
+        run: cd bake && L=$(python3 sig.py) && echo "$L" && echo "list=$L" >> $GITHUB_OUTPUT
+  mac:
+    needs: check
+    if: needs.check.outputs.list != '[]'
+    strategy: { fail-fast: false, max-parallel: 4, matrix: { a: '${{ fromJson(needs.check.outputs.list) }}' } }
+    runs-on: macos-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install -q playwright && playwright install chromium webkit
+      - run: cd bake && python3 bake.py ${{ matrix.a.slug }} c-pc,w-sp,w-pc
+      - uses: actions/upload-artifact@v4
+        with: { name: 'raw-mac-${{ matrix.a.slug }}', path: bake/out/ }
+  linux:
+    needs: check
+    if: needs.check.outputs.list != '[]'
+    strategy: { fail-fast: false, max-parallel: 4, matrix: { a: '${{ fromJson(needs.check.outputs.list) }}' } }
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - run: sudo apt-get install -y -q fonts-noto-cjk >/dev/null && pip install -q playwright && playwright install --with-deps chromium >/dev/null
+      - run: cd bake && python3 bake.py ${{ matrix.a.slug }} c-sp
+      - uses: actions/upload-artifact@v4
+        with: { name: 'raw-linux-${{ matrix.a.slug }}', path: bake/out/ }
+  publish:
+    needs: [check, mac, linux]
+    if: always() && needs.check.result == 'success' && needs.check.outputs.list != '[]'
+    strategy: { fail-fast: false, max-parallel: 1, matrix: { a: '${{ fromJson(needs.check.outputs.list) }}' } }
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-node@v4
+        with: { node-version: '20' }
+      - id: v
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with: { pattern: 'raw-*-${{ matrix.a.slug }}', path: bake/out, merge-multiple: true }
+      - id: t
+        continue-on-error: true
+        env: { BAKE_SIG: '${{ matrix.a.sig }}' }
+        run: |
+          set -e -o pipefail
+          sudo apt-get install -y -q fonts-noto-cjk >/dev/null; pip install -q playwright fonttools brotli; playwright install --with-deps chromium webkit >/dev/null
+          cd bake; npm i --no-save --prefix . @expo-google-fonts/shippori-mincho-b1 >/dev/null
+          python3 extract.py; python3 compile.py ${{ matrix.a.slug }}; node --check dist/lite.js
+          python3 verify.py ${{ matrix.a.slug }} | tee result.txt
+      - name: commit
+        run: |
+          S=${{ matrix.a.slug }}; mkdir -p b bake/log; [ -f bake/result.txt ] && cp bake/result.txt bake/log/$S.txt
+          git config user.name bake-bot; git config user.email noreply@github.com
+          for i in 1 2 3 4; do
+            git fetch -q origin main; git reset -q --soft origin/main; git reset -q; git checkout -q -- . 
+            [ -f bake/result.txt ] && cp bake/result.txt bake/log/$S.txt
+            if [ "${{ steps.t.outcome }}" = success ]; then cp bake/dist/b/$S-* bake/dist/b/manifest.json b/; cp bake/dist/lite.js lite.js; M="bake: $S を保存し直した"; else (cd bake && python3 off.py $S ${{ matrix.a.sig }}); M="bake: $S は検査NG。今までの方式に戻した"; fi
+            git add b bake/log; [ -f lite.js ] && git add lite.js; git diff --cached --quiet && break
+            git commit -qm "$M"; git push -q origin HEAD:main && break; sleep 5
+          done
+      - name: GitHub Pages に反映
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: gh api -X POST repos/${{ github.repository }}/pages/builds || true
+      - if: steps.t.outcome != 'success'
+        run: exit 1

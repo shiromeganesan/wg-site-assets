@@ -1,0 +1,18 @@
+# 記事と共通ファイルの「指紋」を作り、前回と違う記事だけを返す
+import hashlib,re,sys,glob
+from common import *
+import urllib.request
+def get(u):
+  return urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 Chrome/140 Safari/537.36'}),timeout=60).read().decode()
+def sig(slug):
+  t=get(SITE+slug+'/');b=t[t.index('id="section-27"'):];b=re.sub(r'\?\d{9,}','',b);b=re.sub(r'(csrf|token)[^>]*>','',b)
+  h=hashlib.md5(b.encode())
+  for f in ['mz.js','mz.css']+sorted(x for x in os.listdir(ROOT) if x.startswith('rail.'))+['bake/'+x for x in ('bake.py','compile.py','extract.py','head.js','common.py')]:h.update(open(os.path.join(ROOT,f),'rb').read())
+  return h.hexdigest()[:12]
+if __name__=='__main__':
+  p=os.path.join(ROOT,'b','manifest.json');M=json.load(open(p)) if os.path.exists(p) else {}
+  o=[]
+  for s in json.load(open(os.path.join(HERE,'slugs.json'))):
+    g=sig(s);m=M.get(s,{})
+    if '--force' in sys.argv or g not in(m.get('sig'),m.get('ng')):o.append({'slug':s,'sig':g})
+  print(json.dumps(o))
