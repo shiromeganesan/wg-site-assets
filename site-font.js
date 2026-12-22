@@ -184,3 +184,49 @@ var n=0;(function r(){if(!fit()&&n++<20)setTimeout(r,250)})();addEventListener('
     })();
   }catch(e){}
 })();
+/* listmore 20261223: magazine list - every chip starts with 12 cards (SP 10), "もっと見る" adds 10; all links stay in the HTML. Sidebar job lists fold. */
+(function(){
+  if(!/\/magazine\/?$/.test(location.pathname))return;
+  var STEP=10,SLACK=2,BASE=innerWidth<=600?10:12,shown={},ready=false,W,box,tp,cards,mw,mb,SK='wgMzLm';
+  var R='html body .wgmz:not(#zc0):not(#zc1):not(#zc2):not(#zc3):not(#zc4)';
+  var s=document.createElement('style');s.id='wg-listmore-css';
+  s.textContent=R+' .mz-cards>a.mz-card.mz-lm{display:none!important}'
+  +R+' .mz-morew:not(.mz-lmw){display:none!important}'
+  +R+' .mz-lmw button{min-width:320px;min-height:48px;border-radius:0}'
+  +R+' .mz-side .mz-zk:not(.mz-zko) ul{display:none!important}'
+  +R+' .mz-side .mz-zk p.mz-zk-lh{display:flex!important;align-items:center;justify-content:space-between;min-height:44px;margin-bottom:0!important;color:#063067!important;font-weight:700!important;cursor:pointer;-webkit-tap-highlight-color:transparent}'
+  +R+' .mz-side .mz-zk p.mz-zk-lh::after{content:"＋";font-size:15px;font-weight:700;color:#063067;line-height:1}'
+  +R+' .mz-side .mz-zk.mz-zko p.mz-zk-lh::after{content:"－"}'
+  +'@media(max-width:600px){'+R+' .mz-lmw button{width:100%;min-width:0}'+R+' .mz-lmw{margin-bottom:32px}}';
+  (document.head||document.documentElement).appendChild(s);
+  function key(){var o=document.querySelector('.wgmz .mz-topics .mz-on,.wgmz .mz-jobs .mz-on');return !o||o===tp.querySelector('span')?'new':o.textContent.trim()}
+  function ev(n,p){if(window.gtag){try{gtag('event',n,p)}catch(e){}}}
+  function list(k){var mine=W.classList.contains('mz-mine');return cards.filter(function(a){return a.style.display!=='none'&&!(mine&&a.classList.contains('mz-off'))&&!(k==='new'&&a.hasAttribute('data-jd'))})}
+  function apply(){
+    var k=key(),l=list(k),n=shown[k]||BASE;if(l.length-n<=SLACK)n=l.length;
+    cards.forEach(function(a){if(a.classList.contains('mz-lim'))a.classList.remove('mz-lim');var i=l.indexOf(a),h=i>=n;if(a.classList.contains('mz-lm')!==h)a.classList.toggle('mz-lm',h)});
+    var r=l.length-n,t='もっと見る（残り'+r+'本）';
+    if(mw.classList.contains('on')!==(r>0))mw.classList.toggle('on',r>0);
+    if(r>0&&mb.getAttribute('data-n')!==String(r)){mb.setAttribute('data-n',r);mb.textContent=t}
+    return {k:k,l:l,n:n};
+  }
+  function fold(){[].forEach.call(document.querySelectorAll('.wgmz .mz-side .mz-zk'),function(z,i){
+    var p=z.querySelector('p.mz-zk-lh'),u=z.querySelector('ul');if(!p||!u||p.hasAttribute('aria-expanded'))return;
+    u.id=u.id||'mz-zkl-'+i;p.setAttribute('role','button');p.setAttribute('tabindex','0');p.setAttribute('aria-expanded','false');p.setAttribute('aria-controls',u.id);
+    function tg(){var o=z.classList.toggle('mz-zko');p.setAttribute('aria-expanded',o?'true':'false');if(o)ev('magazine_zukan_open',{tag:z.classList.contains('mz-zk-saas')?'saas':'marketing'})}
+    p.addEventListener('click',tg);p.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();tg()}});
+  })}
+  function init(){
+    if(ready)return true;tp=document.querySelector('.wgmz .mz-topics');box=document.querySelector('.wgmz .mz-cards');
+    if(!tp||!box||!tp.getAttribute('data-f'))return false;
+    ready=true;W=box.closest('.wgmz');cards=[].slice.call(box.querySelectorAll('a.mz-card'));
+    try{var nv=performance.getEntriesByType('navigation')[0],b=JSON.parse(sessionStorage.getItem(SK)||'null');if(nv&&nv.type==='back_forward'&&b&&b.u===location.pathname+location.hash&&Date.now()-b.t<18e5)shown=b.s||{}}catch(e){}
+    mw=document.createElement('div');mw.className='mz-morew mz-lmw';mb=document.createElement('button');mb.type='button';mw.appendChild(mb);box.parentNode.insertBefore(mw,box.nextSibling);
+    mb.addEventListener('click',function(){var c=apply();shown[c.k]=c.n+STEP;var d=apply(),f=d.l[c.n];if(f)try{f.focus({preventScroll:true})}catch(e){}ev('magazine_more',{tag:c.k,shown:d.n})});
+    addEventListener('pagehide',function(){try{sessionStorage.setItem(SK,JSON.stringify({u:location.pathname+location.hash,s:shown,t:Date.now()}))}catch(e){}});
+    apply();var mo=new MutationObserver(apply);cards.forEach(function(a){mo.observe(a,{attributes:true,attributeFilter:['class','style']})});mo.observe(tp,{attributes:true,attributeFilter:['class'],subtree:true});
+    return true;
+  }
+  function go(){fold();if(init())return;var m=new MutationObserver(function(){fold();if(init())m.disconnect()});m.observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['data-f']});setTimeout(function(){m.disconnect()},12000)}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
+})();
