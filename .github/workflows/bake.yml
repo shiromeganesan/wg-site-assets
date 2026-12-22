@@ -45,7 +45,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: { ref: main }
-      - run: sudo apt-get install -y -q fonts-noto-cjk >/dev/null && pip install -q playwright && playwright install --with-deps chromium >/dev/null
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: sudo apt-get update -q >/dev/null; sudo apt-get install -y -q fonts-noto-cjk >/dev/null && pip install -q playwright && playwright install --with-deps chromium >/dev/null
       - run: cd bake && python3 bake.py ${{ matrix.a.slug }} c-sp
       - uses: actions/upload-artifact@v4
         with: { name: 'raw-linux-${{ matrix.a.slug }}', path: bake/out/ }
@@ -60,6 +62,8 @@ jobs:
         with: { ref: main }
       - uses: actions/setup-node@v4
         with: { node-version: '20' }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
       - id: v
         continue-on-error: true
         uses: actions/download-artifact@v4
@@ -69,10 +73,11 @@ jobs:
         env: { BAKE_SIG: '${{ matrix.a.sig }}' }
         run: |
           set -e -o pipefail
-          sudo apt-get install -y -q fonts-noto-cjk >/dev/null; pip install -q playwright fonttools brotli; playwright install --with-deps chromium webkit >/dev/null
+          exec > >(tee bake/result.txt) 2>&1
+          sudo apt-get update -q >/dev/null; sudo apt-get install -y -q fonts-noto-cjk >/dev/null; pip install -q playwright fonttools brotli; playwright install --with-deps chromium webkit >/dev/null
           cd bake; npm i --no-save --prefix . @expo-google-fonts/shippori-mincho-b1 >/dev/null
           python3 extract.py; python3 compile.py ${{ matrix.a.slug }}; node --check dist/lite.js
-          python3 verify.py ${{ matrix.a.slug }} | tee result.txt
+          python3 verify.py ${{ matrix.a.slug }}
       - name: commit
         run: |
           S=${{ matrix.a.slug }}; mkdir -p b bake/log; [ -f bake/result.txt ] && cp bake/result.txt bake/log/$S.txt
