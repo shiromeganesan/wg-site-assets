@@ -25,6 +25,7 @@ with sync_playwright() as p:
   b=p.chromium.launch();c=b.new_context(java_script_enabled=False);g=c.new_page();r=g.goto(U,timeout=90000);src=r.text()
   h=g.evaluate("()=>{"+HASH+";return window.__h()}");srcst=g.evaluate("[...document.querySelectorAll('style')].map(x=>x.id+'|'+x.textContent)");b.close();print('hash',h)
   for eng,nm in(('chromium','c'),('webkit','w')):
+    if not any(o.startswith(nm+'-') for o in ONLY):continue
     b=getattr(p,eng).launch()
     for k in('sp','pc'):
       if nm+'-'+k not in ONLY:continue
