@@ -314,3 +314,18 @@ html body .wgmz aside.mz-salcard .mz-nw{white-space:nowrap!important}
 @media (max-width:360px){html body .wgmz aside.mz-salcard .mz-salcard-img,html body .wgmz aside.mz-salcard .mz-salcard-img img{flex-basis:80px!important;width:80px!important}html body .wgmz aside.mz-salcard .mz-salcard-t{font-size:14.5px!important}}
 @media (prefers-reduced-motion:reduce){html body .wgmz aside.mz-salcard a.mz-salcard-a:hover{transform:none}}
 /*rank10 20261220：右カラムのランキングを10位まで・サムネなし・PCは13px2行*/html body .wgmz:not(#zz0):not(#zz1):not(#zz2) .mz-rail ol.mz-pick>li>a img{display:none!important}html body .wgmz:not(#zz0):not(#zz1):not(#zz2) .mz-rail ol.mz-pick>li:first-child>a::before{grid-column:1!important;grid-row:1!important}html body .wgmz:not(#zz0):not(#zz1):not(#zz2) .mz-rail ol.mz-pick>li:first-child>a>span{grid-column:2!important;grid-row:1!important}/*rank10b 20261220：MarkeZineと同じく全文表示・追従なし*/@media (min-width:1200px){html body .wgmz:not(#zz0):not(#zz1):not(#zz2):not(#zz3) .mz-rail .mz-stk{position:static!important;top:auto!important}}
+
+/* 相談Q&A 20261223 */
+html body article.wgmz .mz-sodan{margin:34px 0 38px;border:1px solid #c9d4e2;background:#fff}
+html body article.wgmz:not(#z0):not(#z1):not(#z2) .mz-sodan p{margin:0!important;word-break:normal!important;line-break:strict!important;text-wrap:wrap!important}
+html body article.wgmz .mz-sodan .mz-sodanq{padding:18px 20px 20px;background:#eaf2fa}
+html body article.wgmz:not(#z0):not(#z1):not(#z2) .mz-sodan p.mz-sodanl{font-size:13px!important;font-weight:700!important;color:#063067!important;line-height:1.6!important}
+html body article.wgmz:not(#z0):not(#z1):not(#z2) .mz-sodan p.mz-sodanw{margin:2px 0 10px!important;font-size:13px!important;color:#4a5a70!important;line-height:1.6!important}
+html body article.wgmz:not(#z0):not(#z1):not(#z2) .mz-sodan p.mz-sodant{font-size:18px!important;font-weight:700!important;color:#063067!important;line-height:1.65!important}
+html body article.wgmz .mz-sodan .mz-sodana{padding:18px 20px 20px}
+html body article.wgmz:not(#z0):not(#z1):not(#z2) .mz-sodan .mz-sodana p{font-size:16px!important;line-height:1.9!important}
+html body article.wgmz:not(#z0):not(#z1):not(#z2) .mz-sodan .mz-sodana p.mz-sodanl{margin:0 0 6px!important;font-size:13px!important;line-height:1.6!important}
+html body article.wgmz:not(#z0):not(#z1):not(#z2) .mz-sodan .mz-sodana p+p:not(.mz-sodann){margin-top:12px!important}
+html body article.wgmz:not(#z0):not(#z1):not(#z2) .mz-sodan .mz-sodana p.mz-sodanl+p{margin-top:0!important}
+html body article.wgmz:not(#z0):not(#z1):not(#z2) .mz-sodan p.mz-sodann{margin-top:14px!important;font-size:13px!important;color:#4a5a70!important;line-height:1.7!important}
+@media(max-width:600px){html body article.wgmz .mz-sodan .mz-sodanq,html body article.wgmz .mz-sodan .mz-sodana{padding:16px}html body article.wgmz:not(#z0):not(#z1):not(#z2) .mz-sodan p.mz-sodant{font-size:17px!important}}

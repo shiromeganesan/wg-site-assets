@@ -357,33 +357,46 @@ function g(){f();setTimeout(f,600);setTimeout(f,1800);setTimeout(f,4000)}if(docu
 ;/*cta lead 1215*/window.WGCTAL={"account-planner": "業界大手と業界中堅、どちらが合うかを一緒に整理しませんか。", "ad-ops": "支援会社と事業会社、どちらで運用を続けるか整理しませんか。", "ad-ops-ai-future": "いまの運用経験がこの先どこで生きるか、確かめませんか。", "ad-ops-next-career": "深めるか、広げるか。次に積む経験を一緒に決めませんか。", "agency-sales-ai": "フロントの経験が次にどこで生きるか、確かめませんか。", "agency-stay-or-leave": "転職するか残るかを、一緒に整理しませんか。", "agency-to-consulting": "コンサルティングファームか広告会社か、いまの経験に合う道を一緒に整理しませんか。", "agency-to-inhouse": "どちらが合うかを、一緒に整理しませんか。", "brand-manager": "ブランドを任されるまでの道筋を、一緒に描きませんか。", "business-planning": "いまの経験で事業企画に進めるか、確かめませんか。", "career-change-to-ad-ops": "未経験から狙える職種を、一緒に確かめませんか。", "corporate-planning": "いまの経験で経営企画に進めるか、確かめませんか。", "crm-ma": "いまの経験でCRMの仕事に進めるか、確かめませんか。", "customer-success": "カスタマーサクセスが自分に合うか、確かめませんか。", "data-research": "いまの経験で分析の仕事に進めるか、確かめませんか。", "digital-marketing-career-change": "いまの経験の見せ方を、一緒に整えませんか。", "digital-marketing-jobs": "自分に合う職種を、一緒に絞り込みませんか。", "field-sales": "いまの営業経験がSaaSで通用するか、確かめませんか。", "growth-marketing": "グロースやPMMに進めるか、一緒に確かめませんか。", "inhouse-marketer": "事業会社のマーケターに進めるか、確かめませんか。", "inhouse-to-agency": "支援会社で経験がどう生きるか、一緒に整理しませんか。", "inside-sales": "インサイドセールスの次の一歩を、一緒に描きませんか。", "interview-pass-reasons": "あなたの経験の伝え方を、一緒に整えます。", "interview-rejection-reasons": "次の面接で何を変えるか、一緒に整理しませんか。", "marketer-career-path": "あなたの経験から、次に進む順番を一緒に描きませんか。", "marketer-generalist": "どこまで任されるマーケターを目指せるか、確かめませんか。", "marketer-interview": "あなたの経験の伝え方を、一緒に整えます。", "marketer-market-value": "いまの経験で評価される強みを、一緒に見つけませんか。", "marketer-resume": "あなたの経験の伝え方を、一緒に整えます。", "marketer-salary": "いまの経験で狙える年収を、一緒に確かめませんか。", "marketing-consultant": "いまの経験でコンサルタントに進めるか、確かめませんか。", "offer-compare": "どの内定を選ぶか、一緒に整理しませんか。", "product-manager": "いまの経験でPdMに進めるか、確かめませんか。", "public-relations": "いまの経験で広報・PRに進めるか、確かめませんか。", "saas-company-choice": "どのSaaS企業を選ぶか、一緒に整理しませんか。", "saas-jobs": "自分に合うSaaSの職種を、一緒に絞り込みませんか。", "sales-promotion": "いまの経験で販促や宣伝に進めるか、確かめませんか。", "seo-content": "SEOやコンテンツの仕事に進めるか、確かめませんか。", "sns-marketing": "いまの経験でSNSの仕事に進めるか、確かめませんか。"};
 /* 2026-12-06 記事の途中の相談の入口（.mz-mid）。2つ目のh2の前（最初の節を読み終えたところ）に1つだけ置く。リンクは /entry/?from=magazine-<slug>-mid */
 (function(){
-var T={
- sal:['自分の年収が、業界の相場で見てどの位置か確かめたい方へ','キャリア設計面談では、業界出身のコンサルタントがご経験と年収をうかがい、いまの立ち位置と次の選択肢を一緒に整理します。'],
- doc:['書類や面接の準備を、一人で抱えていませんか','キャリア設計面談では、これまでの経験のどこが評価につながるかを一緒に言葉にし、応募先ごとの書類と面接の準備までお手伝いします。'],
- sel:['転職するか残るかも含めて、選択肢を整理したい方へ','ホワイトグラッシーズは、転職を前提としないキャリア設計支援です。キャリア設計面談では、いまの会社で続ける道も含めて、次の一手を一緒に考えます。'],
- inexp:['未経験からの一歩を、どこから踏み出すか迷っている方へ','キャリア設計面談では、いまのご経験が生きる職種と、未経験から入りやすい会社の選び方を一緒に整理します。'],
- job:['この仕事に、自分の経験がどう生きるか確かめたい方へ','キャリア設計面談では、業界出身のコンサルタントがご経験と志向をうかがい、合う職種と会社の選び方を一緒に整理します。']
+/* choices 20261223：目的を選ぶと説明が替わる。説明4つは同じ場所に重ねて高さを固定（押しても枠が伸び縮みしない） */
+var C={
+ value:['市場価値を知りたい','ご経験と年収をうかがい、業界の相場で見た今の立ち位置と、次に狙える選択肢を一緒に整理します。'],
+ stay:['残るか迷っている','転職は前提にしません。いまの会社で続ける道も含めて、次の一手を一緒に考えます。'],
+ doc:['書類と面接の準備','これまでの経験のどこが評価につながるかを一緒に言葉にし、書類と面接での伝え方を整えます。'],
+ offer:['内定先を比べたい','仕事の中身、年収の内訳、この先のキャリアを並べて、ご自身が選ぶための軸を整理します。'],
+ fit:['経験を生かしたい','ご経験と志向をうかがい、合う職種と会社の選び方を一緒に整理します。'],
+ inexp:['未経験から始めたい','いまのご経験が生きる職種と、未経験から入りやすい会社の選び方を一緒に整理します。']
 };
-var M={'marketer-salary':'sal','marketer-market-value':'sal','marketer-resume':'doc','marketer-interview':'doc','interview-pass-reasons':'doc','interview-rejection-reasons':'doc','agency-to-consulting':'sel','agency-to-inhouse':'sel','agency-sales-ai':'sel','agency-stay-or-leave':'sel','inhouse-to-agency':'sel','ad-ops-ai-future':'sel','ad-ops-next-career':'sel','career-change-to-ad-ops':'inexp'};
+var T={sal:['value','stay','doc','offer'],doc:['doc','value','stay','offer'],sel:['stay','value','doc','offer'],off:['offer','stay','value','doc'],inexp:['inexp','fit','doc','stay'],job:['fit','value','stay','doc']};
+var M={'marketer-salary':'sal','marketer-market-value':'sal','marketer-resume':'doc','marketer-interview':'doc','interview-pass-reasons':'doc','interview-rejection-reasons':'doc','agency-to-consulting':'sel','agency-to-inhouse':'sel','agency-sales-ai':'sel','agency-stay-or-leave':'sel','inhouse-to-agency':'sel','ad-ops-ai-future':'sel','ad-ops-next-career':'sel','career-change-to-ad-ops':'inexp','offer-compare':'off','saas-company-choice':'off','marketer-career-path':'sel','digital-marketing-career-change':'sel','retail-media-career':'sel'};
 function css(){if(document.getElementById('mz-mid-css'))return;var s=document.createElement('style');s.id='mz-mid-css';
 s.textContent='html body article.wgmz .mz-mid{margin:34px 0 38px;padding:22px 22px 24px;background:#fff;border:1px solid #c9d4e2;border-top:4px solid #063067}'
-+'html body article.wgmz .mz-mid p.mz-midt{margin:0 0 10px!important;font-weight:700!important;color:#063067!important;font-size:17px!important;line-height:1.6!important}'
-+'html body article.wgmz .mz-mid p.mz-midp{margin:0 0 8px!important;font-size:15px!important;line-height:1.85!important;word-break:normal!important;line-break:strict!important}'
-+'html body article.wgmz .mz-mid p.mz-midn{margin:0 0 16px!important;font-size:13px!important;color:#4a5a70!important;line-height:1.7!important}'
++'html body article.wgmz:not(#z0):not(#z1):not(#z2) .mz-mid p.mz-midt{margin:0 0 10px!important;font-weight:700!important;color:#063067!important;font-size:17px!important;line-height:1.6!important}'
++'html body article.wgmz:not(#z0):not(#z1):not(#z2) .mz-mid p.mz-midq{margin:0 0 8px!important;font-size:14px!important;color:#4a5a70!important;line-height:1.6!important}'
++'html body article.wgmz .mz-mid .mz-midc{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 14px}'
++'html body article.wgmz .mz-mid .mz-midc button{appearance:none;-webkit-appearance:none;margin:0;min-height:48px;padding:8px 6px;border:1px solid #9fb2ca;border-radius:0;background:#fff;color:#063067;font:inherit;font-size:14px;font-weight:700;line-height:1.4;letter-spacing:0;cursor:pointer;word-break:auto-phrase}'
++'html body article.wgmz .mz-mid .mz-midc button[aria-pressed=true]{background:#d6e6f5;border-color:#063067;box-shadow:inset 0 0 0 1px #063067}'
++'html body article.wgmz .mz-mid .mz-midc button:focus-visible{outline:2px solid #063067;outline-offset:2px}'
++'html body article.wgmz .mz-mid .mz-midx{display:grid;margin:0 0 8px}html body article.wgmz .mz-mid .mz-midx>p{grid-area:1/1;visibility:hidden}html body article.wgmz .mz-mid .mz-midx>p.on{visibility:visible}'
++'@media(hover:hover){html body article.wgmz .mz-mid .mz-midc button:not([aria-pressed=true]):hover{background:#f1f6fb}}'
++'html body article.wgmz:not(#z0):not(#z1):not(#z2) .mz-mid p.mz-midp{margin:0 0 8px!important;font-size:15px!important;line-height:1.85!important;word-break:normal!important;line-break:strict!important}'
++'html body article.wgmz:not(#z0):not(#z1):not(#z2) .mz-mid p.mz-midn{margin:0 0 16px!important;font-size:13px!important;color:#4a5a70!important;line-height:1.7!important}'
 +'html body article.wgmz .mz-mid a.mz-midb{display:block;max-width:420px;margin:0 auto;padding:14px 12px;background:#063067;color:#fff!important;text-align:center;text-decoration:none!important;font-weight:700;font-size:16px;letter-spacing:.04em;border-radius:2px}'
 +'html body article.wgmz .mz-mid a.mz-midb:hover{opacity:.88}'
-+'html body article.wgmz .mz-mid a.mz-midb{white-space:nowrap}'+'@media(max-width:400px){html body article.wgmz .mz-mid{padding:18px 16px 20px}html body article.wgmz .mz-mid p.mz-midt{font-size:16px!important}html body article.wgmz .mz-mid a.mz-midb{font-size:15px;letter-spacing:0;padding:14px 8px}}';
++'html body article.wgmz .mz-mid a.mz-midb{white-space:nowrap}'+'html body article.wgmz .mz-mid{container-type:inline-size}@container(max-width:276px){html body article.wgmz .mz-mid .mz-midc button{font-size:12px;padding:8px 0;white-space:nowrap}}@container(max-width:229px){html body article.wgmz .mz-mid .mz-midc{grid-template-columns:1fr;gap:6px}html body article.wgmz .mz-mid .mz-midc button{min-height:42px;font-size:14px}}@media(max-width:400px){html body article.wgmz .mz-mid{padding:18px 16px 20px}html body article.wgmz:not(#z0):not(#z1):not(#z2) .mz-mid p.mz-midt{font-size:16px!important}html body article.wgmz .mz-mid a.mz-midb{font-size:15px;letter-spacing:0;padding:14px 8px}}';
 (document.head||document.documentElement).appendChild(s)}
 function go(){try{
 var a=document.querySelector('article.wgmz');if(!a||a.querySelector('.mz-mid'))return;
 var slug=(location.pathname.match(/\/magazine\/([^\/]+)/)||[])[1];if(!slug)return;
 var hs=[].filter.call(a.querySelectorAll('h2'),function(h){return !h.closest('.mz-faq,#mz-faq,.mz-cta,.mz-related,aside')&&!/よくある質問|支援エピソード|関連/.test(h.textContent)});
 if(hs.length<2)return;var at=hs[1];
-var k=M[slug]||'job',t=T[k].slice();var WL=window.WGCTAL||{};if(WL[slug])t[0]=WL[slug];css();
+var k=M[slug]||'job',ks=T[k],cur=ks[0];var WL=window.WGCTAL||{},ttl=WL[slug]||'いまの経験とこれからの選択肢を、一緒に整理しませんか。';css();
 var d=document.createElement('div');d.className='mz-mid';d.setAttribute('data-mid',k);
-d.innerHTML='<p class="mz-midt">'+t[0]+'</p><p class="mz-midp mzbody" data-flow>'+t[1]+'</p><p class="mz-midn mzbody" data-flow>ご相談は無料です。オンライン対面型で、60〜90分ほどお話をうかがいます。</p><a class="mz-midb" href="https://whiteglasses.co.jp/entry/?from=magazine-'+slug+'-mid">キャリア設計面談を申し込む</a>';
+d.innerHTML='<p class="mz-midt">'+ttl+'</p><p class="mz-midq">いちばん近いものを選んでください</p><div class="mz-midc" role="group" aria-label="ご相談の目的">'+ks.map(function(c){return '<button type="button" data-c="'+c+'" aria-pressed="'+(c===cur)+'">'+C[c][0]+'</button>'}).join('')+'</div><div class="mz-midx" aria-live="polite">'+ks.map(function(c){return '<p class="mz-midp mzbody'+(c===cur?' on':'')+'" data-flow data-c="'+c+'">'+C[c][1]+'</p>'}).join('')+'</div><p class="mz-midn mzbody" data-flow>ご相談は無料です。オンライン対面型で、60〜90分ほどお話をうかがいます。</p><a class="mz-midb" href="https://whiteglasses.co.jp/entry/?from=magazine-'+slug+'-mid">キャリア設計面談を申し込む</a>';
 at.parentNode.insertBefore(d,at);
-d.querySelector('a').addEventListener('click',function(){try{window.gtag&&gtag('event','magazine_mid_cta_click',{slug:slug,theme:k})}catch(e){}});
+var picked=false;d.querySelector('.mz-midc').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;cur=b.getAttribute('data-c');picked=true;
+d.querySelectorAll('.mz-midc button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});d.querySelectorAll('.mz-midx>p').forEach(function(x){x.classList.toggle('on',x.getAttribute('data-c')===cur)});
+try{window.gtag&&gtag('event','magazine_mid_choice',{slug:slug,choice:cur})}catch(_){}});
+d.querySelector('a.mz-midb').addEventListener('click',function(){try{window.gtag&&gtag('event','magazine_mid_cta_click',{slug:slug,theme:k,choice:picked?cur:'default'})}catch(e){}});
 }catch(e){}}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
 setTimeout(go,1500);
