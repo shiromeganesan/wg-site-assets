@@ -1,0 +1,33 @@
+
+Running kernel seems to be up-to-date.
+
+Restarting services...
+
+Service restarts being deferred:
+ systemctl restart hosted-compute-agent.service
+
+No containers need to be restarted.
+
+No user sessions are running outdated binaries.
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+
+Running kernel seems to be up-to-date.
+
+Restarting services...
+ systemctl restart packagekit.service
+
+Service restarts being deferred:
+ systemctl restart hosted-compute-agent.service
+
+No containers need to be restarted.
+
+No user sessions are running outdated binaries.
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+func 61 KB / mz.js 220 KB
+Traceback (most recent call last):
+  File "/home/runner/work/wg-site-assets/wg-site-assets/bake/compile.py", line 6, in <module>
+    Xs=[json.load(open(f)) for f in sorted(glob.glob(f'out/{slug}.*.raw.json'))];X=Xs[0]
+                                                                                   ~~^^^
+IndexError: list index out of range
