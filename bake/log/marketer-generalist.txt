@@ -28,14 +28,14 @@ No VM guests are running outdated hypervisor (qemu) binaries on this host.
 func 61 KB / mz.js 220 KB
 いいね 10
 c-pc 216 KB gz 38 keys 2 hc ['wg-fh0']
-w-sp 227 KB gz 40 keys 7 hc ['wg-fh0', 'wgjbr']
+w-sp 228 KB gz 40 keys 7 hc ['wg-fh0', 'wgjbr']
 w-pc 224 KB gz 40 keys 4 hc ['wg-fh0', 'wgjbr']
 c-sp 220 KB gz 39 keys 7 hc ['wg-fh0']
-明朝の文字数 211
-500 55 KB
-700 56 KB
-lite.js 133 KB
-OK ちらつき chromium 390  保存方式=1 コマ=360 検知=1 変化=[]
+明朝の文字数 214
+500 56 KB
+700 57 KB
+lite.js 134 KB
+OK ちらつき chromium 390  保存方式=1 コマ=359 検知=1 変化=[]
 OK ちらつき chromium 390 書体遅れ 保存方式=1 コマ=539 検知=1 変化=[]
 OK 機能 chromium 390 いいね 今=[True, ['up'], True] 保存=[True, ['up'], True]
 OK 機能 chromium 390 シェア 今=[2, 12] 保存=[2, 12]
@@ -48,21 +48,21 @@ OK 機能 chromium 390 計測 今=['magazine_like', 'magazine_mid_choice', 'maga
 OK 機能 chromium 390 エラー 今=[] 保存=[]
 OK 見た目 chromium 390 高さ 25054/25054 はみ出し 0 比較 1116 消えた [] 違い 0
 OK ちらつき chromium 1280  保存方式=1 コマ=359 検知=1 変化=[]
-OK ちらつき chromium 1280 書体遅れ 保存方式=1 コマ=540 検知=1 変化=[]
+OK ちらつき chromium 1280 書体遅れ 保存方式=1 コマ=539 検知=1 変化=[]
 OK 機能 chromium 1280 いいね 今=[True, ['up'], True] 保存=[True, ['up'], True]
 OK 機能 chromium 1280 シェア 今=[2, 12] 保存=[2, 12]
 OK 機能 chromium 1280 メニュー 今=5 保存=5
-OK 機能 chromium 1280 目次 今=20 保存=20
+NG 機能 chromium 1280 目次 今=23 保存=20
 OK 機能 chromium 1280 上部の帯 今=[True, True] 保存=[True, True]
 OK 機能 chromium 1280 自己診断 今=[] 保存=[]
 OK 機能 chromium 1280 4択 今=[4, 'true', 'ご経験と年収をうかがい、業界の相場で見た今の立ち位置と、次に狙える選択肢を一緒に整理します。'] 保存=[4, 'true', 'ご経験と年収をうかがい、業界の相場で見た今の立ち位置と、次に狙える選択肢を一緒に整理します。']
 OK 機能 chromium 1280 計測 今=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth'] 保存=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth']
 OK 機能 chromium 1280 エラー 今=[] 保存=[]
 OK 見た目 chromium 1280 高さ 16837/16837 はみ出し 0 比較 1116 消えた [] 違い 0
-OK 速さ 390 今 3023ms 保存 1439ms（上限 2500ms）
-OK 速さ 1280 今 2198ms 保存 1156ms（上限 2000ms）
-OK ちらつき webkit 390  保存方式=1 コマ=272 検知=1 変化=[]
-OK ちらつき webkit 390 書体遅れ 保存方式=1 コマ=509 検知=1 変化=[]
+OK 速さ 390 今 2799ms 保存 1297ms（上限 2500ms）
+OK 速さ 1280 今 1880ms 保存 976ms（上限 2000ms）
+OK ちらつき webkit 390  保存方式=1 コマ=276 検知=1 変化=[]
+OK ちらつき webkit 390 書体遅れ 保存方式=1 コマ=507 検知=1 変化=[]
 OK 機能 webkit 390 いいね 今=[True, ['up'], True] 保存=[True, ['up'], True]
 OK 機能 webkit 390 シェア 今=[2, 12] 保存=[2, 12]
 OK 機能 webkit 390 メニュー 今=5 保存=5
@@ -74,12 +74,12 @@ OK 機能 webkit 390 計測 今=['magazine_like', 'magazine_mid_choice', 'magazi
 OK 機能 webkit 390 エラー 今=[] 保存=[]
 OK 見た目 webkit 390 高さ 25104/25104 はみ出し 0 比較 1116 消えた [] 違い 1
       ('P||2026年12月、ホワイトグラッシーズが紹介できる求人を編集部が集計#1', [26, 3580, 200, 35], [26, 3580, 210, 35], [])
-OK ちらつき webkit 1280  保存方式=1 コマ=330 検知=1 変化=[]
-OK ちらつき webkit 1280 書体遅れ 保存方式=1 コマ=507 検知=1 変化=[]
+OK ちらつき webkit 1280  保存方式=1 コマ=325 検知=1 変化=[]
+OK ちらつき webkit 1280 書体遅れ 保存方式=1 コマ=508 検知=1 変化=[]
 OK 機能 webkit 1280 いいね 今=[True, ['up'], True] 保存=[True, ['up'], True]
 OK 機能 webkit 1280 シェア 今=[2, 12] 保存=[2, 12]
 OK 機能 webkit 1280 メニュー 今=5 保存=5
-OK 機能 webkit 1280 目次 今=20 保存=20
+NG 機能 webkit 1280 目次 今=23 保存=20
 OK 機能 webkit 1280 上部の帯 今=[True, True] 保存=[True, True]
 OK 機能 webkit 1280 自己診断 今=[] 保存=[]
 OK 機能 webkit 1280 4択 今=[4, 'true', 'ご経験と年収をうかがい、業界の相場で見た今の立ち位置と、次に狙える選択肢を一緒に整理します。'] 保存=[4, 'true', 'ご経験と年収をうかがい、業界の相場で見た今の立ち位置と、次に狙える選択肢を一緒に整理します。']
@@ -92,4 +92,4 @@ OK 見た目 webkit 1280 高さ 16859/16877 はみ出し 0 比較 1116 消えた
       ('DIV||CRM（メール・LINE・会員・アプリ）#1', [129, 5270, 246, 20], [129, 5269, 147, 41], [])
       ('P||年数の条件だけで見て、経験2年で対象になる求人#1', [388, 7288, 164, 46], [381, 7307, 179, 46], [])
       ('ASIDE||htmlbodyasidea#mz-salchk{display:block!important;text', [898, 180, 300, 16159], [898, 180, 300, 16177], [])
-結果 すべてOK
+結果 NG 2件

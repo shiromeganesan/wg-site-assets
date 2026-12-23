@@ -27,15 +27,15 @@ No user sessions are running outdated binaries.
 No VM guests are running outdated hypervisor (qemu) binaries on this host.
 func 61 KB / mz.js 220 KB
 いいね 4
-c-pc 169 KB gz 34 keys 0 hc ['wg-fh0']
+c-pc 170 KB gz 34 keys 0 hc ['wg-fh0']
 w-sp 175 KB gz 35 keys 2 hc ['wg-fh0', 'wgjbr']
 w-pc 173 KB gz 35 keys 0 hc ['wg-fh0', 'wgjbr']
-c-sp 170 KB gz 34 keys 2 hc ['wg-fh0']
-明朝の文字数 179
-500 46 KB
-700 47 KB
-lite.js 133 KB
-OK ちらつき chromium 390  保存方式=1 コマ=361 検知=1 変化=[]
+c-sp 171 KB gz 34 keys 2 hc ['wg-fh0']
+明朝の文字数 183
+500 47 KB
+700 48 KB
+lite.js 134 KB
+OK ちらつき chromium 390  保存方式=1 コマ=360 検知=1 変化=[]
 OK ちらつき chromium 390 書体遅れ 保存方式=1 コマ=540 検知=1 変化=[]
 OK 機能 chromium 390 いいね 今=[True, ['up'], True] 保存=[True, ['up'], True]
 OK 機能 chromium 390 シェア 今=[2, 12] 保存=[2, 12]
@@ -59,10 +59,10 @@ OK 機能 chromium 1280 4択 今=[4, 'true', 'ご経験と年収をうかがい�
 OK 機能 chromium 1280 計測 今=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth'] 保存=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth']
 OK 機能 chromium 1280 エラー 今=[] 保存=[]
 OK 見た目 chromium 1280 高さ 12124/12124 はみ出し 0 比較 739 消えた [] 違い 0
-OK 速さ 390 今 1867ms 保存 1351ms（上限 2500ms）
-OK 速さ 1280 今 1650ms 保存 1318ms（上限 2000ms）
-OK ちらつき webkit 390  保存方式=1 コマ=305 検知=1 変化=[]
-OK ちらつき webkit 390 書体遅れ 保存方式=1 コマ=513 検知=1 変化=[]
+OK 速さ 390 今 1848ms 保存 929ms（上限 2500ms）
+OK 速さ 1280 今 1290ms 保存 723ms（上限 2000ms）
+OK ちらつき webkit 390  保存方式=1 コマ=286 検知=1 変化=[]
+OK ちらつき webkit 390 書体遅れ 保存方式=1 コマ=512 検知=1 変化=[]
 OK 機能 webkit 390 いいね 今=[True, ['up'], True] 保存=[True, ['up'], True]
 OK 機能 webkit 390 シェア 今=[2, 12] 保存=[2, 12]
 OK 機能 webkit 390 メニュー 今=5 保存=5
@@ -73,8 +73,8 @@ OK 機能 webkit 390 4択 今=[4, 'true', 'ご経験と年収をうかがい、�
 OK 機能 webkit 390 計測 今=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth'] 保存=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth']
 OK 機能 webkit 390 エラー 今=[] 保存=[]
 OK 見た目 webkit 390 高さ 17612/17612 はみ出し 0 比較 739 消えた [] 違い 0
-OK ちらつき webkit 1280  保存方式=1 コマ=335 検知=1 変化=[]
-OK ちらつき webkit 1280 書体遅れ 保存方式=1 コマ=513 検知=1 変化=[]
+OK ちらつき webkit 1280  保存方式=1 コマ=334 検知=1 変化=[]
+OK ちらつき webkit 1280 書体遅れ 保存方式=1 コマ=509 検知=1 変化=[]
 OK 機能 webkit 1280 いいね 今=[True, ['up'], True] 保存=[True, ['up'], True]
 OK 機能 webkit 1280 シェア 今=[2, 12] 保存=[2, 12]
 OK 機能 webkit 1280 メニュー 今=5 保存=5

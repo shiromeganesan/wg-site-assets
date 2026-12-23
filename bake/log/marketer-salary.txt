@@ -15,7 +15,6 @@ No VM guests are running outdated hypervisor (qemu) binaries on this host.
 Running kernel seems to be up-to-date.
 
 Restarting services...
- systemctl restart packagekit.service
 
 Service restarts being deferred:
  systemctl restart hosted-compute-agent.service
@@ -27,16 +26,16 @@ No user sessions are running outdated binaries.
 No VM guests are running outdated hypervisor (qemu) binaries on this host.
 func 61 KB / mz.js 220 KB
 いいね 16
-c-pc 238 KB gz 43 keys 0 hc ['wg-fh0']
+c-pc 239 KB gz 43 keys 0 hc ['wg-fh0']
 w-sp 260 KB gz 44 keys 6 hc ['wg-fh0', 'wgjbr']
 w-pc 258 KB gz 44 keys 1 hc ['wg-fh0', 'wgjbr']
 c-sp 241 KB gz 43 keys 6 hc ['wg-fh0']
 明朝の文字数 209
 500 55 KB
 700 56 KB
-lite.js 133 KB
+lite.js 134 KB
 OK ちらつき chromium 390  保存方式=1 コマ=358 検知=1 変化=[]
-OK ちらつき chromium 390 書体遅れ 保存方式=1 コマ=540 検知=1 変化=[]
+OK ちらつき chromium 390 書体遅れ 保存方式=1 コマ=539 検知=1 変化=[]
 OK 機能 chromium 390 いいね 今=[True, ['up'], True] 保存=[True, ['up'], True]
 OK 機能 chromium 390 シェア 今=[2, 12] 保存=[2, 12]
 OK 機能 chromium 390 メニュー 今=5 保存=5
@@ -47,22 +46,22 @@ OK 機能 chromium 390 4択 今=[4, 'true', '転職は前提にしません。�
 OK 機能 chromium 390 計測 今=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth'] 保存=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth']
 OK 機能 chromium 390 エラー 今=[] 保存=[]
 OK 見た目 chromium 390 高さ 30822/30822 はみ出し 0 比較 1305 消えた [] 違い 0
-OK ちらつき chromium 1280  保存方式=1 コマ=359 検知=1 変化=[]
-OK ちらつき chromium 1280 書体遅れ 保存方式=1 コマ=540 検知=1 変化=[]
+OK ちらつき chromium 1280  保存方式=1 コマ=353 検知=1 変化=[]
+OK ちらつき chromium 1280 書体遅れ 保存方式=1 コマ=538 検知=1 変化=[]
 OK 機能 chromium 1280 いいね 今=[True, ['up'], True] 保存=[True, ['up'], True]
 OK 機能 chromium 1280 シェア 今=[2, 12] 保存=[2, 12]
 OK 機能 chromium 1280 メニュー 今=5 保存=5
-OK 機能 chromium 1280 目次 今=20 保存=20
+NG 機能 chromium 1280 目次 今=23 保存=20
 OK 機能 chromium 1280 上部の帯 今=[True, True] 保存=[True, True]
 OK 機能 chromium 1280 自己診断 今=[['1', 9]] 保存=[['1', 9]]
 OK 機能 chromium 1280 4択 今=[4, 'true', '転職は前提にしません。いまの会社で続ける道も含めて、次の一手を一緒に考えます。'] 保存=[4, 'true', '転職は前提にしません。いまの会社で続ける道も含めて、次の一手を一緒に考えます。']
 OK 機能 chromium 1280 計測 今=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth'] 保存=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth']
 OK 機能 chromium 1280 エラー 今=[] 保存=[]
 OK 見た目 chromium 1280 高さ 21207/21207 はみ出し 0 比較 1305 消えた [] 違い 0
-OK 速さ 390 今 2246ms 保存 1043ms（上限 2500ms）
-OK 速さ 1280 今 1594ms 保存 826ms（上限 2000ms）
-OK ちらつき webkit 390  保存方式=1 コマ=297 検知=1 変化=[]
-OK ちらつき webkit 390 書体遅れ 保存方式=1 コマ=513 検知=1 変化=[]
+OK 速さ 390 今 3665ms 保存 1684ms（上限 2500ms）
+OK 速さ 1280 今 2346ms 保存 1273ms（上限 2000ms）
+OK ちらつき webkit 390  保存方式=1 コマ=237 検知=1 変化=[]
+OK ちらつき webkit 390 書体遅れ 保存方式=1 コマ=498 検知=1 変化=[]
 OK 機能 webkit 390 いいね 今=[True, ['up'], True] 保存=[True, ['up'], True]
 OK 機能 webkit 390 シェア 今=[2, 12] 保存=[2, 12]
 OK 機能 webkit 390 メニュー 今=5 保存=5
@@ -74,16 +73,16 @@ OK 機能 webkit 390 計測 今=['magazine_like', 'magazine_mid_choice', 'magazi
 OK 機能 webkit 390 エラー 今=[] 保存=[]
 OK 見た目 webkit 390 高さ 30999/30999 はみ出し 0 比較 1305 消えた [] 違い 1
       ('P||2022年10月〜2026年11月にホワイトグラッシーズの支援で入社が決まった方を、編集部が集計#1', [26, 2455, 276, 35], [26, 2455, 293, 35], [])
-OK ちらつき webkit 1280  保存方式=1 コマ=331 検知=1 変化=[]
-OK ちらつき webkit 1280 書体遅れ 保存方式=1 コマ=512 検知=1 変化=[]
+OK ちらつき webkit 1280  保存方式=1 コマ=317 検知=1 変化=[]
+OK ちらつき webkit 1280 書体遅れ 保存方式=1 コマ=504 検知=1 変化=[]
 OK 機能 webkit 1280 いいね 今=[True, ['up'], True] 保存=[True, ['up'], True]
 OK 機能 webkit 1280 シェア 今=[2, 12] 保存=[2, 12]
 OK 機能 webkit 1280 メニュー 今=5 保存=5
-OK 機能 webkit 1280 目次 今=20 保存=20
+NG 機能 webkit 1280 目次 今=23 保存=20
 OK 機能 webkit 1280 上部の帯 今=[True, True] 保存=[True, True]
 OK 機能 webkit 1280 自己診断 今=[['1', 9]] 保存=[['1', 9]]
 OK 機能 webkit 1280 4択 今=[4, 'true', '転職は前提にしません。いまの会社で続ける道も含めて、次の一手を一緒に考えます。'] 保存=[4, 'true', '転職は前提にしません。いまの会社で続ける道も含めて、次の一手を一緒に考えます。']
 OK 機能 webkit 1280 計測 今=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth'] 保存=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth']
 OK 機能 webkit 1280 エラー 今=[] 保存=[]
 OK 見た目 webkit 1280 高さ 21213/21213 はみ出し 0 比較 1305 消えた [] 違い 0
-結果 すべてOK
+結果 NG 2件
