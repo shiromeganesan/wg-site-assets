@@ -5,7 +5,7 @@ from playwright.sync_api import sync_playwright
 slug=sys.argv[1];LIVE='--live' in sys.argv;U=SITE+slug+'/';NG=[]
 F="""(()=>{let H=document.documentElement;window.__f=[];window.__n=0;let last=null,t0=0;
 const vis=()=>!(H.hasAttribute('data-wgfhold')||H.classList.contains('wg-fhold')||H.hasAttribute('data-wglh')||H.classList.contains('wg-hold'));
-const snap=()=>{const o={};let i=0;for(const e of document.querySelectorAll('body *')){if(/^(SCRIPT|STYLE|LINK|NOSCRIPT|BR|WBR|IFRAME)$/.test(e.tagName)||e.closest('svg,#mz-bar,#mz-rail,#mz-sbar,#mz-toast'))continue;const r=e.getBoundingClientRect();if(!r.width||r.top>innerHeight*3)continue;if(e.children.length&&!e.firstChild.data)continue;const s=getComputedStyle(e);let v=[r.left,r.top+scrollY,r.width,r.height].map(Math.round).join()+'|'+s.color+s.fontWeight+s.fontFamily.slice(0,20)+s.opacity+s.visibility;if(e.classList.contains('mz-lc'))v='n'+(e.textContent?1:0);o[e.tagName+'.'+(e.getAttribute('class')||'').slice(0,24)+'|'+e.textContent.trim().slice(0,14)+'#'+(i++)]=v}return o};
+const snap=()=>{const o={};let i=0;for(const e of document.querySelectorAll('body *')){if(/^(SCRIPT|STYLE|LINK|NOSCRIPT|BR|WBR|IFRAME)$/.test(e.tagName)||e.closest('svg,#mz-bar,#mz-rail,#mz-sbar,#mz-toast'))continue;const r=e.getBoundingClientRect();if(!r.width||r.top>innerHeight*3)continue;if(e.children.length&&!e.firstChild.data)continue;const s=getComputedStyle(e);let v=[r.left,r.top+scrollY,r.width,r.height].map(Math.round).join()+'|'+s.color+s.fontWeight+s.fontFamily.slice(0,20)+s.opacity+s.visibility+s.letterSpacing+s.fontSize;if(e.classList.contains('mz-lc'))v='n'+(e.textContent?1:0);o[e.tagName+'.'+(e.getAttribute('class')||'').slice(0,24)+'|'+e.textContent.trim().slice(0,14)+'#'+(i++)]=v}return o};
 const go=()=>{H=document.documentElement;if(H&&document.body&&vis()&&document.readyState!='loading'){if(!t0)t0=performance.now();const n=snap();if(last){const d=[];for(const k in n)if(k in last){if(last[k]!==n[k])d.push([k,last[k],n[k]])}else d.push([k,'','new']);if(d.length)__f.push([Math.round(performance.now()-t0),d.length,d.slice(0,3)])}last=n;window.__n++}requestAnimationFrame(go)};requestAnimationFrame(go)})()"""
 I="""(()=>{const go=()=>{const d=document.documentElement;if(!d)return setTimeout(go,0);let h=0;const on=()=>d.hasAttribute('data-wgfhold')||d.classList.contains('wg-fhold')||d.hasAttribute('data-wglh')||d.classList.contains('wg-hold');new MutationObserver(()=>{if(on())h=1;else if(h&&!window.__v)window.__v=performance.now()}).observe(d,{attributes:true})};go()})()"""
 J="""()=>{const o=[];const cnt={};for(const e of document.querySelectorAll('body *')){if(/^(SCRIPT|STYLE|LINK|NOSCRIPT|WBR|BR|IFRAME|MZ-K)$/.test(e.tagName)||e.closest('svg')||e.closest('.mz-pick'))continue;if(e.closest('span')&&e.tagName=='SPAN'&&!/mz-|ig-/.test(e.className))continue;const t=e.textContent.replace(/[\\s\\u200b\\u2060]/g,'').slice(0,60);const k=e.tagName+'|'+(e.id||'')+'|'+t;cnt[k]=(cnt[k]||0)+1;const r=e.getBoundingClientRect(),s=getComputedStyle(e);o.push([k+'#'+cnt[k],[Math.round(r.left),Math.round(r.top+scrollY),Math.round(r.width),Math.round(r.height)],[s.color,s.backgroundColor,s.fontSize,s.fontWeight,s.fontFamily.slice(0,40),s.lineHeight,s.display,s.textAlign,s.letterSpacing,s.borderTopWidth,s.borderRadius,s.visibility,s.opacity].join('|')])}return [o,document.documentElement.scrollHeight,document.documentElement.scrollWidth-innerWidth]}"""
@@ -37,6 +37,8 @@ def func(b,eng,w):
       else:r.continue_()
     c.route(lambda x:'script.google.com' in x,ex)
     g=c.new_page();er=[];g.on('pageerror',lambda e:er.append(str(e)[:90]));go(g);g.wait_for_timeout(3500);o={}
+    try:g.wait_for_function("Number((document.querySelector('.mz-share-top .mz-lc')||{}).textContent)>0",timeout=12000)  # 件数の通信が遅いときに、比べる相手側だけ欠けるのを防ぐ
+    except Exception:pass
     a=g.evaluate("Number(document.querySelector('.mz-share-top .mz-lc').textContent)||0");g.evaluate("document.querySelector('.mz-share-top .mz-lt button').click()");g.wait_for_timeout(500)
     o['いいね']=[g.evaluate("document.querySelector('.mz-share-top .mz-lt button').classList.contains('on')"),n[:],a>0]
     o['シェア']=g.evaluate("[document.querySelectorAll('.mz-share').length,document.querySelectorAll('.mz-share [data-m]').length]")
@@ -50,7 +52,7 @@ def func(b,eng,w):
     o['4択']=g.evaluate("(()=>{const b=document.querySelectorAll('.mz-midc button');if(b[1])b[1].click();return [b.length,b[1]?b[1].getAttribute('aria-pressed'):null,(document.querySelector('.mz-midx .on')||{}).textContent]})()")
     g.evaluate("(()=>{const m=document.querySelector('.mz-midb');if(m){m.addEventListener('click',e=>e.preventDefault());m.click()}})()");g.evaluate("scrollTo(0,document.documentElement.scrollHeight)");g.wait_for_timeout(1500);o['計測']=sorted(set(g.evaluate('__g')));o['エラー']=er;c.close();R.append(o)
   for k in R[0]:ok(R[0][k]==R[1][k],f'機能 {eng} {w} {k} 今={R[0][k]} 保存={R[1][k]}')
-def look(b,eng,w):
+def look(b,eng,w,again=True):
   X=[]
   for L in(0,1):
     c=ctx(b,w,L);g=c.new_page();go(g);g.wait_for_timeout(2500);g.evaluate(SC);g.wait_for_timeout(1500);X.append(g.evaluate(J));c.close()
@@ -58,6 +60,8 @@ def look(b,eng,w):
   for k in a:
     if k in n and (a[k][0][2] or n[k][0][2]) and not k.startswith(('DIV||[data','DIV||@imp','ARTICLE','DIV|section')):
       if any(abs(a[k][0][i]-n[k][0][i])>2 for i in(0,2,3)) or a[k][1]!=n[k][1]:ch.append((k[:60],a[k][0],n[k][0],[(x,y) for x,y in zip(a[k][1].split('|'),n[k][1].split('|')) if x!=y][:3]))
+  if again and not(abs(X[0][1]-X[1][1])<=130 and X[1][2]<=0 and len(mis)<=3 and len(ch)<=25) and any('アクセスランキング' in k or 'mz-rk' in k for k in mis):
+    print('  ランキングの並びの取得時期が違うため、見た目だけ比べ直す',mis[:2]);return look(b,eng,w,False)
   ok(abs(X[0][1]-X[1][1])<=130 and X[1][2]<=0 and len(mis)<=3 and len(ch)<=25,f'見た目 {eng} {w} 高さ {X[0][1]}/{X[1][1]} はみ出し {X[1][2]} 比較 {len(a)} 消えた {mis[:3]} 違い {len(ch)}')
   for x in ch[:6]:print('     ',x)
 def speed(b,w,th,lim):

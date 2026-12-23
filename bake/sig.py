@@ -6,7 +6,7 @@ def get(u):
   return urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 Chrome/140 Safari/537.36'}),timeout=60).read().decode()
 def sig(slug):
   t=get(SITE+slug+'/');b=t[t.index('id="section-27"'):];b=re.sub(r'\?\d{9,}','',b);b=re.sub(r'(csrf|token)[^>]*>','',b)
-  h=hashlib.md5(b.encode())
+  h=hashlib.md5(re.sub(r'\s+','',b).encode())  # 空白だけの差（headの保存し直しなど）は無視する
   for f in ['mz.js','mz.css']+sorted(x for x in os.listdir(ROOT) if x.startswith('rail.'))+['bake/'+x for x in ('bake.py','compile.py','extract.py','head.js','common.py')]:h.update(open(os.path.join(ROOT,f),'rb').read())
   return h.hexdigest()[:12]
 if __name__=='__main__' and '--mac' in sys.argv:  # Mac環境は台数が少ないので、数本ずつまとめる
