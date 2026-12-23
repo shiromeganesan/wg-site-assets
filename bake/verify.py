@@ -48,6 +48,7 @@ def func(b,eng,w):
     except Exception:pass
     a=g.evaluate("Number(document.querySelector('.mz-share-top .mz-lc').textContent)||0");g.evaluate("document.querySelector('.mz-share-top .mz-lt button').click()");g.wait_for_timeout(500)
     o['いいね']=[g.evaluate("document.querySelector('.mz-share-top .mz-lt button').classList.contains('on')"),n[:],a>0]
+    o['言語']=g.evaluate('document.documentElement.lang')
     o['シェア']=g.evaluate("[document.querySelectorAll('.mz-share').length,document.querySelectorAll('.mz-share [data-m]').length]")
     if w<600:
       g.evaluate("document.querySelector('.btn_navigationToggle').click()");g.wait_for_timeout(700);o['メニュー']=g.evaluate("[...document.querySelectorAll('.m_navigationMenu a')].filter(a=>a.getBoundingClientRect().height>0).length");g.evaluate("document.querySelector('.btn_navigationToggle').click()");g.wait_for_timeout(400);o['メニューの＋']=plus(g);ok(o['メニューの＋'] and o['メニューの＋']==[True,False]*(len(o['メニューの＋'])//2),f'メニューの＋ {eng} {w} {"保存" if L else "今"} {o["メニューの＋"]}')

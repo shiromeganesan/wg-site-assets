@@ -3,6 +3,7 @@ if(!v||location.pathname.replace(/\/$/,'')!=='/magazine')return;
 var iw=W.innerWidth,ap=W.CSS&&CSS.supports&&CSS.supports('word-break','auto-phrase'),wk=!ap&&/AppleWebKit/.test(navigator.userAgent)&&!/Chrom(e|ium)\//.test(navigator.userAgent);
 var V=iw<600?'-sp':iw>=1180?'-pc':'';if(!V||!(ap||wk))return;V=(ap?'c':'w')+V;
 W.__wgLiteList=1;
+H.lang='ja';/* 日本語のページだと示す（script#wg-lang を止めているので、ここで付ける） */
 /* 整形スクリプトを、実行される前に止める（保存済みの結果を使うため） */
 var OFF=/^(wg-kin|wg-brk|wg-phr2|wg-fmz|wg-h1|wg-lang|wg-h3|wg-slash|wg-jbr)$/,FN=/^(wg-ep-hash|wg-tagf|wg-featjs|wg-prclick|wg-allview|wg-rankjs|wg-railjs|wg-sitefont|wg-cv|wg-cardlike)$/;/* FN＝機能。本文を差し替えたあとに、元の順番で動かす */
 var hs=D.createElement('style');hs.id='wg-lh';hs.textContent='html[data-wglh] body{opacity:0!important}';D.head.appendChild(hs);H.setAttribute('data-wglh','');

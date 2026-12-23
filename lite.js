@@ -10,6 +10,7 @@ function legacy(){D.write('<script src="'+BASE+'mz.js"><\/script>')}
 if(!V){legacy();return}
 var st=D.createElement('style');st.id='wg-lh';st.textContent='html[data-wglh] body{opacity:0!important}';D.head.appendChild(st);H.setAttribute('data-wglh','');
 W.__wgLite=1;
+H.lang='ja';/* 日本語のページだと示す（script#wg-lang を止めているので、ここで付ける） */
 /* 旧来の整形スクリプトを、実行される前に止める */
 var OFF=/^(wg-fmz|wg-h1|wg-lang|wg-h3|wg-slash|wg-jbr|wg-railjs)$/;
 var mo=new MutationObserver(function(r){for(var i=0;i<r.length;i++)for(var a=r[i].addedNodes,j=0;j<a.length;j++)if(a[j].nodeName==='SCRIPT'&&OFF.test(a[j].id))a[j].type='x-off'});mo.observe(H,{childList:true,subtree:true});

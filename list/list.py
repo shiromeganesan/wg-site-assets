@@ -144,7 +144,7 @@ def func(b,e,w):
       u=r.request.url
       if 'likeup' in u or 'likedown' in u:n.append('up' if 'likeup' in u else 'down');r.fulfill(body='{"n":17}',headers={'access-control-allow-origin':'*'})
       else:r.continue_()
-    c.route(lambda x:'script.google.com' in x,ex);g=c.new_page();go(g);g.wait_for_timeout(4000);o={}
+    c.route(lambda x:'script.google.com' in x,ex);g=c.new_page();go(g);g.wait_for_timeout(4000);o={};o['言語']=g.evaluate('document.documentElement.lang')
     if w>=769:g.evaluate('scrollTo(0,1500)');g.wait_for_timeout(900);o['下に進んだときのヘッダーの高さ']=g.evaluate("Math.round(document.getElementById('section-27').getBoundingClientRect().height)");g.evaluate('scrollTo(0,0)');g.wait_for_timeout(700)
     if w<600:o['メニューの＋']=plus(g);ok(o['メニューの＋'] and o['メニューの＋']==[True,False]*(len(o['メニューの＋'])//2),f'メニューの＋ {e} {w} {"保存" if L else "今"} {o["メニューの＋"]}');g.evaluate('window.__g=[]')
     q="(()=>{const e=document.querySelectorAll('.mz-cl');return [e.length,e[1].classList.contains('on'),e[1].textContent.trim(),e[1].getAttribute('aria-pressed')]})()"
