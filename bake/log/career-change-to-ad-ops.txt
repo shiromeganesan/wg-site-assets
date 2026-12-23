@@ -1,3 +1,5 @@
+sudo: preserving the entire environment is not supported, '-E' is ignored
+sudo: preserving the entire environment is not supported, '-E' is ignored
 
 Running kernel seems to be up-to-date.
 
@@ -25,17 +27,17 @@ No containers need to be restarted.
 No user sessions are running outdated binaries.
 
 No VM guests are running outdated hypervisor (qemu) binaries on this host.
-func 62 KB / mz.js 221 KB
+func 63 KB / mz.js 221 KB
 いいね 13
 c-pc 238 KB gz 45 keys 3 hc ['wg-fh0']
 w-sp 253 KB gz 47 keys 5 hc ['wg-fh0', 'wgjbr']
 w-pc 251 KB gz 48 keys 3 hc ['wg-fh0', 'wgjbr']
 c-sp 241 KB gz 45 keys 6 hc ['wg-fh0']
-明朝の文字数 212
-500 55 KB
-700 56 KB
-lite.js 138 KB
-OK ちらつき chromium 390  保存方式=1 コマ=359 検知=1 変化=[]
+明朝の文字数 219
+500 56 KB
+700 57 KB
+lite.js 139 KB
+OK ちらつき chromium 390  保存方式=1 コマ=360 検知=1 変化=[]
 OK ちらつき chromium 390 書体遅れ 保存方式=1 コマ=539 検知=1 変化=[]
 OK 機能 chromium 390 いいね 今=[True, ['up'], True] 保存=[True, ['up'], True]
 OK 機能 chromium 390 シェア 今=[2, 12] 保存=[2, 12]
@@ -47,10 +49,10 @@ OK 機能 chromium 390 自己診断 今=[] 保存=[]
 OK 機能 chromium 390 4択 今=[4, 'true', 'ご経験と志向をうかがい、合う職種と会社の選び方を一緒に整理します。'] 保存=[4, 'true', 'ご経験と志向をうかがい、合う職種と会社の選び方を一緒に整理します。']
 OK 機能 chromium 390 計測 今=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth'] 保存=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth']
 OK 機能 chromium 390 エラー 今=[] 保存=[]
-OK 見た目 chromium 390 高さ 32540/32511 はみ出し 0 比較 1107 消えた [] 違い 1
+OK 見た目 chromium 390 高さ 32558/32529 はみ出し 0 比較 1107 消えた [] 違い 1
       ('H2|mz1b|未経験から応募できるデジタルマーケティングの求人は、どれくらい？#1', [26, 4576, 338, 100], [26, 4576, 338, 71], [])
-OK ちらつき chromium 1280  保存方式=1 コマ=358 検知=1 変化=[]
-OK ちらつき chromium 1280 書体遅れ 保存方式=1 コマ=538 検知=1 変化=[]
+OK ちらつき chromium 1280  保存方式=1 コマ=360 検知=1 変化=[]
+OK ちらつき chromium 1280 書体遅れ 保存方式=1 コマ=540 検知=1 変化=[]
 OK 機能 chromium 1280 いいね 今=[True, ['up'], True] 保存=[True, ['up'], True]
 OK 機能 chromium 1280 シェア 今=[2, 12] 保存=[2, 12]
 OK 機能 chromium 1280 メニュー 今=5 保存=5
@@ -64,10 +66,10 @@ OK 機能 chromium 1280 エラー 今=[] 保存=[]
 OK 見た目 chromium 1280 高さ 21828/21828 はみ出し 0 比較 1107 消えた [] 違い 2
       ('P||ホワイトグラッシーズの支援で2022年10月〜2026年11月に入社が決まった方のうち、広告・マーケティングの実務', [110, 2916, 447, 35], [110, 2916, 426, 35], [])
       ('P||入社が決まった方のうち、27歳以下の割合#1', [124, 12976, 205, 46], [143, 12976, 168, 46], [])
-OK 速さ 390 今 2977ms 保存 1230ms（上限 2500ms）
-OK 速さ 1280 今 1936ms 保存 951ms（上限 2000ms）
-OK ちらつき webkit 390  保存方式=1 コマ=274 検知=1 変化=[]
-OK ちらつき webkit 390 書体遅れ 保存方式=1 コマ=510 検知=1 変化=[]
+OK 速さ 390 今 2658ms 保存 1302ms（上限 2500ms）
+OK 速さ 1280 今 1774ms 保存 891ms（上限 2000ms）
+OK ちらつき webkit 390  保存方式=1 コマ=293 検知=1 変化=[]
+OK ちらつき webkit 390 書体遅れ 保存方式=1 コマ=508 検知=1 変化=[]
 OK 機能 webkit 390 いいね 今=[True, ['up'], True] 保存=[True, ['up'], True]
 OK 機能 webkit 390 シェア 今=[2, 12] 保存=[2, 12]
 OK 機能 webkit 390 メニュー 今=5 保存=5
@@ -78,10 +80,10 @@ OK 機能 webkit 390 自己診断 今=[] 保存=[]
 OK 機能 webkit 390 4択 今=[4, 'true', 'ご経験と志向をうかがい、合う職種と会社の選び方を一緒に整理します。'] 保存=[4, 'true', 'ご経験と志向をうかがい、合う職種と会社の選び方を一緒に整理します。']
 OK 機能 webkit 390 計測 今=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth'] 保存=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth']
 OK 機能 webkit 390 エラー 今=[] 保存=[]
-OK 見た目 webkit 390 高さ 32511/32511 はみ出し 0 比較 1107 消えた [] 違い 1
+OK 見た目 webkit 390 高さ 32529/32529 はみ出し 0 比較 1107 消えた [] 違い 1
       ('P||入社が決まった方のうち、27歳以下の割合#1', [58, 19145, 100, 69], [54, 19145, 108, 69], [])
-OK ちらつき webkit 1280  保存方式=1 コマ=329 検知=1 変化=[]
-OK ちらつき webkit 1280 書体遅れ 保存方式=1 コマ=503 検知=1 変化=[]
+OK ちらつき webkit 1280  保存方式=1 コマ=334 検知=1 変化=[]
+OK ちらつき webkit 1280 書体遅れ 保存方式=1 コマ=514 検知=1 変化=[]
 OK 機能 webkit 1280 いいね 今=[True, ['up'], True] 保存=[True, ['up'], True]
 OK 機能 webkit 1280 シェア 今=[2, 12] 保存=[2, 12]
 OK 機能 webkit 1280 メニュー 今=5 保存=5

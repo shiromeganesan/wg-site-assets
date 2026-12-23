@@ -1,3 +1,5 @@
+sudo: preserving the entire environment is not supported, '-E' is ignored
+sudo: preserving the entire environment is not supported, '-E' is ignored
 
 Running kernel seems to be up-to-date.
 
@@ -25,18 +27,18 @@ No containers need to be restarted.
 No user sessions are running outdated binaries.
 
 No VM guests are running outdated hypervisor (qemu) binaries on this host.
-func 62 KB / mz.js 221 KB
+func 63 KB / mz.js 221 KB
 いいね 13
-c-pc 233 KB gz 45 keys 2 hc ['wg-fh0']
-w-sp 247 KB gz 47 keys 7 hc ['wg-fh0', 'wgjbr']
+c-pc 234 KB gz 45 keys 2 hc ['wg-fh0']
+w-sp 245 KB gz 47 keys 7 hc ['wg-fh0', 'wgjbr']
 w-pc 243 KB gz 47 keys 2 hc ['wg-fh0', 'wgjbr']
 c-sp 237 KB gz 45 keys 7 hc ['wg-fh0']
-明朝の文字数 224
+明朝の文字数 231
 500 60 KB
-700 61 KB
-lite.js 138 KB
+700 62 KB
+lite.js 139 KB
 OK ちらつき chromium 390  保存方式=1 コマ=359 検知=1 変化=[]
-OK ちらつき chromium 390 書体遅れ 保存方式=1 コマ=539 検知=1 変化=[]
+OK ちらつき chromium 390 書体遅れ 保存方式=1 コマ=540 検知=1 変化=[]
 OK 機能 chromium 390 いいね 今=[True, ['up'], True] 保存=[True, ['up'], True]
 OK 機能 chromium 390 シェア 今=[2, 12] 保存=[2, 12]
 OK 機能 chromium 390 メニュー 今=5 保存=5
@@ -47,7 +49,7 @@ OK 機能 chromium 390 自己診断 今=[] 保存=[]
 OK 機能 chromium 390 4択 今=[4, 'true', 'ご経験と年収をうかがい、業界の相場で見た今の立ち位置と、次に狙える選択肢を一緒に整理します。'] 保存=[4, 'true', 'ご経験と年収をうかがい、業界の相場で見た今の立ち位置と、次に狙える選択肢を一緒に整理します。']
 OK 機能 chromium 390 計測 今=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth'] 保存=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth']
 OK 機能 chromium 390 エラー 今=[] 保存=[]
-OK 見た目 chromium 390 高さ 34451/34364 はみ出し 0 比較 1131 消えた [] 違い 5
+OK 見た目 chromium 390 高さ 34469/34382 はみ出し 0 比較 1131 消えた [] 違い 5
       ('H3||見本1：支援会社の広告運用・デジタルマーケティングのコンサルタント#1', [26, 15467, 338, 86], [26, 15467, 338, 58], [])
       ('SPAN||見本1：支援会社の広告運用・デジタルマーケティングのコンサルタント#1', [26, 15467, 338, 86], [26, 15467, 338, 58], [])
       ('H3||見本4：事業会社のデジタルマーケティング（Webマーケティング）担当#1', [26, 20465, 338, 86], [26, 20436, 338, 58], [])
@@ -65,14 +67,11 @@ OK 機能 chromium 1280 自己診断 今=[] 保存=[]
 OK 機能 chromium 1280 4択 今=[4, 'true', 'ご経験と年収をうかがい、業界の相場で見た今の立ち位置と、次に狙える選択肢を一緒に整理します。'] 保存=[4, 'true', 'ご経験と年収をうかがい、業界の相場で見た今の立ち位置と、次に狙える選択肢を一緒に整理します。']
 OK 機能 chromium 1280 計測 今=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth'] 保存=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth']
 OK 機能 chromium 1280 エラー 今=[] 保存=[]
-OK 見た目 chromium 1280 高さ 22994/22963 はみ出し 0 比較 1131 消えた [] 違い 3
-      ('DIV||@media(max-width:400px){article.wgmz.mz-ctaa.mz-btn{pad', [110, 20889, 720, 572], [110, 20889, 720, 542], [])
-      ('P||デジタル人材向けの履歴書・職務経歴書テンプレートを、無料でお渡ししています。#1', [212, 20919, 516, 91], [212, 20919, 516, 61], [])
-      ('ASIDE||htmlbodyasidea#mz-salchk{display:block!important;text', [898, 180, 300, 22294], [898, 180, 300, 22263], [])
-OK 速さ 390 今 2772ms 保存 1479ms（上限 2500ms）
-OK 速さ 1280 今 2046ms 保存 833ms（上限 2000ms）
-OK ちらつき webkit 390  保存方式=1 コマ=280 検知=1 変化=[]
-OK ちらつき webkit 390 書体遅れ 保存方式=1 コマ=504 検知=1 変化=[]
+OK 見た目 chromium 1280 高さ 22994/22994 はみ出し 0 比較 1131 消えた [] 違い 0
+OK 速さ 390 今 2592ms 保存 1053ms（上限 2500ms）
+OK 速さ 1280 今 1510ms 保存 874ms（上限 2000ms）
+OK ちらつき webkit 390  保存方式=1 コマ=282 検知=1 変化=[]
+OK ちらつき webkit 390 書体遅れ 保存方式=1 コマ=503 検知=1 変化=[]
 OK 機能 webkit 390 いいね 今=[True, ['up'], True] 保存=[True, ['up'], True]
 OK 機能 webkit 390 シェア 今=[2, 12] 保存=[2, 12]
 OK 機能 webkit 390 メニュー 今=5 保存=5
@@ -83,9 +82,9 @@ OK 機能 webkit 390 自己診断 今=[] 保存=[]
 OK 機能 webkit 390 4択 今=[4, 'true', 'ご経験と年収をうかがい、業界の相場で見た今の立ち位置と、次に狙える選択肢を一緒に整理します。'] 保存=[4, 'true', 'ご経験と年収をうかがい、業界の相場で見た今の立ち位置と、次に狙える選択肢を一緒に整理します。']
 OK 機能 webkit 390 計測 今=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth'] 保存=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth']
 OK 機能 webkit 390 エラー 今=[] 保存=[]
-OK 見た目 webkit 390 高さ 34394/34394 はみ出し 0 比較 1131 消えた [] 違い 0
-OK ちらつき webkit 1280  保存方式=1 コマ=334 検知=1 変化=[]
-OK ちらつき webkit 1280 書体遅れ 保存方式=1 コマ=506 検知=1 変化=[]
+OK 見た目 webkit 390 高さ 34412/34412 はみ出し 0 比較 1131 消えた [] 違い 0
+OK ちらつき webkit 1280  保存方式=1 コマ=335 検知=1 変化=[]
+OK ちらつき webkit 1280 書体遅れ 保存方式=1 コマ=512 検知=1 変化=[]
 OK 機能 webkit 1280 いいね 今=[True, ['up'], True] 保存=[True, ['up'], True]
 OK 機能 webkit 1280 シェア 今=[2, 12] 保存=[2, 12]
 OK 機能 webkit 1280 メニュー 今=5 保存=5
@@ -96,5 +95,8 @@ OK 機能 webkit 1280 自己診断 今=[] 保存=[]
 OK 機能 webkit 1280 4択 今=[4, 'true', 'ご経験と年収をうかがい、業界の相場で見た今の立ち位置と、次に狙える選択肢を一緒に整理します。'] 保存=[4, 'true', 'ご経験と年収をうかがい、業界の相場で見た今の立ち位置と、次に狙える選択肢を一緒に整理します。']
 OK 機能 webkit 1280 計測 今=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth'] 保存=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth']
 OK 機能 webkit 1280 エラー 今=[] 保存=[]
-OK 見た目 webkit 1280 高さ 23053/23053 はみ出し 0 比較 1131 消えた [] 違い 0
+OK 見た目 webkit 1280 高さ 23022/23053 はみ出し 0 比較 1131 消えた [] 違い 3
+      ('DIV||@media(max-width:400px){article.wgmz.mz-ctaa.mz-btn{pad', [110, 20948, 720, 542], [110, 20948, 720, 572], [])
+      ('P||デジタル人材向けの履歴書・職務経歴書テンプレートを、無料でお渡ししています。#1', [214, 20978, 512, 61], [214, 20978, 512, 91], [])
+      ('ASIDE||htmlbodyasidea#mz-salchk{display:block!important;text', [898, 180, 300, 22322], [898, 180, 300, 22353], [])
 結果 すべてOK

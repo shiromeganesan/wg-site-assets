@@ -1,3 +1,5 @@
+sudo: preserving the entire environment is not supported, '-E' is ignored
+sudo: preserving the entire environment is not supported, '-E' is ignored
 
 Running kernel seems to be up-to-date.
 
@@ -11,99 +13,55 @@ No containers need to be restarted.
 No user sessions are running outdated binaries.
 
 No VM guests are running outdated hypervisor (qemu) binaries on this host.
-
-Running kernel seems to be up-to-date.
-
-Restarting services...
- systemctl restart packagekit.service
-
-Service restarts being deferred:
- systemctl restart hosted-compute-agent.service
-
-No containers need to be restarted.
-
-No user sessions are running outdated binaries.
-
-No VM guests are running outdated hypervisor (qemu) binaries on this host.
-func 62 KB / mz.js 221 KB
+準備をやり直し 1
+sudo: preserving the entire environment is not supported, '-E' is ignored
+sudo: preserving the entire environment is not supported, '-E' is ignored
+E: Could not get lock /var/lib/dpkg/lock-frontend. It is held by process 2823 (apt-get)
+E: Unable to acquire the dpkg frontend lock (/var/lib/dpkg/lock-frontend), is another process using it?
+E: Could not get lock /var/lib/dpkg/lock-frontend. It is held by process 2823 (apt-get)
+E: Unable to acquire the dpkg frontend lock (/var/lib/dpkg/lock-frontend), is another process using it?
+準備をやり直し 2
+sudo: preserving the entire environment is not supported, '-E' is ignored
+sudo: preserving the entire environment is not supported, '-E' is ignored
+E: Could not get lock /var/lib/dpkg/lock-frontend. It is held by process 2823 (apt-get)
+E: Unable to acquire the dpkg frontend lock (/var/lib/dpkg/lock-frontend), is another process using it?
+E: Could not get lock /var/lib/dpkg/lock-frontend. It is held by process 2823 (apt-get)
+E: Unable to acquire the dpkg frontend lock (/var/lib/dpkg/lock-frontend), is another process using it?
+準備をやり直し 3
+func 63 KB / mz.js 221 KB
 いいね 9
 c-pc 215 KB gz 39 keys 2 hc ['wg-fh0']
 w-sp 224 KB gz 40 keys 6 hc ['wg-fh0', 'wgjbr']
 w-pc 222 KB gz 40 keys 2 hc ['wg-fh0', 'wgjbr']
 c-sp 215 KB gz 39 keys 6 hc ['wg-fh0']
-明朝の文字数 200
-500 52 KB
-700 53 KB
-lite.js 138 KB
-OK ちらつき chromium 390  保存方式=1 コマ=359 検知=1 変化=[]
-OK ちらつき chromium 390 書体遅れ 保存方式=1 コマ=539 検知=1 変化=[]
-OK 機能 chromium 390 いいね 今=[True, ['up'], True] 保存=[True, ['up'], True]
-OK 機能 chromium 390 シェア 今=[2, 12] 保存=[2, 12]
-OK 機能 chromium 390 メニュー 今=5 保存=5
-OK 機能 chromium 390 目次 今=11 保存=11
-OK 機能 chromium 390 上部の帯 今=[True, True] 保存=[True, True]
-OK 機能 chromium 390 下に進んだときの帯とヘッダーの高さ 今=[True, 67] 保存=[True, 67]
-OK 機能 chromium 390 自己診断 今=[] 保存=[]
-OK 機能 chromium 390 4択 今=[4, 'true', 'ご経験と年収をうかがい、業界の相場で見た今の立ち位置と、次に狙える選択肢を一緒に整理します。'] 保存=[4, 'true', 'ご経験と年収をうかがい、業界の相場で見た今の立ち位置と、次に狙える選択肢を一緒に整理します。']
-OK 機能 chromium 390 計測 今=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth'] 保存=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth']
-OK 機能 chromium 390 エラー 今=[] 保存=[]
-OK 見た目 chromium 390 高さ 24471/24441 はみ出し 0 比較 1143 消えた [] 違い 5
-      ('DIV||@media(max-width:360px){.mz-persona.mz-pc>p[style*="#D6', [26, 13545, 338, 2768], [26, 13545, 338, 2738], [])
-      ('DIV||ペルソナASaaS企業でプロダクトマーケティングを担う人慎也さん（仮名）｜33歳・SaaS企業でアプリのプロダ', [26, 13545, 338, 1433], [26, 13545, 338, 1402], [])
-      ('DIV||ペルソナASaaS企業でプロダクトマーケティングを担う人慎也さん（仮名）｜33歳・SaaS企業でアプリのプロダ', [27, 13798, 336, 220], [27, 13798, 336, 190], [])
-      ('H3||SaaS企業でプロダクトマーケティングを担う人#1', [45, 13846, 300, 91], [45, 13846, 300, 61], [])
-      ('SPAN||SaaS企業でプロダクトマーケティングを担う人#1', [45, 13846, 300, 91], [45, 13846, 300, 61], [])
-OK ちらつき chromium 1280  保存方式=1 コマ=359 検知=1 変化=[]
-OK ちらつき chromium 1280 書体遅れ 保存方式=1 コマ=538 検知=1 変化=[]
-OK 機能 chromium 1280 いいね 今=[True, ['up'], True] 保存=[True, ['up'], True]
-OK 機能 chromium 1280 シェア 今=[2, 12] 保存=[2, 12]
-OK 機能 chromium 1280 メニュー 今=5 保存=5
-OK 機能 chromium 1280 目次 今=23 保存=23
-OK 機能 chromium 1280 上部の帯 今=[True, True] 保存=[True, True]
-OK 機能 chromium 1280 下に進んだときの帯とヘッダーの高さ 今=[True, 70] 保存=[True, 70]
-OK 機能 chromium 1280 自己診断 今=[] 保存=[]
-OK 機能 chromium 1280 4択 今=[4, 'true', 'ご経験と年収をうかがい、業界の相場で見た今の立ち位置と、次に狙える選択肢を一緒に整理します。'] 保存=[4, 'true', 'ご経験と年収をうかがい、業界の相場で見た今の立ち位置と、次に狙える選択肢を一緒に整理します。']
-OK 機能 chromium 1280 計測 今=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth'] 保存=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth']
-OK 機能 chromium 1280 エラー 今=[] 保存=[]
-OK 見た目 chromium 1280 高さ 17129/17129 はみ出し 0 比較 1143 消えた [] 違い 6
-      ('P||650万〜1,000万円#1', [125, 2485, 202, 35], [125, 2485, 202, 35], [('27px', '22.5px'), ('31.05px', '25.875px')])
-      ('SPAN||650万#1', [125, 2481, 65, 39], [125, 2481, 57, 32], [('27px', '22.5px'), ('31.05px', '25.875px')])
-      ('SMALL||万#1', [174, 2495, 15, 21], [166, 2490, 15, 21], [])
-      ('SPAN||1,000万円#1', [217, 2481, 105, 39], [204, 2481, 92, 32], [('27px', '22.5px'), ('31.05px', '25.875px')])
-      ('SMALL||万円#1', [290, 2495, 30, 21], [266, 2490, 30, 21], [])
-      ('DIV||CRM・MA（メールやLINE、会員向けの施策）#1', [129, 7627, 152, 41], [129, 7627, 158, 41], [])
-OK 速さ 390 今 2626ms 保存 1572ms（上限 2500ms）
-OK 速さ 1280 今 2002ms 保存 1233ms（上限 2000ms）
-OK ちらつき webkit 390  保存方式=1 コマ=251 検知=1 変化=[]
-OK ちらつき webkit 390 書体遅れ 保存方式=1 コマ=498 検知=1 変化=[]
-OK 機能 webkit 390 いいね 今=[True, ['up'], True] 保存=[True, ['up'], True]
-OK 機能 webkit 390 シェア 今=[2, 12] 保存=[2, 12]
-OK 機能 webkit 390 メニュー 今=5 保存=5
-OK 機能 webkit 390 目次 今=11 保存=11
-OK 機能 webkit 390 上部の帯 今=[True, True] 保存=[True, True]
-OK 機能 webkit 390 下に進んだときの帯とヘッダーの高さ 今=[True, 67] 保存=[True, 67]
-OK 機能 webkit 390 自己診断 今=[] 保存=[]
-OK 機能 webkit 390 4択 今=[4, 'true', 'ご経験と年収をうかがい、業界の相場で見た今の立ち位置と、次に狙える選択肢を一緒に整理します。'] 保存=[4, 'true', 'ご経験と年収をうかがい、業界の相場で見た今の立ち位置と、次に狙える選択肢を一緒に整理します。']
-OK 機能 webkit 390 計測 今=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth'] 保存=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth']
-OK 機能 webkit 390 エラー 今=[] 保存=[]
-OK 見た目 webkit 390 高さ 24466/24466 はみ出し 0 比較 1143 消えた [] 違い 1
-      ('P||2026年12月、ホワイトグラッシーズが紹介できる求人を編集部が集計#1', [26, 2782, 200, 35], [26, 2782, 210, 35], [])
-OK ちらつき webkit 1280  保存方式=1 コマ=321 検知=1 変化=[]
-OK ちらつき webkit 1280 書体遅れ 保存方式=1 コマ=502 検知=1 変化=[]
-OK 機能 webkit 1280 いいね 今=[True, ['up'], True] 保存=[True, ['up'], True]
-OK 機能 webkit 1280 シェア 今=[2, 12] 保存=[2, 12]
-OK 機能 webkit 1280 メニュー 今=5 保存=5
-OK 機能 webkit 1280 目次 今=23 保存=23
-OK 機能 webkit 1280 上部の帯 今=[True, True] 保存=[True, True]
-OK 機能 webkit 1280 下に進んだときの帯とヘッダーの高さ 今=[True, 70] 保存=[True, 70]
-OK 機能 webkit 1280 自己診断 今=[] 保存=[]
-OK 機能 webkit 1280 4択 今=[4, 'true', 'ご経験と年収をうかがい、業界の相場で見た今の立ち位置と、次に狙える選択肢を一緒に整理します。'] 保存=[4, 'true', 'ご経験と年収をうかがい、業界の相場で見た今の立ち位置と、次に狙える選択肢を一緒に整理します。']
-OK 機能 webkit 1280 計測 今=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth'] 保存=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth']
-OK 機能 webkit 1280 エラー 今=[] 保存=[]
-OK 見た目 webkit 1280 高さ 17161/17161 はみ出し 0 比較 1143 消えた [] 違い 5
-      ('P||650万〜1,000万円#1', [125, 2485, 202, 35], [125, 2485, 202, 35], [('27px', '22.5px'), ('31.049999px', '25.875px')])
-      ('SPAN||650万#1', [125, 2481, 65, 39], [125, 2482, 57, 32], [('27px', '22.5px'), ('31.049999px', '25.875px')])
-      ('SMALL||万#1', [174, 2495, 15, 21], [166, 2491, 15, 21], [])
-      ('SPAN||1,000万円#1', [217, 2481, 104, 39], [204, 2482, 92, 32], [('27px', '22.5px'), ('31.049999px', '25.875px')])
-      ('SMALL||万円#1', [290, 2495, 30, 21], [266, 2491, 30, 21], [])
-結果 すべてOK
+Traceback (most recent call last):
+  File "/home/runner/work/wg-site-assets/wg-site-assets/bake/compile.py", line 43, in <module>
+    b=p.chromium.launch();c=b.new_context();rt(c,False);g=c.new_page();g.goto(SITE+slug+'/',timeout=90000);g.wait_for_timeout(5000)
+      ^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/sync_api/_generated.py", line 4193, in launch
+    self._sync(
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/_sync_base.py", line 125, in _sync
+    return task.result()
+           ^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py", line 394, in finish
+    raise e from None
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py", line 353, in finish
+    result = await zone.run_async(lambda: awaitable)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/utils/zones.py", line 58, in run_async
+    return await func()
+           ^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/browser_type.py", line 166, in launch
+    await self._channel.launch(
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py", line 410, in _mapped
+    return mapper(await awaitable)
+                  ^^^^^^^^^^^^^^^
+playwright._impl._errors.Error: BrowserType.launch: Executable doesn't exist at /home/runner/.cache/ms-playwright/chromium_headless_shell-1260/chrome-headless-shell-linux64/chrome-headless-shell
+╔════════════════════════════════════════════════════════════╗
+║ Looks like Playwright was just installed or updated.       ║
+║ Please run the following command to download new browsers: ║
+║                                                            ║
+║     playwright install                                     ║
+║                                                            ║
+║ <3 Playwright Team                                         ║
+╚════════════════════════════════════════════════════════════╝
