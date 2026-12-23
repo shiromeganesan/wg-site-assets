@@ -7,6 +7,14 @@ B=os.path.join(ROOT,'b');LOG=os.path.join(HERE,'log');os.makedirs(B,exist_ok=Tru
 p=os.path.join(B,'manifest.json');M=json.load(open(p)) if os.path.exists(p) else {}
 f=os.path.join(ROOT,'lite.js');s=open(f,encoding='utf-8').read() if os.path.exists(f) else None
 good=[];bad=[];src=None
+# 半分を超えて不合格のときは、記事ではなく検査側（途中で共通ファイルが変わった、など）を疑う。公開中の表示は変えず、次回やり直す（2026-12-23 32本が一度に今までの方式へ戻った）
+_ng=[a['slug'] for a in A if not os.path.exists(os.path.join(RES,a['slug'],'ok'))]
+if len(_ng)>=5 and len(_ng)*2>len(A):
+  for k in _ng:
+    r=os.path.join(RES,k,'result.txt')
+    if os.path.exists(r):shutil.copy(r,os.path.join(LOG,k+'.txt'))
+  m='bake: %d本中%d本が不合格のため反映を見送り（公開中の表示は変更なし、次回やり直し）'%(len(A),len(_ng))
+  open(os.path.join(RES,'msg.txt'),'w').write(m);print(m);sys.exit(0)
 for a in A:
   k=a['slug'];d=os.path.join(RES,k)
   if os.path.exists(d+'/result.txt'):shutil.copy(d+'/result.txt',os.path.join(LOG,k+'.txt'))

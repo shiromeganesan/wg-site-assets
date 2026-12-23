@@ -36,10 +36,27 @@ jobs:
       - run: cd bake && for s in ${{ matrix.a.s }}; do python3 bake.py $s c-pc,w-sp,w-pc || echo "$s は保存できず"; done
       - uses: actions/upload-artifact@v4
         with: { name: 'raw-mac-${{ matrix.a.i }}', path: bake/out/ }
-  mac2:
+  # Mac環境が取れなかった分だけを洗い出す（取れた分まで待ち直さない）
+  miss:
     needs: [check, mac]
     if: always() && needs.check.result == 'success' && needs.check.outputs.list != '[]' && needs.mac.result != 'success'
-    strategy: { fail-fast: false, max-parallel: 5, matrix: { a: '${{ fromJson(needs.check.outputs.mac) }}' } }
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs: { list: '${{ steps.m.outputs.list }}' }
+    steps:
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with: { pattern: 'raw-mac-*', path: got }
+      - id: m
+        env: { MAC: '${{ needs.check.outputs.mac }}' }
+        run: |
+          mkdir -p got
+          python3 -c "import os,json;L=json.loads(os.environ['MAC']);print('list='+json.dumps([a for a in L if not os.path.isdir('got/raw-mac-%s'%a['i']) and not (len(L)==1 and os.listdir('got'))]))" >> $GITHUB_OUTPUT
+          cat $GITHUB_OUTPUT
+  mac2:
+    needs: [check, mac, miss]
+    if: always() && needs.check.result == 'success' && needs.check.outputs.list != '[]' && needs.miss.result == 'success' && needs.miss.outputs.list != '[]'
+    strategy: { fail-fast: false, max-parallel: 5, matrix: { a: '${{ fromJson(needs.miss.outputs.list) }}' } }
     runs-on: '${{ matrix.a.alt }}'
     timeout-minutes: 150
     steps:
