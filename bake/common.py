@@ -9,7 +9,9 @@ def rt(c,lite=True,local=True,slow=False):
   c.route(lambda x:any(q in x for q in SKIP),lambda r:r.abort())
   entry=lambda x:'wg-site-assets/lite.js' in x or 'wg-site-assets/mz.js?d=' in x
   if not lite:
-    c.route(entry,lambda r:r.fulfill(body=LEG,content_type=JS));return
+    c.route(entry,lambda r:r.fulfill(body=LEG,content_type=JS))
+    if local:c.route(lambda x:x.endswith('mz.js?legacy'),lambda r:r.fulfill(path=os.path.join(ROOT,'mz.js'),content_type=JS))  # 検査中に公開側の mz.js が新しくなっても、同じ版どうしで比べる
+    return
   if local:
     c.route(entry,lambda r:r.fulfill(path=os.path.join(DIST,'lite.js'),content_type=JS))
     def b(r):
