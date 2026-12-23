@@ -1,5 +1,5 @@
 # 記事と共通ファイルの「指紋」を作り、前回と違う記事だけを返す
-import hashlib,re,sys,glob
+import hashlib,re,sys,glob,time
 from common import *
 import urllib.request
 def get(u):
@@ -13,6 +13,10 @@ if __name__=='__main__':
   p=os.path.join(ROOT,'b','manifest.json');M=json.load(open(p)) if os.path.exists(p) else {}
   o=[]
   for s in json.load(open(os.path.join(HERE,'slugs.json'))):
-    g=sig(s);m=M.get(s,{})
+    for k in range(3):
+      try:g=sig(s);break
+      except Exception as e:g=None;print(s,str(e)[:80],file=sys.stderr);time.sleep(3)
+    if not g:continue  # 読めなかった記事は次回
+    m=M.get(s,{})
     if '--force' in sys.argv or g not in(m.get('sig'),m.get('ng')):o.append({'slug':s,'sig':g})
   print(json.dumps(o))

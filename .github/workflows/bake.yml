@@ -13,23 +13,23 @@ concurrency: { group: bake, cancel-in-progress: false }
 jobs:
   check:
     runs-on: ubuntu-latest
-    outputs: { list: '${{ steps.s.outputs.list }}' }
+    outputs: { list: '${{ steps.s.outputs.list }}', sha: '${{ steps.s.outputs.sha }}' }
     steps:
       - uses: actions/checkout@v4
         with: { ref: main }
       - if: github.event_name == 'push'
         run: sleep 90   # GitHub Pages の反映待ち
       - id: s
-        run: cd bake && L=$(python3 sig.py) && echo "$L" && echo "list=$L" >> $GITHUB_OUTPUT
+        run: cd bake && L=$(python3 sig.py) && echo "$L" && echo "list=$L" >> $GITHUB_OUTPUT && echo "sha=$(git rev-parse HEAD)" >> $GITHUB_OUTPUT
   mac:
     needs: check
     if: needs.check.outputs.list != '[]'
-    strategy: { fail-fast: false, max-parallel: 4, matrix: { a: '${{ fromJson(needs.check.outputs.list) }}' } }
+    strategy: { fail-fast: false, max-parallel: 5, matrix: { a: '${{ fromJson(needs.check.outputs.list) }}' } }
     runs-on: macos-latest
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
-        with: { ref: main }
+        with: { ref: '${{ needs.check.outputs.sha }}' }
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
       - run: pip install -q playwright && playwright install chromium webkit
@@ -39,37 +39,36 @@ jobs:
   linux:
     needs: check
     if: needs.check.outputs.list != '[]'
-    strategy: { fail-fast: false, max-parallel: 4, matrix: { a: '${{ fromJson(needs.check.outputs.list) }}' } }
+    strategy: { fail-fast: false, max-parallel: 5, matrix: { a: '${{ fromJson(needs.check.outputs.list) }}' } }
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
-        with: { ref: main }
+        with: { ref: '${{ needs.check.outputs.sha }}' }
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
       - run: sudo apt-get update -q >/dev/null; sudo apt-get install -y -q fonts-noto-cjk >/dev/null && pip install -q playwright && playwright install --with-deps chromium >/dev/null
       - run: cd bake && python3 bake.py ${{ matrix.a.slug }} c-sp
       - uses: actions/upload-artifact@v4
         with: { name: 'raw-linux-${{ matrix.a.slug }}', path: bake/out/ }
-  publish:
+  # 1本ずつ独立に検査（並列）。差し替えは最後の publish で1回だけ行う
+  verify:
     needs: [check, mac, linux]
     if: always() && needs.check.result == 'success' && needs.check.outputs.list != '[]'
-    strategy: { fail-fast: false, max-parallel: 1, matrix: { a: '${{ fromJson(needs.check.outputs.list) }}' } }
+    strategy: { fail-fast: false, max-parallel: 8, matrix: { a: '${{ fromJson(needs.check.outputs.list) }}' } }
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
-        with: { ref: main }
+        with: { ref: '${{ needs.check.outputs.sha }}' }
       - uses: actions/setup-node@v4
         with: { node-version: '20' }
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
-      - id: v
-        continue-on-error: true
+      - continue-on-error: true
         uses: actions/download-artifact@v4
-        with: { pattern: 'raw-*-${{ matrix.a.slug }}', path: bake/out, merge-multiple: true }
+        with: { pattern: 'raw-{mac,linux}-${{ matrix.a.slug }}', path: bake/out, merge-multiple: true }
       - id: t
-        continue-on-error: true
         env: { BAKE_SIG: '${{ matrix.a.sig }}' }
         run: |
           set -e -o pipefail
@@ -78,19 +77,39 @@ jobs:
           cd bake; npm i --no-save --prefix . @expo-google-fonts/shippori-mincho-b1 >/dev/null
           python3 extract.py; python3 compile.py ${{ matrix.a.slug }}; node --check dist/lite.js
           python3 verify.py ${{ matrix.a.slug }}
-      - name: commit
+      - if: always()
         run: |
-          S=${{ matrix.a.slug }}; mkdir -p b bake/log; [ -f bake/result.txt ] && cp bake/result.txt bake/log/$S.txt
+          D=bake/up/${{ matrix.a.slug }}; mkdir -p $D
+          [ -f bake/result.txt ] && cp bake/result.txt $D/
+          [ -f bake/dist/lite.js ] && cp bake/dist/lite.js $D/ && cp -r bake/dist/b $D/b
+          if [ "${{ steps.t.outcome }}" = success ]; then touch $D/ok; fi
+          touch $D/done
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: 'res-${{ matrix.a.slug }}', path: bake/up/ }
+  publish:
+    needs: [check, verify]
+    if: always() && needs.check.result == 'success' && needs.check.outputs.list != '[]' && needs.verify.result != 'cancelled'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - continue-on-error: true
+        uses: actions/download-artifact@v4
+        with: { pattern: 'res-*', path: bake/res, merge-multiple: true }
+      - name: commit
+        env: { LIST: '${{ needs.check.outputs.list }}' }
+        run: |
+          mkdir -p bake/res; printf '%s' "$LIST" > bake/res/list.json
           git config user.name bake-bot; git config user.email noreply@github.com
-          for i in 1 2 3 4; do
-            git fetch -q origin main; git reset -q --soft origin/main; git reset -q; git checkout -q -- . 
-            [ -f bake/result.txt ] && cp bake/result.txt bake/log/$S.txt
-            if [ "${{ steps.t.outcome }}" = success ]; then cp bake/dist/b/$S-* bake/dist/b/manifest.json b/; cp bake/dist/lite.js lite.js; M="bake: $S を保存し直した"; else (cd bake && python3 off.py $S ${{ matrix.a.sig }}); M="bake: $S は検査NG。今までの方式に戻した"; fi
-            git add b bake/log; [ -f lite.js ] && git add lite.js; git diff --cached --quiet && break
-            git commit -qm "$M"; git push -q origin HEAD:main && break; sleep 5
+          for i in 1 2 3 4 5; do
+            git fetch -q origin main; git reset -q --hard origin/main
+            python3 bake/merge.py || exit 1
+            git add b bake/log; [ -f lite.js ] && git add lite.js; git diff --cached --quiet && exit 0
+            git commit -qF bake/res/msg.txt; git push -q origin HEAD:main && exit 0; sleep 5
           done
+          exit 1
       - name: GitHub Pages に反映
         env: { GH_TOKEN: '${{ github.token }}' }
         run: gh api -X POST repos/${{ github.repository }}/pages/builds || true
-      - if: steps.t.outcome != 'success'
-        run: exit 1
