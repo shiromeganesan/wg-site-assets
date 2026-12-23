@@ -1,7 +1,27 @@
 {
  "marketer-salary": {
-  "v": "06cc0d2d",
-  "sig": "7630ffc276ed",
+  "v": "c4c35bf0",
+  "sig": "cb4e347bab7f",
   "hash": "1355073382-18805"
+ },
+ "ad-ops": {
+  "v": "",
+  "sig": "",
+  "ng": ""
+ },
+ "digital-marketing-jobs": {
+  "v": "4286ea2a",
+  "sig": "6259634c99ff",
+  "hash": "3992970399-27535"
+ },
+ "interview-pass-reasons": {
+  "v": "5791ada1",
+  "sig": "40f9317e9d38",
+  "hash": "3754846660-17998"
+ },
+ "agency-sales-ai": {
+  "v": "8754aa80",
+  "sig": "e83db4ddbd0c",
+  "hash": "2984554748-12559"
  }
 }
