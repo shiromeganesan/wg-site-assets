@@ -18,6 +18,9 @@ for a in A:
   else:
     # 保存データがそろわなかった（GitHub側の都合など）ときは ng を空にして、次回やり直す
     M[k]={'v':'','sig':'','ng':a['sig'] if os.path.exists(d+'/lite.js') else ''};bad.append(k)
+if not good and not any(os.path.exists(os.path.join(RES,a['slug'],'lite.js')) for a in A):
+  # GitHub側の都合で1本も保存できなかった：公開中の分はそのまま残し、次回やり直す
+  open(os.path.join(RES,'msg.txt'),'w').write('bake: GitHub側の都合で保存できず（公開中の表示は変更なし）');print('変更なし');sys.exit(0)
 if src:s=open(src,encoding='utf-8').read()
 json.dump(M,open(p,'w'),ensure_ascii=False,indent=1)
 if s:

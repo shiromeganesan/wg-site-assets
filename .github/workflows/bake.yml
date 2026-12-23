@@ -25,7 +25,7 @@ jobs:
     needs: check
     if: needs.check.outputs.list != '[]'
     strategy: { fail-fast: false, max-parallel: 5, matrix: { a: '${{ fromJson(needs.check.outputs.mac) }}' } }
-    runs-on: macos-latest
+    runs-on: '${{ matrix.a.os }}'
     timeout-minutes: 150
     steps:
       - uses: actions/checkout@v4
@@ -36,6 +36,31 @@ jobs:
       - run: cd bake && for s in ${{ matrix.a.s }}; do python3 bake.py $s c-pc,w-sp,w-pc || echo "$s は保存できず"; done
       - uses: actions/upload-artifact@v4
         with: { name: 'raw-mac-${{ matrix.a.i }}', path: bake/out/ }
+  mac2:
+    needs: [check, mac]
+    if: always() && needs.check.result == 'success' && needs.check.outputs.list != '[]' && needs.mac.result != 'success'
+    strategy: { fail-fast: false, max-parallel: 5, matrix: { a: '${{ fromJson(needs.check.outputs.mac) }}' } }
+    runs-on: '${{ matrix.a.alt }}'
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: '${{ needs.check.outputs.sha }}' }
+      - continue-on-error: true
+        uses: actions/download-artifact@v4
+        with: { name: 'raw-mac-${{ matrix.a.i }}', path: bake/out }
+      - id: h
+        run: |
+          if ls bake/out/*.raw.json >/dev/null 2>&1; then echo "skip=1" >> $GITHUB_OUTPUT; fi
+      - if: steps.h.outputs.skip != '1'
+        uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - if: steps.h.outputs.skip != '1'
+        run: pip install -q playwright && playwright install chromium webkit
+      - if: steps.h.outputs.skip != '1'
+        run: cd bake && for s in ${{ matrix.a.s }}; do python3 bake.py $s c-pc,w-sp,w-pc || echo "$s は保存できず"; done
+      - if: steps.h.outputs.skip != '1'
+        uses: actions/upload-artifact@v4
+        with: { name: 'raw-mac-${{ matrix.a.i }}', path: bake/out/, overwrite: true }
   linux:
     needs: check
     if: needs.check.outputs.list != '[]'
@@ -53,7 +78,7 @@ jobs:
         with: { name: 'raw-linux-${{ matrix.a.slug }}', path: bake/out/ }
   # 1本ずつ独立に検査（並列）。差し替えは最後の publish で1回だけ行う
   verify:
-    needs: [check, mac, linux]
+    needs: [check, mac, mac2, linux]
     if: always() && needs.check.result == 'success' && needs.check.outputs.list != '[]'
     strategy: { fail-fast: false, max-parallel: 8, matrix: { a: '${{ fromJson(needs.check.outputs.list) }}' } }
     runs-on: ubuntu-latest

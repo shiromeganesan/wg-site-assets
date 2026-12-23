@@ -10,8 +10,9 @@ def sig(slug):
   for f in ['mz.js','mz.css']+sorted(x for x in os.listdir(ROOT) if x.startswith('rail.'))+['bake/'+x for x in ('bake.py','compile.py','extract.py','head.js','common.py')]:h.update(open(os.path.join(ROOT,f),'rb').read())
   return h.hexdigest()[:12]
 if __name__=='__main__' and '--mac' in sys.argv:  # Mac環境は台数が少ないので、数本ずつまとめる
+  OS=['macos-15-intel','macos-latest']  # 片方が混んで取れないときは、もう片方（mac2）でやり直す
   L=json.loads(sys.stdin.read());n=min(5,-(-len(L)//4))
-  print(json.dumps([{'i':i,'s':' '.join(x['slug'] for x in L[i::n])} for i in range(n)]));sys.exit()
+  print(json.dumps([{'i':i,'s':' '.join(x['slug'] for x in L[i::n]),'os':OS[i%2],'alt':OS[1-i%2]} for i in range(n)]));sys.exit()
 if __name__=='__main__':
   p=os.path.join(ROOT,'b','manifest.json');M=json.load(open(p)) if os.path.exists(p) else {}
   o=[]
