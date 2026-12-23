@@ -110,7 +110,7 @@ jobs:
           for i in 1 2 3 4 5; do
             git fetch -q origin main; git reset -q --hard origin/main
             python3 list/publish.py "$OK" || exit 1
-            git add b/list-* lite-list.js list/state.json list/log; git diff --cached --quiet && exit 0
+            git add -A b lite-list.js list/state.json list/log; git diff --cached --quiet && exit 0
             git commit -qF list/msg.txt; git push -q origin HEAD:main && { gh api -X POST repos/${{ github.repository }}/pages/builds || true; exit 0; }; sleep 5
           done
           exit 1
