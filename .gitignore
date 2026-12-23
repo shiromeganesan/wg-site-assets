@@ -1,0 +1,8 @@
+list/src/
+list/out/
+list/dist/
+list/logs/
+list/node_modules/
+list/ch.txt
+list/msg.txt
+list/__pycache__/

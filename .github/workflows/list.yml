@@ -1,0 +1,116 @@
+name: list
+# マガジン一覧の「整形済み」を保存し直す（2026-12-23 白メガネ社長の承認）。考え方は bake.yml と同じ。
+# 一覧・順位・共通ファイルが変わったときだけ動き、Mac（iPhone・Macの書体）とLinuxの両方で検査に通ったら差し替える。落ちたら今までの方式に戻す。
+on:
+  push:
+    branches: [main]
+    paths: ['site-font.js','rail.*','list/**','.github/workflows/list.yml']
+  schedule:
+    - cron: '22,52 * * * *'
+  workflow_dispatch:
+permissions: { contents: write, pages: write }
+concurrency: { group: list, cancel-in-progress: false }
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs: { go: '${{ steps.s.outputs.go }}', sha: '${{ steps.s.outputs.sha }}' }
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - id: s
+        run: cd list && G=$(python3 list.py fetch | tail -1) && echo "$G" | tee -a $GITHUB_OUTPUT && echo "sha=$(git rev-parse HEAD)" >> $GITHUB_OUTPUT
+      - uses: actions/upload-artifact@v4
+        with: { name: src, path: list/src/ }
+  mac:
+    needs: fetch
+    if: needs.fetch.outputs.go == '1'
+    runs-on: macos-latest
+    timeout-minutes: 60
+    steps: &bake
+      - uses: actions/checkout@v4
+        with: { ref: '${{ needs.fetch.outputs.sha }}' }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - uses: actions/download-artifact@v4
+        with: { name: src, path: list/src }
+      - run: |
+          if [ "$RUNNER_OS" = Linux ]; then sudo apt-get update -q >/dev/null; sudo apt-get install -y -q fonts-noto-cjk >/dev/null; fi
+          pip install -q playwright
+          if [ "$RUNNER_OS" = Linux ]; then playwright install --with-deps chromium >/dev/null; else playwright install chromium webkit; fi
+          cd list; if [ "$RUNNER_OS" = Linux ]; then python3 list.py bake c-sp; else python3 list.py bake c-pc,w-sp,w-pc; fi
+      - uses: actions/upload-artifact@v4
+        with: { name: 'raw-${{ runner.os }}', path: list/out/ }
+  linux:
+    needs: fetch
+    if: needs.fetch.outputs.go == '1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps: *bake
+  compile:
+    needs: [fetch, mac, linux]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: '${{ needs.fetch.outputs.sha }}' }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - uses: actions/setup-node@v4
+        with: { node-version: '20' }
+      - uses: actions/download-artifact@v4
+        with: { name: src, path: list/src }
+      - uses: actions/download-artifact@v4
+        with: { pattern: 'raw-*', path: list/out, merge-multiple: true }
+      - run: pip install -q fonttools brotli && cd list && npm i --no-save --prefix . @expo-google-fonts/shippori-mincho-b1 >/dev/null && python3 list.py compile && node --check dist/lite-list.js
+      - uses: actions/upload-artifact@v4
+        with: { name: dist, path: list/dist/ }
+  verify:
+    needs: [fetch, compile]
+    strategy:
+      fail-fast: false
+      matrix: { a: [ {os: ubuntu-latest, e: chromium}, {os: ubuntu-latest, e: webkit}, {os: macos-latest, e: chromium}, {os: macos-latest, e: webkit} ] }
+    runs-on: '${{ matrix.a.os }}'
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: '${{ needs.fetch.outputs.sha }}' }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - uses: actions/download-artifact@v4
+        with: { name: src, path: list/src }
+      - uses: actions/download-artifact@v4
+        with: { name: dist, path: list/dist }
+      - run: |
+          set -o pipefail
+          if [ "$RUNNER_OS" = Linux ]; then sudo apt-get update -q >/dev/null; sudo apt-get install -y -q fonts-noto-cjk >/dev/null; D=--with-deps; S=; else S=--nospeed; fi
+          pip install -q playwright; playwright install $D ${{ matrix.a.e }} >/dev/null
+          cd list; python3 list.py verify ${{ matrix.a.e }} $S 2>&1 | tee result.txt
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: 'log-${{ runner.os }}-${{ matrix.a.e }}', path: list/result.txt }
+  publish:
+    needs: [fetch, compile, verify]
+    if: ${{ !cancelled() && needs.compile.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/download-artifact@v4
+        with: { name: src, path: list/src }
+      - uses: actions/download-artifact@v4
+        with: { name: dist, path: list/dist }
+      - continue-on-error: true
+        uses: actions/download-artifact@v4
+        with: { pattern: 'log-*', path: list/logs }
+      - env: { OK: "${{ needs.verify.result == 'success' }}", GH_TOKEN: '${{ github.token }}' }
+        run: |
+          git config user.name bake-bot; git config user.email noreply@github.com
+          for i in 1 2 3 4 5; do
+            git fetch -q origin main; git reset -q --hard origin/main
+            python3 list/publish.py "$OK" || exit 1
+            git add b/list-* lite-list.js list/state.json list/log; git diff --cached --quiet && exit 0
+            git commit -qF list/msg.txt; git push -q origin HEAD:main && { gh api -X POST repos/${{ github.repository }}/pages/builds || true; exit 0; }; sleep 5
+          done
+          exit 1
