@@ -2,7 +2,7 @@
 # python3 list.py fetch | bake <c-sp,c-pc,w-sp,w-pc> | compile | verify <chromium,webkit> | sig
 import re,json,hashlib,sys,os,time,glob,subprocess,urllib.request,statistics as ST
 HERE=os.path.dirname(os.path.abspath(__file__));ROOT=os.path.dirname(HERE);sys.path.insert(0,os.path.join(ROOT,'bake'))
-from common import HASH_BODY
+from common import HASH_BODY,plus
 os.chdir(HERE)
 U='https://whiteglasses.co.jp/magazine/';BASE='https://shiromeganesan.github.io/wg-site-assets/';JS='application/javascript; charset=utf-8'
 EX='https://script.google.com/macros/s/AKfycbxJ-M1UHx6c8-U_frrF1QSlRpjAQTDMum-gLg0IkxmoZqfrVbcU4ofavAh8AIb7qOD-cw/exec?a='
@@ -145,6 +145,8 @@ def func(b,e,w):
       if 'likeup' in u or 'likedown' in u:n.append('up' if 'likeup' in u else 'down');r.fulfill(body='{"n":17}',headers={'access-control-allow-origin':'*'})
       else:r.continue_()
     c.route(lambda x:'script.google.com' in x,ex);g=c.new_page();go(g);g.wait_for_timeout(4000);o={}
+    if w>=769:g.evaluate('scrollTo(0,1500)');g.wait_for_timeout(900);o['下に進んだときのヘッダーの高さ']=g.evaluate("Math.round(document.getElementById('section-27').getBoundingClientRect().height)");g.evaluate('scrollTo(0,0)');g.wait_for_timeout(700)
+    if w<600:o['メニューの＋']=plus(g);ok(o['メニューの＋'] and o['メニューの＋']==[True,False]*(len(o['メニューの＋'])//2),f'メニューの＋ {e} {w} {"保存" if L else "今"} {o["メニューの＋"]}');g.evaluate('window.__g=[]')
     q="(()=>{const e=document.querySelectorAll('.mz-cl');return [e.length,e[1].classList.contains('on'),e[1].textContent.trim(),e[1].getAttribute('aria-pressed')]})()"
     o['いいね前']=g.evaluate(q);g.evaluate("document.querySelectorAll('.mz-cl')[1].click()");g.wait_for_timeout(700);o['いいね']=[g.evaluate(q),n[:],g.url]
     g.evaluate("document.querySelectorAll('.mz-cl')[1].click()");g.wait_for_timeout(700);o['いいね取消']=[g.evaluate(q),n[:]]

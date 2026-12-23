@@ -50,7 +50,7 @@ def func(b,eng,w):
     o['いいね']=[g.evaluate("document.querySelector('.mz-share-top .mz-lt button').classList.contains('on')"),n[:],a>0]
     o['シェア']=g.evaluate("[document.querySelectorAll('.mz-share').length,document.querySelectorAll('.mz-share [data-m]').length]")
     if w<600:
-      g.evaluate("document.querySelector('.btn_navigationToggle').click()");g.wait_for_timeout(700);o['メニュー']=g.evaluate("[...document.querySelectorAll('.m_navigationMenu a')].filter(a=>a.getBoundingClientRect().height>0).length");g.evaluate("document.querySelector('.btn_navigationToggle').click()");g.wait_for_timeout(400)
+      g.evaluate("document.querySelector('.btn_navigationToggle').click()");g.wait_for_timeout(700);o['メニュー']=g.evaluate("[...document.querySelectorAll('.m_navigationMenu a')].filter(a=>a.getBoundingClientRect().height>0).length");g.evaluate("document.querySelector('.btn_navigationToggle').click()");g.wait_for_timeout(400);o['メニューの＋']=plus(g);ok(o['メニューの＋'] and o['メニューの＋']==[True,False]*(len(o['メニューの＋'])//2),f'メニューの＋ {eng} {w} {"保存" if L else "今"} {o["メニューの＋"]}')
     else:
       g.hover('li.wgdd');g.wait_for_timeout(500);o['メニュー']=g.evaluate("[...document.querySelectorAll('li.wgdd ul a')].filter(a=>a.getBoundingClientRect().height>0&&getComputedStyle(a).visibility!='hidden').length")
     g.evaluate("document.querySelectorAll('.mz-toc a')[3].click()");g.wait_for_timeout(3000);o['目次']=round(g.evaluate("(()=>{const a=document.querySelectorAll('.mz-toc a')[3];return document.getElementById(decodeURIComponent(a.hash.slice(1))).getBoundingClientRect().top})()")/6)
