@@ -329,3 +329,5 @@ html body article.wgmz:not(#z0):not(#z1):not(#z2) .mz-sodan .mz-sodana p+p:not(.
 html body article.wgmz:not(#z0):not(#z1):not(#z2) .mz-sodan .mz-sodana p.mz-sodanl+p{margin-top:0!important}
 html body article.wgmz:not(#z0):not(#z1):not(#z2) .mz-sodan p.mz-sodann{margin-top:14px!important;font-size:13px!important;color:#4a5a70!important;line-height:1.7!important}
 @media(max-width:600px){html body article.wgmz .mz-sodan .mz-sodanq,html body article.wgmz .mz-sodan .mz-sodana{padding:16px}html body article.wgmz:not(#z0):not(#z1):not(#z2) .mz-sodan p.mz-sodant{font-size:17px!important}}
+/* salchk mincho 1223: 年収セルフチェックの見出しは明朝（本文ゴシックの共通指定に負けていた）。一覧は site-font.js の同名ブロック */
+html body .wgmz:not(#zz0):not(#zz1):not(#zz2) a#mz-salchk .t,html body .wgmz:not(#zz0):not(#zz1):not(#zz2) a#mz-salchk .t *{font-family:"Shippori Mincho B1","Yu Mincho",YuMincho,"Hiragino Mincho ProN","Noto Serif JP",serif!important}html body .wgmz:not(#zz0):not(#zz1):not(#zz2) a#mz-salchk .t{line-height:1.55!important}
