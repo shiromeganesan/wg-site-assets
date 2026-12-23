@@ -41,6 +41,13 @@ jobs:
           cd list; if [ "$RUNNER_OS" = Linux ]; then python3 list.py bake c-sp; else python3 list.py bake c-pc,w-sp,w-pc; fi
       - uses: actions/upload-artifact@v4
         with: { name: 'raw-${{ runner.os }}', path: list/out/ }
+  # 混んで取れないときは、別の種類のMacで
+  mac2:
+    needs: [fetch, mac]
+    if: ${{ !cancelled() && needs.fetch.outputs.go == '1' && needs.mac.result != 'success' }}
+    runs-on: macos-15-intel
+    timeout-minutes: 60
+    steps: *bake
   linux:
     needs: fetch
     if: needs.fetch.outputs.go == '1'
@@ -48,7 +55,8 @@ jobs:
     timeout-minutes: 30
     steps: *bake
   compile:
-    needs: [fetch, mac, linux]
+    needs: [fetch, mac, mac2, linux]
+    if: ${{ !cancelled() && needs.linux.result == 'success' && (needs.mac.result == 'success' || needs.mac2.result == 'success') }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -67,6 +75,7 @@ jobs:
         with: { name: dist, path: list/dist/ }
   verify:
     needs: [fetch, compile]
+    if: ${{ !cancelled() && needs.compile.result == 'success' }}
     strategy:
       fail-fast: false
       matrix: { a: [ {os: ubuntu-latest, e: chromium}, {os: ubuntu-latest, e: webkit}, {os: macos-latest, e: chromium}, {os: macos-latest, e: webkit} ] }

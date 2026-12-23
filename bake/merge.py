@@ -23,6 +23,9 @@ for a in A:
     fs=[k+'-'+x for x in('c-sp.js','c-pc.js','w-sp.js','w-pc.js','500.woff2','700.woff2')]
     for x in fs:shutil.copy(os.path.join(d,'b',x),B)
     M[k]=m;good.append(k);src=src or d+'/lite.js'
+  elif not os.path.exists(d+'/lite.js') and M.get(k,{}).get('v'):
+    # GitHub側の都合（Mac環境が取れないなど）で保存データがそろわなかった：公開中の分をそのまま残し、次回やり直す
+    print(k,'は保存データがそろわず、変更なし')
   else:
     # 保存データがそろわなかった（GitHub側の都合など）ときは ng を空にして、次回やり直す
     M[k]={'v':'','sig':'','ng':a['sig'] if os.path.exists(d+'/lite.js') else ''};bad.append(k)
