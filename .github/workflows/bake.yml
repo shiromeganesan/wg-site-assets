@@ -13,29 +13,29 @@ concurrency: { group: bake, cancel-in-progress: false }
 jobs:
   check:
     runs-on: ubuntu-latest
-    outputs: { list: '${{ steps.s.outputs.list }}', sha: '${{ steps.s.outputs.sha }}' }
+    outputs: { list: '${{ steps.s.outputs.list }}', mac: '${{ steps.s.outputs.mac }}', sha: '${{ steps.s.outputs.sha }}' }
     steps:
       - uses: actions/checkout@v4
         with: { ref: main }
       - if: github.event_name == 'push'
         run: sleep 90   # GitHub Pages の反映待ち
       - id: s
-        run: cd bake && L=$(python3 sig.py) && echo "$L" && echo "list=$L" >> $GITHUB_OUTPUT && echo "sha=$(git rev-parse HEAD)" >> $GITHUB_OUTPUT
+        run: cd bake && L=$(python3 sig.py) && echo "$L" && echo "list=$L" >> $GITHUB_OUTPUT && echo "mac=$(echo "$L" | python3 sig.py --mac)" >> $GITHUB_OUTPUT && echo "sha=$(git rev-parse HEAD)" >> $GITHUB_OUTPUT
   mac:
     needs: check
     if: needs.check.outputs.list != '[]'
-    strategy: { fail-fast: false, max-parallel: 5, matrix: { a: '${{ fromJson(needs.check.outputs.list) }}' } }
+    strategy: { fail-fast: false, max-parallel: 5, matrix: { a: '${{ fromJson(needs.check.outputs.mac) }}' } }
     runs-on: macos-latest
-    timeout-minutes: 40
+    timeout-minutes: 150
     steps:
       - uses: actions/checkout@v4
         with: { ref: '${{ needs.check.outputs.sha }}' }
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
       - run: pip install -q playwright && playwright install chromium webkit
-      - run: cd bake && python3 bake.py ${{ matrix.a.slug }} c-pc,w-sp,w-pc
+      - run: cd bake && for s in ${{ matrix.a.s }}; do python3 bake.py $s c-pc,w-sp,w-pc || echo "$s は保存できず"; done
       - uses: actions/upload-artifact@v4
-        with: { name: 'raw-mac-${{ matrix.a.slug }}', path: bake/out/ }
+        with: { name: 'raw-mac-${{ matrix.a.i }}', path: bake/out/ }
   linux:
     needs: check
     if: needs.check.outputs.list != '[]'
@@ -67,7 +67,7 @@ jobs:
         with: { python-version: '3.12' }
       - continue-on-error: true
         uses: actions/download-artifact@v4
-        with: { pattern: 'raw-{mac,linux}-${{ matrix.a.slug }}', path: bake/out, merge-multiple: true }
+        with: { pattern: '{raw-mac-*,raw-linux-${{ matrix.a.slug }}}', path: bake/out, merge-multiple: true }
       - id: t
         env: { BAKE_SIG: '${{ matrix.a.sig }}' }
         run: |
