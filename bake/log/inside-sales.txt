@@ -25,7 +25,7 @@ No containers need to be restarted.
 No user sessions are running outdated binaries.
 
 No VM guests are running outdated hypervisor (qemu) binaries on this host.
-func 61 KB / mz.js 220 KB
+func 62 KB / mz.js 221 KB
 いいね 10
 c-pc 257 KB gz 44 keys 1 hc ['wg-fh0']
 w-sp 270 KB gz 45 keys 5 hc ['wg-fh0', 'wgjbr']
@@ -34,7 +34,7 @@ c-sp 259 KB gz 44 keys 5 hc ['wg-fh0']
 明朝の文字数 204
 500 52 KB
 700 53 KB
-lite.js 134 KB
+lite.js 138 KB
 OK ちらつき chromium 390  保存方式=1 コマ=360 検知=1 変化=[]
 OK ちらつき chromium 390 書体遅れ 保存方式=1 コマ=539 検知=1 変化=[]
 OK 機能 chromium 390 いいね 今=[True, ['up'], True] 保存=[True, ['up'], True]
@@ -42,46 +42,50 @@ OK 機能 chromium 390 シェア 今=[2, 12] 保存=[2, 12]
 OK 機能 chromium 390 メニュー 今=5 保存=5
 OK 機能 chromium 390 目次 今=11 保存=11
 OK 機能 chromium 390 上部の帯 今=[True, True] 保存=[True, True]
+OK 機能 chromium 390 下に進んだときの帯とヘッダーの高さ 今=[True, 67] 保存=[True, 67]
 OK 機能 chromium 390 自己診断 今=[] 保存=[]
 OK 機能 chromium 390 4択 今=[4, 'true', 'ご経験と年収をうかがい、業界の相場で見た今の立ち位置と、次に狙える選択肢を一緒に整理します。'] 保存=[4, 'true', 'ご経験と年収をうかがい、業界の相場で見た今の立ち位置と、次に狙える選択肢を一緒に整理します。']
 OK 機能 chromium 390 計測 今=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth'] 保存=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth']
 OK 機能 chromium 390 エラー 今=[] 保存=[]
 OK 見た目 chromium 390 高さ 31652/31652 はみ出し 0 比較 1493 消えた [] 違い 0
-OK ちらつき chromium 1280  保存方式=1 コマ=360 検知=1 変化=[]
+OK ちらつき chromium 1280  保存方式=1 コマ=359 検知=1 変化=[]
 OK ちらつき chromium 1280 書体遅れ 保存方式=1 コマ=539 検知=1 変化=[]
 OK 機能 chromium 1280 いいね 今=[True, ['up'], True] 保存=[True, ['up'], True]
 OK 機能 chromium 1280 シェア 今=[2, 12] 保存=[2, 12]
 OK 機能 chromium 1280 メニュー 今=5 保存=5
-NG 機能 chromium 1280 目次 今=23 保存=20
+OK 機能 chromium 1280 目次 今=23 保存=23
 OK 機能 chromium 1280 上部の帯 今=[True, True] 保存=[True, True]
+OK 機能 chromium 1280 下に進んだときの帯とヘッダーの高さ 今=[True, 70] 保存=[True, 70]
 OK 機能 chromium 1280 自己診断 今=[] 保存=[]
 OK 機能 chromium 1280 4択 今=[4, 'true', 'ご経験と年収をうかがい、業界の相場で見た今の立ち位置と、次に狙える選択肢を一緒に整理します。'] 保存=[4, 'true', 'ご経験と年収をうかがい、業界の相場で見た今の立ち位置と、次に狙える選択肢を一緒に整理します。']
 OK 機能 chromium 1280 計測 今=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth'] 保存=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth']
 OK 機能 chromium 1280 エラー 今=[] 保存=[]
 OK 見た目 chromium 1280 高さ 20803/20803 はみ出し 0 比較 1493 消えた [] 違い 1
       ('DIV||MA（マーケティングを自動化するツール）の利用#1', [129, 4443, 192, 41], [129, 4443, 246, 41], [])
-OK 速さ 390 今 2741ms 保存 1392ms（上限 2500ms）
-OK 速さ 1280 今 2004ms 保存 1128ms（上限 2000ms）
-OK ちらつき webkit 390  保存方式=1 コマ=290 検知=1 変化=[]
-OK ちらつき webkit 390 書体遅れ 保存方式=1 コマ=512 検知=1 変化=[]
+OK 速さ 390 今 2974ms 保存 1542ms（上限 2500ms）
+OK 速さ 1280 今 2014ms 保存 1227ms（上限 2000ms）
+OK ちらつき webkit 390  保存方式=1 コマ=278 検知=1 変化=[]
+OK ちらつき webkit 390 書体遅れ 保存方式=1 コマ=513 検知=1 変化=[]
 OK 機能 webkit 390 いいね 今=[True, ['up'], True] 保存=[True, ['up'], True]
 OK 機能 webkit 390 シェア 今=[2, 12] 保存=[2, 12]
 OK 機能 webkit 390 メニュー 今=5 保存=5
 OK 機能 webkit 390 目次 今=11 保存=11
 OK 機能 webkit 390 上部の帯 今=[True, True] 保存=[True, True]
+OK 機能 webkit 390 下に進んだときの帯とヘッダーの高さ 今=[True, 67] 保存=[True, 67]
 OK 機能 webkit 390 自己診断 今=[] 保存=[]
 OK 機能 webkit 390 4択 今=[4, 'true', 'ご経験と年収をうかがい、業界の相場で見た今の立ち位置と、次に狙える選択肢を一緒に整理します。'] 保存=[4, 'true', 'ご経験と年収をうかがい、業界の相場で見た今の立ち位置と、次に狙える選択肢を一緒に整理します。']
 OK 機能 webkit 390 計測 今=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth'] 保存=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth']
 OK 機能 webkit 390 エラー 今=[] 保存=[]
 OK 見た目 webkit 390 高さ 31709/31709 はみ出し 0 比較 1493 消えた [] 違い 1
       ('P||2026年11月、ホワイトグラッシーズが紹介できるSaaS企業の求人を編集部が集計#1', [26, 2776, 263, 35], [26, 2776, 267, 35], [])
-OK ちらつき webkit 1280  保存方式=1 コマ=333 検知=1 変化=[]
-OK ちらつき webkit 1280 書体遅れ 保存方式=1 コマ=506 検知=1 変化=[]
+OK ちらつき webkit 1280  保存方式=1 コマ=327 検知=1 変化=[]
+OK ちらつき webkit 1280 書体遅れ 保存方式=1 コマ=503 検知=1 変化=[]
 OK 機能 webkit 1280 いいね 今=[True, ['up'], True] 保存=[True, ['up'], True]
 OK 機能 webkit 1280 シェア 今=[2, 12] 保存=[2, 12]
 OK 機能 webkit 1280 メニュー 今=5 保存=5
-NG 機能 webkit 1280 目次 今=23 保存=20
+OK 機能 webkit 1280 目次 今=23 保存=23
 OK 機能 webkit 1280 上部の帯 今=[True, True] 保存=[True, True]
+OK 機能 webkit 1280 下に進んだときの帯とヘッダーの高さ 今=[True, 70] 保存=[True, 70]
 OK 機能 webkit 1280 自己診断 今=[] 保存=[]
 OK 機能 webkit 1280 4択 今=[4, 'true', 'ご経験と年収をうかがい、業界の相場で見た今の立ち位置と、次に狙える選択肢を一緒に整理します。'] 保存=[4, 'true', 'ご経験と年収をうかがい、業界の相場で見た今の立ち位置と、次に狙える選択肢を一緒に整理します。']
 OK 機能 webkit 1280 計測 今=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth'] 保存=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth']
@@ -89,4 +93,4 @@ OK 機能 webkit 1280 エラー 今=[] 保存=[]
 OK 見た目 webkit 1280 高さ 20839/20839 はみ出し 0 比較 1493 消えた [] 違い 2
       ('DIV||MA（マーケティングを自動化するツール）の利用#1', [129, 4443, 194, 41], [129, 4443, 246, 41], [])
       ('DIV||インサイドセールスの経験に触れている#1', [129, 6303, 141, 41], [129, 6303, 144, 41], [])
-結果 NG 2件
+結果 すべてOK

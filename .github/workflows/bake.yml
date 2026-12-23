@@ -115,7 +115,7 @@ jobs:
         run: |
           set -e -o pipefail
           exec > >(tee bake/result.txt) 2>&1
-          sudo apt-get update -q >/dev/null; sudo apt-get install -y -q fonts-noto-cjk >/dev/null; pip install -q playwright fonttools brotli; playwright install --with-deps chromium webkit >/dev/null
+          for i in 1 2 3; do timeout 480 bash -c 'export NEEDRESTART_SUSPEND=1 DEBIAN_FRONTEND=noninteractive; sudo -E apt-get update -q >/dev/null; sudo -E apt-get install -y -q fonts-noto-cjk >/dev/null; pip install -q playwright fonttools brotli; playwright install --with-deps chromium webkit >/dev/null' && break; echo "準備をやり直し $i"; sleep 10; done
           cd bake; npm i --no-save --prefix . @expo-google-fonts/shippori-mincho-b1 >/dev/null
           python3 extract.py; python3 compile.py ${{ matrix.a.slug }}; node --check dist/lite.js
           python3 verify.py ${{ matrix.a.slug }}
@@ -131,7 +131,7 @@ jobs:
         with: { name: 'res-${{ matrix.a.slug }}', path: bake/up/ }
   publish:
     needs: [check, verify]
-    if: always() && needs.check.result == 'success' && needs.check.outputs.list != '[]' && needs.verify.result != 'cancelled'
+    if: ${{ !cancelled() && needs.check.result == 'success' && needs.check.outputs.list != '[]' }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
