@@ -231,3 +231,51 @@ var n=0;(function r(){if(!fit()&&n++<20)setTimeout(r,250)})();addEventListener('
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
 })();
 ;/* salchk mincho 1223: マガジン一覧の「年収セルフチェック」の見出しを明朝に（記事は mz.css の同名ブロック） */(function(){if(!/\/magazine\/?$/.test(location.pathname)||document.getElementById('wg-salchk-t'))return;var s=document.createElement('style');s.id='wg-salchk-t';s.textContent='html body .wgmz:not(#zz0):not(#zz1):not(#zz2) a#mz-salchk .t,html body .wgmz:not(#zz0):not(#zz1):not(#zz2) a#mz-salchk .t *{font-family:"Shippori Mincho B1","Yu Mincho",YuMincho,"Hiragino Mincho ProN","Noto Serif JP",serif!important}html body .wgmz:not(#zz0):not(#zz1):not(#zz2) a#mz-salchk .t{line-height:1.55!important}';(document.head||document.documentElement).appendChild(s)})();
+
+/* listbar 20261223: magazine list - logo + topic bar under the site header (same look and behaviour as #mz-bar in mz.js: hidden while scrolling down, shown when scrolling up). position:fixed, so the page layout never moves. */
+(function(){
+  if(!/\/magazine\/?$/.test(location.pathname))return;
+  var LOGO='https://cdn.peraichi.com/userData/6127196d-7288-470c-85bf-4ab80a000af9/img/00b2706b-77c0-47df-af30-4504d4ef1805/kaizodo_logo_by_navy.png';
+  var CSS='#mz-bar{position:fixed;top:70px;left:0;right:0;z-index:1001;background:#fff;border-bottom:1px solid #e3e8ef;box-shadow:0 2px 6px rgba(6,48,103,.06);transform:translateY(-8px);opacity:0;visibility:hidden;transition:opacity .2s,transform .2s,visibility .2s}'
+  +'#mz-bar.on{transform:none;opacity:1;visibility:visible}'
+  +'#mz-bar .mzb-in{max-width:1180px;margin:0 auto;padding:0 20px;height:46px;display:flex;align-items:center;gap:22px}'
+  +'#mz-bar .mzb-logo{flex:none;display:block;line-height:0}#mz-bar .mzb-logo img{height:24px;width:auto;display:block}'
+  +'#mz-bar .mzb-t{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;min-width:0}#mz-bar .mzb-t::-webkit-scrollbar{display:none}'
+  +'#mz-bar .mzb-t button{display:inline-block;flex:none;font:inherit;font-size:12px;line-height:1;padding:7px 10px;border:1px solid #063067;border-radius:2px;background:#fff;color:#063067;cursor:pointer;white-space:nowrap;letter-spacing:.04em;-webkit-tap-highlight-color:transparent}'
+  +'#mz-bar .mzb-t button.on{background:#063067;color:#fff}#mz-bar .mzb-t button:focus-visible{outline:2px solid #0670bd;outline-offset:1px}'
+  +'@media (hover:hover){#mz-bar .mzb-t button:not(.on):hover{background:#f4f7fb}}'
+  +'@media (max-width:767px){#mz-bar{z-index:999}#mz-bar .mzb-t{-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent);padding-right:14px}#mz-bar .mzb-in{height:40px;padding:0 0 0 14px;gap:12px}#mz-bar .mzb-logo img{height:18px}#mz-bar .mzb-t button{font-size:11px;padding:6px 8px}}';
+  function init(){
+    if(document.getElementById('mz-bar'))return true;
+    var tp=document.querySelector('.wgmz .mz-topics');
+    if(!tp||!tp.getAttribute('data-f')||!document.body)return false;
+    var src=[].filter.call(tp.querySelectorAll('span[role=button]'),function(x){return getComputedStyle(x).display!=='none'});
+    if(!src.length)return false;
+    var hd=document.getElementById('section-27');
+    var st=document.createElement('style');st.id='mz-bar-css';st.textContent=CSS;document.head.appendChild(st);
+    var bar=document.createElement('div');bar.id='mz-bar';bar.setAttribute('aria-hidden','true');
+    bar.innerHTML='<div class="mzb-in"><a class="mzb-logo" href="https://whiteglasses.co.jp/magazine/" aria-label="キャリアの解像度 一覧へ" tabindex="-1"><img src="'+LOGO+'" alt="キャリアの解像度" width="1438" height="292" decoding="async"></a><div class="mzb-t" role="group" aria-label="扱うテーマ"></div></div>';
+    var box=bar.querySelector('.mzb-t'),foc=[bar.querySelector('.mzb-logo')];
+    function top(){if(!hd||getComputedStyle(hd).position!=='fixed')return 0;return Math.max(0,Math.round(hd.getBoundingClientRect().bottom))}
+    var bs=src.map(function(s){
+      var b=document.createElement('button');b.type='button';b.tabIndex=-1;b.textContent=s.textContent.replace(/\s+/g,'');
+      b.addEventListener('click',function(){s.click();sync();keep=Date.now()+1500;requestAnimationFrame(function(){var c=document.querySelector('.wgmz .mz-cards');var h=c;while(h&&h.tagName!=='H2')h=h.previousElementSibling;c=h||c;if(c)scrollTo({top:Math.max(0,c.getBoundingClientRect().top+scrollY-top()-bar.offsetHeight-20),behavior:'smooth'})})});
+      box.appendChild(b);foc.push(b);return b});
+    function sync(){src.forEach(function(s,i){var on=s.classList.contains('mz-on');if(bs[i].classList.contains('on')===on)return;bs[i].classList.toggle('on',on);bs[i].setAttribute('aria-pressed',on?'true':'false');if(on)box.scrollLeft=i?Math.max(0,bs[i].offsetLeft-box.offsetLeft-60):0})}
+    var ly=scrollY,hid=true,keep=0,tk=false;
+    function pos(){
+      tk=false;var t=top(),y=scrollY;if(bar.style.top!==t+'px')bar.style.top=t+'px';
+      if(Date.now()<keep){hid=false;ly=y}else if(y>ly+8){hid=true;ly=y}else if(y<ly-8){hid=false;ly=y}
+      var show=!hid&&tp.getBoundingClientRect().bottom<t+bar.offsetHeight;
+      if(show!==bar.classList.contains('on')){bar.classList.toggle('on',show);bar.setAttribute('aria-hidden',show?'false':'true');foc.forEach(function(b){b.tabIndex=show?0:-1})}
+    }
+    function q(){if(!tk){tk=true;requestAnimationFrame(pos)}}
+    sync();document.body.appendChild(bar);
+    new MutationObserver(sync).observe(tp,{attributes:true,attributeFilter:['class'],subtree:true});
+    addEventListener('scroll',q,{passive:true});addEventListener('resize',q);
+    return true;
+  }
+  /* built on the first scroll, in idle time: costs nothing while the page opens */
+  var w=false;function first(){if(w||scrollY<80)return;w=true;var f=function(){w=false;if(init())removeEventListener('scroll',first)};window.requestIdleCallback?requestIdleCallback(f,{timeout:400}):setTimeout(f,60)}
+  addEventListener('scroll',first,{passive:true});
+})();
