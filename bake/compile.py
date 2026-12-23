@@ -42,7 +42,7 @@ for v,(S,sg) in X['R'].items():
 with sync_playwright() as p:
   b=p.chromium.launch();c=b.new_context();rt(c,False);g=c.new_page();g.goto(SITE+slug+'/',timeout=90000);g.wait_for_timeout(5000)
   ch=g.evaluate("""()=>{const o=new Set;const w=document.createTreeWalker(document.body,4);let n;while(n=w.nextNode()){const e=n.parentElement;if(/SCRIPT|STYLE/.test(e.tagName))continue;if(/^"?Shippori/.test(getComputedStyle(e).fontFamily))for(const c of n.data)o.add(c)}return [...o].join('')}""")
-ch=''.join(sorted(set(ch)|set('あ0123456789%.,〜～（）「」、。？！｜・ '))) ;print('明朝の文字数',len(ch));open('ch.txt','w').write(ch)
+ch=''.join(sorted(set(ch)|set('あ0123456789%.,〜～（）「」、。？！｜・ ×→＋－−／›'))) ;print('明朝の文字数',len(ch));open('ch.txt','w').write(ch)
 for w,f in((500,'500Medium'),(700,'700Bold')):
   o=f'dist/b/{slug}-{w}.woff2';subprocess.run(['pyftsubset',f'node_modules/@expo-google-fonts/shippori-mincho-b1/{f}/ShipporiMinchoB1_{f}.ttf','--text-file=ch.txt','--flavor=woff2','--layout-features=*',f'--output-file={o}'],check=True);print(w,os.path.getsize(o)//1024,'KB')
 ver=hashlib.md5(b''.join(open('dist/b/'+f,'rb').read() for f in sorted(os.listdir('dist/b')) if f.startswith(slug+'-'))).hexdigest()[:8]
