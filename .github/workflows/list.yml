@@ -78,10 +78,10 @@ jobs:
     if: ${{ !cancelled() && needs.compile.result == 'success' }}
     strategy:
       fail-fast: false
-      matrix: { a: [ {os: ubuntu-latest, e: chromium}, {os: ubuntu-latest, e: webkit}, {os: macos-latest, e: chromium}, {os: macos-latest, e: webkit} ] }
+      matrix: { a: [ {os: ubuntu-latest, e: chromium}, {os: ubuntu-latest, e: webkit} ] }
     runs-on: '${{ matrix.a.os }}'
     timeout-minutes: 60
-    steps:
+    steps: &verify
       - uses: actions/checkout@v4
         with: { ref: '${{ needs.fetch.outputs.sha }}' }
       - uses: actions/setup-python@v5
@@ -97,9 +97,28 @@ jobs:
           cd list; python3 list.py verify ${{ matrix.a.e }} $S 2>&1 | tee result.txt
       - if: always()
         uses: actions/upload-artifact@v4
-        with: { name: 'log-${{ runner.os }}-${{ matrix.a.e }}', path: list/result.txt }
+        with: { name: 'log-${{ runner.os }}-${{ matrix.a.e }}', path: list/result.txt, overwrite: true }
+  vmac:
+    needs: [fetch, compile]
+    if: ${{ !cancelled() && needs.compile.result == 'success' }}
+    strategy:
+      fail-fast: false
+      matrix: { a: [ {os: macos-latest, e: chromium}, {os: macos-latest, e: webkit} ] }
+    runs-on: '${{ matrix.a.os }}'
+    timeout-minutes: 60
+    steps: *verify
+  # 混んで取れないときは、別の種類のMacで
+  vmac2:
+    needs: [fetch, compile, vmac]
+    if: ${{ !cancelled() && needs.compile.result == 'success' && needs.vmac.result != 'success' }}
+    strategy:
+      fail-fast: false
+      matrix: { a: [ {os: macos-15-intel, e: chromium}, {os: macos-15-intel, e: webkit} ] }
+    runs-on: '${{ matrix.a.os }}'
+    timeout-minutes: 60
+    steps: *verify
   publish:
-    needs: [fetch, compile, verify]
+    needs: [fetch, compile, verify, vmac, vmac2]
     if: ${{ !cancelled() && needs.compile.result == 'success' }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -113,7 +132,7 @@ jobs:
       - continue-on-error: true
         uses: actions/download-artifact@v4
         with: { pattern: 'log-*', path: list/logs }
-      - env: { OK: "${{ needs.verify.result == 'success' }}", GH_TOKEN: '${{ github.token }}' }
+      - env: { OK: "${{ needs.verify.result == 'success' && (needs.vmac.result == 'success' || needs.vmac2.result == 'success') }}", GH_TOKEN: '${{ github.token }}' }
         run: |
           git config user.name bake-bot; git config user.email noreply@github.com
           for i in 1 2 3 4 5; do
