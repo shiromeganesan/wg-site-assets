@@ -48,6 +48,8 @@ def func(b,eng,w):
       g.hover('li.wgdd');g.wait_for_timeout(500);o['メニュー']=g.evaluate("[...document.querySelectorAll('li.wgdd ul a')].filter(a=>a.getBoundingClientRect().height>0&&getComputedStyle(a).visibility!='hidden').length")
     g.evaluate("document.querySelectorAll('.mz-toc a')[3].click()");g.wait_for_timeout(3000);o['目次']=round(g.evaluate("(()=>{const a=document.querySelectorAll('.mz-toc a')[3];return document.getElementById(decodeURIComponent(a.hash.slice(1))).getBoundingClientRect().top})()")/6)
     g.evaluate("scrollBy(0,-300)");g.wait_for_timeout(700);o['上部の帯']=g.evaluate("[document.getElementById('mz-bar').classList.contains('on'),!!document.querySelector('#mz-rail.show,#mz-sbar.show')]")
+    if w>600:g.evaluate("scrollBy(0,300)");g.wait_for_timeout(700)
+    o['下に進んだときの帯とヘッダーの高さ']=g.evaluate("[document.getElementById('mz-bar').classList.contains('on'),Math.round(document.getElementById('section-27').getBoundingClientRect().height)]")
     o['自己診断']=g.evaluate("[...document.querySelectorAll('.mz-tool')].map(t=>[t.getAttribute('data-ready'),t.querySelectorAll('button,select,input').length])")
     o['4択']=g.evaluate("(()=>{const b=document.querySelectorAll('.mz-midc button');if(b[1])b[1].click();return [b.length,b[1]?b[1].getAttribute('aria-pressed'):null,(document.querySelector('.mz-midx .on')||{}).textContent]})()")
     g.evaluate("(()=>{const m=document.querySelector('.mz-midb');if(m){m.addEventListener('click',e=>e.preventDefault());m.click()}})()");g.evaluate("scrollTo(0,document.documentElement.scrollHeight)");g.wait_for_timeout(1500);o['計測']=sorted(set(g.evaluate('__g')));o['エラー']=er;c.close();R.append(o)

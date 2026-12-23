@@ -232,7 +232,7 @@ var n=0;(function r(){if(!fit()&&n++<20)setTimeout(r,250)})();addEventListener('
 })();
 ;/* salchk mincho 1223: マガジン一覧の「年収セルフチェック」の見出しを明朝に（記事は mz.css の同名ブロック） */(function(){if(!/\/magazine\/?$/.test(location.pathname)||document.getElementById('wg-salchk-t'))return;var s=document.createElement('style');s.id='wg-salchk-t';s.textContent='html body .wgmz:not(#zz0):not(#zz1):not(#zz2) a#mz-salchk .t,html body .wgmz:not(#zz0):not(#zz1):not(#zz2) a#mz-salchk .t *{font-family:"Shippori Mincho B1","Yu Mincho",YuMincho,"Hiragino Mincho ProN","Noto Serif JP",serif!important}html body .wgmz:not(#zz0):not(#zz1):not(#zz2) a#mz-salchk .t{line-height:1.55!important}';(document.head||document.documentElement).appendChild(s)})();
 
-/* listbar 20261223: magazine list - logo + topic bar under the site header (same look and behaviour as #mz-bar in mz.js: hidden while scrolling down, shown when scrolling up). position:fixed, so the page layout never moves. */
+/* listbar 20261223: magazine list - logo + topic bar under the site header (same look as #mz-bar in mz.js; PC: always shown once the topic chips have scrolled away, SP: hidden while scrolling down, shown when scrolling up). position:fixed, so the page layout never moves. */
 (function(){
   if(!/\/magazine\/?$/.test(location.pathname))return;
   var LOGO='https://cdn.peraichi.com/userData/6127196d-7288-470c-85bf-4ab80a000af9/img/00b2706b-77c0-47df-af30-4504d4ef1805/kaizodo_logo_by_navy.png';
@@ -266,13 +266,13 @@ var n=0;(function r(){if(!fit()&&n++<20)setTimeout(r,250)})();addEventListener('
     function pos(){
       tk=false;var t=top(),y=scrollY;if(bar.style.top!==t+'px')bar.style.top=t+'px';
       if(Date.now()<keep){hid=false;ly=y}else if(y>ly+8){hid=true;ly=y}else if(y<ly-8){hid=false;ly=y}
-      var show=!hid&&tp.getBoundingClientRect().bottom<t+bar.offsetHeight;
+      var show=(!hid||innerWidth>768)&&tp.getBoundingClientRect().bottom<t+bar.offsetHeight;
       if(show!==bar.classList.contains('on')){bar.classList.toggle('on',show);bar.setAttribute('aria-hidden',show?'false':'true');foc.forEach(function(b){b.tabIndex=show?0:-1})}
     }
     function q(){if(!tk){tk=true;requestAnimationFrame(pos)}}
-    sync();document.body.appendChild(bar);
+    sync();document.body.appendChild(bar);q();
     new MutationObserver(sync).observe(tp,{attributes:true,attributeFilter:['class'],subtree:true});
-    addEventListener('scroll',q,{passive:true});addEventListener('resize',q);
+    addEventListener('scroll',q,{passive:true});addEventListener('resize',q);if(hd){hd.addEventListener('transitionend',q,true);if(window.ResizeObserver)new ResizeObserver(q).observe(hd)}
     return true;
   }
   /* built on the first scroll, in idle time: costs nothing while the page opens */
