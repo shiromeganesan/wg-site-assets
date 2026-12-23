@@ -331,3 +331,5 @@ html body article.wgmz:not(#z0):not(#z1):not(#z2) .mz-sodan p.mz-sodann{margin-t
 @media(max-width:600px){html body article.wgmz .mz-sodan .mz-sodanq,html body article.wgmz .mz-sodan .mz-sodana{padding:16px}html body article.wgmz:not(#z0):not(#z1):not(#z2) .mz-sodan p.mz-sodant{font-size:17px!important}}
 /* salchk mincho 1223: 年収セルフチェックの見出しは明朝（本文ゴシックの共通指定に負けていた）。一覧は site-font.js の同名ブロック */
 html body .wgmz:not(#zz0):not(#zz1):not(#zz2) a#mz-salchk .t,html body .wgmz:not(#zz0):not(#zz1):not(#zz2) a#mz-salchk .t *{font-family:"Shippori Mincho B1","Yu Mincho",YuMincho,"Hiragino Mincho ProN","Noto Serif JP",serif!important}html body .wgmz:not(#zz0):not(#zz1):not(#zz2) a#mz-salchk .t{line-height:1.55!important}
+
+/*footer 1223*/@media(max-width:768px){html body .wg-fnav ul{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;column-gap:8px}html body .wg-fnav li{min-width:0}html body .wg-fnav a:is(#wgz,a){flex-wrap:wrap;align-content:center;height:100%;box-sizing:border-box;min-height:46px;padding:4px 6px!important;line-height:1.5!important}}
