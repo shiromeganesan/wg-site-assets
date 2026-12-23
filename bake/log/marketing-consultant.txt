@@ -26,8 +26,84 @@ No user sessions are running outdated binaries.
 
 No VM guests are running outdated hypervisor (qemu) binaries on this host.
 func 61 KB / mz.js 220 KB
-Traceback (most recent call last):
-  File "/home/runner/work/wg-site-assets/wg-site-assets/bake/compile.py", line 6, in <module>
-    Xs=[json.load(open(f)) for f in sorted(glob.glob(f'out/{slug}.*.raw.json'))];X=Xs[0]
-                                                                                   ~~^^^
-IndexError: list index out of range
+いいね 8
+c-pc 227 KB gz 41 keys 1 hc ['wg-fh0']
+w-sp 236 KB gz 42 keys 4 hc ['wg-fh0', 'wgjbr']
+w-pc 235 KB gz 42 keys 1 hc ['wg-fh0', 'wgjbr']
+c-sp 230 KB gz 41 keys 4 hc ['wg-fh0']
+明朝の文字数 195
+500 52 KB
+700 53 KB
+lite.js 133 KB
+OK ちらつき chromium 390  保存方式=1 コマ=359 検知=1 変化=[]
+OK ちらつき chromium 390 書体遅れ 保存方式=1 コマ=540 検知=1 変化=[]
+OK 機能 chromium 390 いいね 今=[True, ['up'], True] 保存=[True, ['up'], True]
+OK 機能 chromium 390 シェア 今=[2, 12] 保存=[2, 12]
+OK 機能 chromium 390 メニュー 今=5 保存=5
+OK 機能 chromium 390 目次 今=11 保存=11
+OK 機能 chromium 390 上部の帯 今=[True, True] 保存=[True, True]
+OK 機能 chromium 390 自己診断 今=[] 保存=[]
+OK 機能 chromium 390 4択 今=[4, 'true', 'ご経験と年収をうかがい、業界の相場で見た今の立ち位置と、次に狙える選択肢を一緒に整理します。'] 保存=[4, 'true', 'ご経験と年収をうかがい、業界の相場で見た今の立ち位置と、次に狙える選択肢を一緒に整理します。']
+OK 機能 chromium 390 計測 今=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth'] 保存=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth']
+OK 機能 chromium 390 エラー 今=[] 保存=[]
+NG 見た目 chromium 390 高さ 26817/26714 はみ出し 0 比較 1233 消えた ['DIV||アクセスランキングマーケターの年収相場は？転職で決まった年収データと、提示額が決まるまでマーケティング職の職務経歴書、書#1', 'DIV||アクセスランキングマーケターの年収相場は？転職で決まった年収データと、提示額が決まるまでマーケティング職の職務経歴書、書#2', 'DIV|section-1|転職支援についてマーケティングの転職・キャリア相談SaaSの転職・キャリア相談メンバー支援実績利用者の声キャリアマガジン#1'] 違い 29
+      ('DIV||@media(max-width:360px){.mz-persona.mz-pc>p[style*="#D6', [26, 15793, 338, 2486], [26, 15793, 338, 2456], [])
+      ('DIV||ペルソナA支援会社でデジタルマーケティングの提案を担う人優花さん（仮名）｜28歳・支援会社のマーケティングコン', [26, 15793, 338, 1233], [26, 15793, 338, 1203], [])
+      ('DIV||ペルソナA支援会社でデジタルマーケティングの提案を担う人優花さん（仮名）｜28歳・支援会社のマーケティングコン', [27, 16046, 336, 220], [27, 16046, 336, 190], [])
+      ('H3||支援会社でデジタルマーケティングの提案を担う人#1', [45, 16094, 300, 91], [45, 16094, 300, 61], [])
+      ('SPAN||支援会社でデジタルマーケティングの提案を担う人#1', [45, 16094, 300, 91], [45, 16094, 300, 61], [])
+      ('H2|mz6|マーケティングコンサルタントの年収：求人の中央値は550万〜850万円#1', [26, 18320, 338, 100], [26, 18289, 338, 71], [])
+OK ちらつき chromium 1280  保存方式=1 コマ=360 検知=1 変化=[]
+OK ちらつき chromium 1280 書体遅れ 保存方式=1 コマ=540 検知=1 変化=[]
+OK 機能 chromium 1280 いいね 今=[True, ['up'], True] 保存=[True, ['up'], True]
+OK 機能 chromium 1280 シェア 今=[2, 12] 保存=[2, 12]
+OK 機能 chromium 1280 メニュー 今=5 保存=5
+OK 機能 chromium 1280 目次 今=20 保存=20
+OK 機能 chromium 1280 上部の帯 今=[True, True] 保存=[True, True]
+OK 機能 chromium 1280 自己診断 今=[] 保存=[]
+OK 機能 chromium 1280 4択 今=[4, 'true', 'ご経験と年収をうかがい、業界の相場で見た今の立ち位置と、次に狙える選択肢を一緒に整理します。'] 保存=[4, 'true', 'ご経験と年収をうかがい、業界の相場で見た今の立ち位置と、次に狙える選択肢を一緒に整理します。']
+OK 機能 chromium 1280 計測 今=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth'] 保存=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth']
+OK 機能 chromium 1280 エラー 今=[] 保存=[]
+OK 見た目 chromium 1280 高さ 18301/18301 はみ出し 0 比較 1233 消えた [] 違い 11
+      ('P||550万〜850万円#1', [125, 2599, 202, 35], [125, 2599, 202, 35], [('30px', '27px'), ('34.5px', '31.05px')])
+      ('SPAN||550万#1', [125, 2594, 70, 44], [125, 2595, 65, 39], [('30px', '27px'), ('34.5px', '31.05px')])
+      ('SPAN||550万#2', [125, 2594, 70, 44], [125, 2595, 65, 39], [('30px', '27px'), ('34.5px', '31.05px')])
+      ('SMALL||万#1', [179, 2612, 15, 21], [174, 2609, 15, 21], [])
+      ('SPAN||850万円#1', [225, 2594, 85, 44], [217, 2595, 80, 39], [('30px', '27px'), ('34.5px', '31.05px')])
+      ('SPAN||850万円#2', [225, 2594, 85, 44], [217, 2595, 80, 39], [('30px', '27px'), ('34.5px', '31.05px')])
+OK 速さ 390 今 2145ms 保存 973ms（上限 2500ms）
+OK 速さ 1280 今 1540ms 保存 697ms（上限 2000ms）
+OK ちらつき webkit 390  保存方式=1 コマ=293 検知=1 変化=[]
+OK ちらつき webkit 390 書体遅れ 保存方式=1 コマ=519 検知=1 変化=[]
+OK 機能 webkit 390 いいね 今=[True, ['up'], True] 保存=[True, ['up'], True]
+OK 機能 webkit 390 シェア 今=[2, 12] 保存=[2, 12]
+OK 機能 webkit 390 メニュー 今=5 保存=5
+OK 機能 webkit 390 目次 今=11 保存=11
+OK 機能 webkit 390 上部の帯 今=[True, True] 保存=[True, True]
+OK 機能 webkit 390 自己診断 今=[] 保存=[]
+OK 機能 webkit 390 4択 今=[4, 'true', 'ご経験と年収をうかがい、業界の相場で見た今の立ち位置と、次に狙える選択肢を一緒に整理します。'] 保存=[4, 'true', 'ご経験と年収をうかがい、業界の相場で見た今の立ち位置と、次に狙える選択肢を一緒に整理します。']
+OK 機能 webkit 390 計測 今=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth'] 保存=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth']
+OK 機能 webkit 390 エラー 今=[] 保存=[]
+OK 見た目 webkit 390 高さ 26876/26876 はみ出し 0 比較 1233 消えた [] 違い 3
+      ('P||2026年12月、ホワイトグラッシーズが紹介できる求人を編集部が集計#1', [26, 2932, 200, 35], [26, 2932, 210, 35], [])
+      ('P||支援会社への転職に強い、マーケティングの転職エージェントを見る#1', [50, 24693, 291, 52], [44, 24693, 302, 52], [])
+      ('A||支援会社への転職に強い、マーケティングの転職エージェントを見る#1', [51, 24696, 288, 46], [44, 24696, 302, 46], [])
+OK ちらつき webkit 1280  保存方式=1 コマ=332 検知=1 変化=[]
+OK ちらつき webkit 1280 書体遅れ 保存方式=1 コマ=518 検知=1 変化=[]
+OK 機能 webkit 1280 いいね 今=[True, ['up'], True] 保存=[True, ['up'], True]
+OK 機能 webkit 1280 シェア 今=[2, 12] 保存=[2, 12]
+OK 機能 webkit 1280 メニュー 今=5 保存=5
+OK 機能 webkit 1280 目次 今=20 保存=20
+OK 機能 webkit 1280 上部の帯 今=[True, True] 保存=[True, True]
+OK 機能 webkit 1280 自己診断 今=[] 保存=[]
+OK 機能 webkit 1280 4択 今=[4, 'true', 'ご経験と年収をうかがい、業界の相場で見た今の立ち位置と、次に狙える選択肢を一緒に整理します。'] 保存=[4, 'true', 'ご経験と年収をうかがい、業界の相場で見た今の立ち位置と、次に狙える選択肢を一緒に整理します。']
+OK 機能 webkit 1280 計測 今=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth'] 保存=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth']
+OK 機能 webkit 1280 エラー 今=[] 保存=[]
+OK 見た目 webkit 1280 高さ 18307/18307 はみ出し 0 比較 1233 消えた [] 違い 7
+      ('P||550万〜850万円#1', [125, 2598, 202, 35], [125, 2598, 202, 35], [('30px', '27px'), ('34.5px', '31.049999px')])
+      ('SPAN||550万#1', [125, 2594, 70, 44], [125, 2594, 65, 39], [('30px', '27px'), ('34.5px', '31.049999px')])
+      ('SPAN||550万#2', [125, 2594, 70, 44], [125, 2594, 65, 39], [('30px', '27px'), ('34.5px', '31.049999px')])
+      ('SMALL||万#1', [179, 2612, 15, 21], [174, 2608, 15, 21], [])
+      ('SPAN||850万円#1', [225, 2594, 85, 44], [217, 2594, 80, 39], [('30px', '27px'), ('34.5px', '31.049999px')])
+      ('SPAN||850万円#2', [225, 2594, 85, 44], [217, 2594, 80, 39], [('30px', '27px'), ('34.5px', '31.049999px')])
+結果 NG 1件

@@ -26,8 +26,72 @@ No user sessions are running outdated binaries.
 
 No VM guests are running outdated hypervisor (qemu) binaries on this host.
 func 61 KB / mz.js 220 KB
-Traceback (most recent call last):
-  File "/home/runner/work/wg-site-assets/wg-site-assets/bake/compile.py", line 6, in <module>
-    Xs=[json.load(open(f)) for f in sorted(glob.glob(f'out/{slug}.*.raw.json'))];X=Xs[0]
-                                                                                   ~~^^^
-IndexError: list index out of range
+いいね 9
+c-pc 194 KB gz 34 keys 9 hc ['wg-fh0']
+w-sp 198 KB gz 35 keys 8 hc ['wg-fh0', 'wgjbr']
+w-pc 199 KB gz 35 keys 9 hc ['wg-fh0', 'wgjbr']
+c-sp 191 KB gz 34 keys 8 hc ['wg-fh0']
+明朝の文字数 189
+500 48 KB
+700 49 KB
+lite.js 133 KB
+OK ちらつき chromium 390  保存方式=1 コマ=360 検知=1 変化=[]
+OK ちらつき chromium 390 書体遅れ 保存方式=1 コマ=540 検知=1 変化=[]
+OK 機能 chromium 390 いいね 今=[True, ['up'], True] 保存=[True, ['up'], True]
+OK 機能 chromium 390 シェア 今=[2, 12] 保存=[2, 12]
+OK 機能 chromium 390 メニュー 今=5 保存=5
+OK 機能 chromium 390 目次 今=11 保存=11
+OK 機能 chromium 390 上部の帯 今=[True, True] 保存=[True, True]
+OK 機能 chromium 390 自己診断 今=[] 保存=[]
+OK 機能 chromium 390 4択 今=[4, 'true', 'ご経験と年収をうかがい、業界の相場で見た今の立ち位置と、次に狙える選択肢を一緒に整理します。'] 保存=[4, 'true', 'ご経験と年収をうかがい、業界の相場で見た今の立ち位置と、次に狙える選択肢を一緒に整理します。']
+OK 機能 chromium 390 計測 今=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth'] 保存=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth']
+OK 機能 chromium 390 エラー 今=[] 保存=[]
+OK 見た目 chromium 390 高さ 20602/20602 はみ出し 0 比較 978 消えた [] 違い 0
+OK ちらつき chromium 1280  保存方式=1 コマ=360 検知=1 変化=[]
+OK ちらつき chromium 1280 書体遅れ 保存方式=1 コマ=540 検知=1 変化=[]
+OK 機能 chromium 1280 いいね 今=[True, ['up'], True] 保存=[True, ['up'], True]
+OK 機能 chromium 1280 シェア 今=[2, 12] 保存=[2, 12]
+OK 機能 chromium 1280 メニュー 今=5 保存=5
+OK 機能 chromium 1280 目次 今=20 保存=20
+OK 機能 chromium 1280 上部の帯 今=[True, True] 保存=[True, True]
+OK 機能 chromium 1280 自己診断 今=[] 保存=[]
+OK 機能 chromium 1280 4択 今=[4, 'true', 'ご経験と年収をうかがい、業界の相場で見た今の立ち位置と、次に狙える選択肢を一緒に整理します。'] 保存=[4, 'true', 'ご経験と年収をうかがい、業界の相場で見た今の立ち位置と、次に狙える選択肢を一緒に整理します。']
+OK 機能 chromium 1280 計測 今=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth'] 保存=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth']
+OK 機能 chromium 1280 エラー 今=[] 保存=[]
+OK 見た目 chromium 1280 高さ 14499/14529 はみ出し 0 比較 978 消えた [] 違い 12
+      ('DIV||SaaSの職種の全体像マーケティング見込み客を集める›インサイドセールス商談をつくる›フィールドセールス提案し', [110, 3715, 720, 436], [110, 3715, 720, 466], [])
+      ('DIV||マーケティング見込み客を集める›インサイドセールス商談をつくる›フィールドセールス提案して受注する›カスタマー', [128, 3769, 684, 152], [128, 3769, 684, 182], [])
+      ('DIV||マーケティング見込み客を集める#1', [128, 3769, 152, 152], [128, 3769, 152, 182], [])
+      ('DIV||インサイドセールス商談をつくる#1', [306, 3769, 152, 152], [306, 3769, 152, 182], [])
+      ('P||インサイドセールス#1', [340, 3782, 82, 61], [337, 3782, 89, 61], [])
+      ('DIV||フィールドセールス提案して受注する#1', [483, 3769, 152, 152], [483, 3769, 152, 182], [])
+OK 速さ 390 今 1954ms 保存 941ms（上限 2500ms）
+OK 速さ 1280 今 1420ms 保存 510ms（上限 2000ms）
+OK ちらつき webkit 390  保存方式=1 コマ=293 検知=1 変化=[]
+OK ちらつき webkit 390 書体遅れ 保存方式=1 コマ=519 検知=1 変化=[]
+OK 機能 webkit 390 いいね 今=[True, ['up'], True] 保存=[True, ['up'], True]
+OK 機能 webkit 390 シェア 今=[2, 12] 保存=[2, 12]
+OK 機能 webkit 390 メニュー 今=5 保存=5
+OK 機能 webkit 390 目次 今=11 保存=11
+OK 機能 webkit 390 上部の帯 今=[True, True] 保存=[True, True]
+OK 機能 webkit 390 自己診断 今=[] 保存=[]
+OK 機能 webkit 390 4択 今=[4, 'true', 'ご経験と年収をうかがい、業界の相場で見た今の立ち位置と、次に狙える選択肢を一緒に整理します。'] 保存=[4, 'true', 'ご経験と年収をうかがい、業界の相場で見た今の立ち位置と、次に狙える選択肢を一緒に整理します。']
+OK 機能 webkit 390 計測 今=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth'] 保存=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth']
+OK 機能 webkit 390 エラー 今=[] 保存=[]
+OK 見た目 webkit 390 高さ 20662/20691 はみ出し 0 比較 978 消えた [] 違い 3
+      ('P||SaaS・インターネットサービス企業の求人（2026年11月、ホワイトグラッシーズが紹介できる求人を編集部が集計）', [26, 2538, 338, 35], [26, 2538, 327, 35], [])
+      ('DIV||SaaSの職種の全体像マーケティング見込み客を集める›インサイドセールス商談をつくる›フィールドセールス提案し', [26, 4293, 338, 959], [26, 4293, 338, 989], [])
+      ('P||↑顧客と向き合う「TheModel」の分業#1', [44, 4836, 302, 30], [109, 4836, 172, 59], [])
+OK ちらつき webkit 1280  保存方式=1 コマ=333 検知=1 変化=[]
+OK ちらつき webkit 1280 書体遅れ 保存方式=1 コマ=519 検知=1 変化=[]
+OK 機能 webkit 1280 いいね 今=[True, ['up'], True] 保存=[True, ['up'], True]
+OK 機能 webkit 1280 シェア 今=[2, 12] 保存=[2, 12]
+OK 機能 webkit 1280 メニュー 今=5 保存=5
+OK 機能 webkit 1280 目次 今=20 保存=20
+OK 機能 webkit 1280 上部の帯 今=[True, True] 保存=[True, True]
+OK 機能 webkit 1280 自己診断 今=[] 保存=[]
+OK 機能 webkit 1280 4択 今=[4, 'true', 'ご経験と年収をうかがい、業界の相場で見た今の立ち位置と、次に狙える選択肢を一緒に整理します。'] 保存=[4, 'true', 'ご経験と年収をうかがい、業界の相場で見た今の立ち位置と、次に狙える選択肢を一緒に整理します。']
+OK 機能 webkit 1280 計測 今=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth'] 保存=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth']
+OK 機能 webkit 1280 エラー 今=[] 保存=[]
+OK 見た目 webkit 1280 高さ 14500/14500 はみ出し 0 比較 978 消えた [] 違い 0
+結果 すべてOK

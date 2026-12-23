@@ -26,8 +26,64 @@ No user sessions are running outdated binaries.
 
 No VM guests are running outdated hypervisor (qemu) binaries on this host.
 func 61 KB / mz.js 220 KB
-Traceback (most recent call last):
-  File "/home/runner/work/wg-site-assets/wg-site-assets/bake/compile.py", line 9, in <module>
-    assert set(X['R'])=={'c-sp','c-pc','w-sp','w-pc'},X['R'].keys()
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-AssertionError: dict_keys(['c-sp'])
+いいね 9
+c-pc 209 KB gz 40 keys 0 hc ['wg-fh0']
+w-sp 220 KB gz 41 keys 3 hc ['wg-fh0', 'wgjbr']
+w-pc 218 KB gz 41 keys 0 hc ['wg-fh0', 'wgjbr']
+c-sp 209 KB gz 40 keys 3 hc ['wg-fh0']
+明朝の文字数 196
+500 51 KB
+700 52 KB
+lite.js 133 KB
+OK ちらつき chromium 390  保存方式=1 コマ=359 検知=1 変化=[]
+OK ちらつき chromium 390 書体遅れ 保存方式=1 コマ=539 検知=1 変化=[]
+OK 機能 chromium 390 いいね 今=[True, ['up'], True] 保存=[True, ['up'], True]
+OK 機能 chromium 390 シェア 今=[2, 12] 保存=[2, 12]
+OK 機能 chromium 390 メニュー 今=5 保存=5
+OK 機能 chromium 390 目次 今=11 保存=11
+OK 機能 chromium 390 上部の帯 今=[True, True] 保存=[True, True]
+OK 機能 chromium 390 自己診断 今=[] 保存=[]
+OK 機能 chromium 390 4択 今=[4, 'true', 'ご経験と年収をうかがい、業界の相場で見た今の立ち位置と、次に狙える選択肢を一緒に整理します。'] 保存=[4, 'true', 'ご経験と年収をうかがい、業界の相場で見た今の立ち位置と、次に狙える選択肢を一緒に整理します。']
+OK 機能 chromium 390 計測 今=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth'] 保存=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth']
+OK 機能 chromium 390 エラー 今=[] 保存=[]
+OK 見た目 chromium 390 高さ 24651/24651 はみ出し 0 比較 1048 消えた [] 違い 0
+OK ちらつき chromium 1280  保存方式=1 コマ=359 検知=1 変化=[]
+OK ちらつき chromium 1280 書体遅れ 保存方式=1 コマ=539 検知=1 変化=[]
+OK 機能 chromium 1280 いいね 今=[True, ['up'], True] 保存=[True, ['up'], True]
+OK 機能 chromium 1280 シェア 今=[2, 12] 保存=[2, 12]
+OK 機能 chromium 1280 メニュー 今=5 保存=5
+OK 機能 chromium 1280 目次 今=20 保存=20
+OK 機能 chromium 1280 上部の帯 今=[True, True] 保存=[True, True]
+OK 機能 chromium 1280 自己診断 今=[] 保存=[]
+OK 機能 chromium 1280 4択 今=[4, 'true', 'ご経験と年収をうかがい、業界の相場で見た今の立ち位置と、次に狙える選択肢を一緒に整理します。'] 保存=[4, 'true', 'ご経験と年収をうかがい、業界の相場で見た今の立ち位置と、次に狙える選択肢を一緒に整理します。']
+OK 機能 chromium 1280 計測 今=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth'] 保存=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth']
+OK 機能 chromium 1280 エラー 今=[] 保存=[]
+OK 見た目 chromium 1280 高さ 16682/16682 はみ出し 0 比較 1048 消えた [] 違い 0
+OK 速さ 390 今 3024ms 保存 1486ms（上限 2500ms）
+OK 速さ 1280 今 2050ms 保存 1174ms（上限 2000ms）
+OK ちらつき webkit 390  保存方式=1 コマ=253 検知=1 変化=[]
+OK ちらつき webkit 390 書体遅れ 保存方式=1 コマ=498 検知=1 変化=[]
+OK 機能 webkit 390 いいね 今=[True, ['up'], True] 保存=[True, ['up'], True]
+OK 機能 webkit 390 シェア 今=[2, 12] 保存=[2, 12]
+OK 機能 webkit 390 メニュー 今=5 保存=5
+OK 機能 webkit 390 目次 今=11 保存=11
+OK 機能 webkit 390 上部の帯 今=[True, True] 保存=[True, True]
+OK 機能 webkit 390 自己診断 今=[] 保存=[]
+OK 機能 webkit 390 4択 今=[4, 'true', 'ご経験と年収をうかがい、業界の相場で見た今の立ち位置と、次に狙える選択肢を一緒に整理します。'] 保存=[4, 'true', 'ご経験と年収をうかがい、業界の相場で見た今の立ち位置と、次に狙える選択肢を一緒に整理します。']
+OK 機能 webkit 390 計測 今=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth'] 保存=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth']
+OK 機能 webkit 390 エラー 今=[] 保存=[]
+OK 見た目 webkit 390 高さ 24752/24752 はみ出し 0 比較 1048 消えた [] 違い 1
+      ('P||2026年12月、ホワイトグラッシーズが紹介できる求人を編集部が集計#1', [26, 3147, 200, 35], [26, 3147, 210, 35], [])
+OK ちらつき webkit 1280  保存方式=1 コマ=320 検知=1 変化=[]
+OK ちらつき webkit 1280 書体遅れ 保存方式=1 コマ=501 検知=1 変化=[]
+OK 機能 webkit 1280 いいね 今=[True, ['up'], True] 保存=[True, ['up'], True]
+OK 機能 webkit 1280 シェア 今=[2, 12] 保存=[2, 12]
+OK 機能 webkit 1280 メニュー 今=5 保存=5
+OK 機能 webkit 1280 目次 今=20 保存=20
+OK 機能 webkit 1280 上部の帯 今=[True, True] 保存=[True, True]
+OK 機能 webkit 1280 自己診断 今=[] 保存=[]
+OK 機能 webkit 1280 4択 今=[4, 'true', 'ご経験と年収をうかがい、業界の相場で見た今の立ち位置と、次に狙える選択肢を一緒に整理します。'] 保存=[4, 'true', 'ご経験と年収をうかがい、業界の相場で見た今の立ち位置と、次に狙える選択肢を一緒に整理します。']
+OK 機能 webkit 1280 計測 今=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth'] 保存=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth']
+OK 機能 webkit 1280 エラー 今=[] 保存=[]
+OK 見た目 webkit 1280 高さ 16685/16685 はみ出し 0 比較 1048 消えた [] 違い 0
+結果 すべてOK
