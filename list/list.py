@@ -79,7 +79,7 @@ def compile_():
   for w,f in((500,'500Medium'),(700,'700Bold')):
     subprocess.run(['pyftsubset',f'{T}/{f}/ShipporiMinchoB1_{f}.ttf','--text-file=ch.txt','--flavor=woff2','--layout-features=*',f'--output-file=dist/b/list-{w}.woff2'],check=True);print('書体',w,len(CH),'字',os.path.getsize(f'dist/b/list-{w}.woff2')//1024,'KB')
   ver=hashlib.md5(b''.join(open(f,'rb').read() for f in sorted(glob.glob('dist/b/list-*')))).hexdigest()[:8]
-  j=open('head.js').read().replace('__BASE__',BASE).replace('__VER__',ver).replace('__CSS__',json.dumps(open('theme.css').read(),ensure_ascii=False).replace('</','<\\/')).replace('__HASH__',HASH_BODY.replace('s8','D.getElementById("section-8")',0))
+  j=open('head.js').read().replace('__BASE__',BASE).replace('__VER__',ver).replace('https://cdn.peraichi.com/__LOGO__',re.search(r'https?:[^"\s]*wg_logo_official\.png',R['c-sp']['secs']['section-27']['h'])[0]).replace('__CSS__',json.dumps(open('theme.css').read(),ensure_ascii=False).replace('</','<\\/')).replace('__HASH__',HASH_BODY.replace('s8','D.getElementById("section-8")',0))
   open('dist/lite-list.js','w').write(j);print('lite-list.js',len(j)//1024,'KB',ver)
 F="""(()=>{let H=document.documentElement;window.__f=[];window.__n=0;let last=null,t0=0;
 const vis=()=>!(H.hasAttribute('data-wgfhold')||H.classList.contains('wg-fhold')||H.hasAttribute('data-wglh')||H.classList.contains('wg-hold'));
