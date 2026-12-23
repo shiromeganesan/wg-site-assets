@@ -19,9 +19,10 @@ def ctx(b,w,L,slow=False,init=None):
   rt(c,bool(L),not LIVE,slow)
   if not LIVE:
     # 検査中に本番の共通ファイルが変わっても影響を受けないよう、この回で保存したときの版を両方で使う
-    for f,ty in(('mz.js',JS),('mz.css','text/css'),('site-font.js',JS),('rail.js',JS),('rail.html','text/html')):
+    def pin(f,ty):
       q=os.path.join(ROOT,f)
-      if os.path.exists(q):c.route(lambda x,f=f:'wg-site-assets/'+f in x and not(f=='mz.js' and '?d=' in x),lambda r,q=q,ty=ty:r.fulfill(path=q,content_type=ty,headers={'access-control-allow-origin':'*'}))
+      if os.path.exists(q):c.route(lambda x:'wg-site-assets/'+f in x and not(f=='mz.js' and '?d=' in x),lambda r:r.fulfill(path=q,content_type=ty,headers={'access-control-allow-origin':'*'}))
+    for f,ty in(('mz.js',JS),('mz.css','text/css'),('site-font.js',JS),('rail.js',JS),('rail.html','text/html')):pin(f,ty)
   return c
 def go(g,**k):
   for i in range(3):
