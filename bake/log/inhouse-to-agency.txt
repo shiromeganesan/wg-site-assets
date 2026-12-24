@@ -36,11 +36,13 @@ c-sp 207 KB gz 39 keys 3 hc ['wg-fh0']
 明朝の文字数 207
 500 52 KB
 700 53 KB
-lite.js 140 KB
+lite.js 141 KB
 OK ちらつき chromium 390  保存方式=1 コマ=360 検知=1 変化=[]
-OK ちらつき chromium 390 書体遅れ 保存方式=1 コマ=540 検知=1 変化=[]
+OK ちらつき chromium 390 書体遅れ 保存方式=1 コマ=539 検知=1 変化=[]
 OK メニューの＋ chromium 390 今 [True, False, True, False, True, False, True, False]
+OK 自己診断のボタン chromium 390 今
 OK メニューの＋ chromium 390 保存 [True, False, True, False, True, False, True, False]
+OK 自己診断のボタン chromium 390 保存
 OK 機能 chromium 390 いいね 今=[True, ['up'], True] 保存=[True, ['up'], True]
 OK 機能 chromium 390 言語 今=ja 保存=ja
 OK 機能 chromium 390 シェア 今=[2, 12] 保存=[2, 12]
@@ -50,12 +52,15 @@ OK 機能 chromium 390 目次 今=11 保存=11
 OK 機能 chromium 390 上部の帯 今=[True, True] 保存=[True, True]
 OK 機能 chromium 390 下に進んだときの帯とヘッダーの高さ 今=[True, 67] 保存=[True, 67]
 OK 機能 chromium 390 自己診断 今=[] 保存=[]
+OK 機能 chromium 390 自己診断を押す 今=[] 保存=[]
 OK 機能 chromium 390 4択 今=[4, 'true', 'ご経験と年収をうかがい、業界の相場で見た今の立ち位置と、次に狙える選択肢を一緒に整理します。'] 保存=[4, 'true', 'ご経験と年収をうかがい、業界の相場で見た今の立ち位置と、次に狙える選択肢を一緒に整理します。']
 OK 機能 chromium 390 計測 今=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth'] 保存=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth']
 OK 機能 chromium 390 エラー 今=[] 保存=[]
 OK 見た目 chromium 390 高さ 26471/26471 はみ出し 0 比較 993 消えた [] 違い 0
-OK ちらつき chromium 1280  保存方式=1 コマ=359 検知=1 変化=[]
-OK ちらつき chromium 1280 書体遅れ 保存方式=1 コマ=540 検知=1 変化=[]
+OK ちらつき chromium 1280  保存方式=1 コマ=358 検知=1 変化=[]
+OK ちらつき chromium 1280 書体遅れ 保存方式=1 コマ=539 検知=1 変化=[]
+OK 自己診断のボタン chromium 1280 今
+OK 自己診断のボタン chromium 1280 保存
 OK 機能 chromium 1280 いいね 今=[True, ['up'], True] 保存=[True, ['up'], True]
 OK 機能 chromium 1280 言語 今=ja 保存=ja
 OK 機能 chromium 1280 シェア 今=[2, 12] 保存=[2, 12]
@@ -64,16 +69,19 @@ OK 機能 chromium 1280 目次 今=23 保存=23
 OK 機能 chromium 1280 上部の帯 今=[True, True] 保存=[True, True]
 OK 機能 chromium 1280 下に進んだときの帯とヘッダーの高さ 今=[True, 70] 保存=[True, 70]
 OK 機能 chromium 1280 自己診断 今=[] 保存=[]
+OK 機能 chromium 1280 自己診断を押す 今=[] 保存=[]
 OK 機能 chromium 1280 4択 今=[4, 'true', 'ご経験と年収をうかがい、業界の相場で見た今の立ち位置と、次に狙える選択肢を一緒に整理します。'] 保存=[4, 'true', 'ご経験と年収をうかがい、業界の相場で見た今の立ち位置と、次に狙える選択肢を一緒に整理します。']
 OK 機能 chromium 1280 計測 今=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth'] 保存=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth']
 OK 機能 chromium 1280 エラー 今=[] 保存=[]
 OK 見た目 chromium 1280 高さ 17503/17503 はみ出し 0 比較 993 消えた [] 違い 0
-OK 速さ 390 今 2621ms 保存 1290ms（上限 2500ms）
-OK 速さ 1280 今 1806ms 保存 971ms（上限 2000ms）
-OK ちらつき webkit 390  保存方式=1 コマ=286 検知=1 変化=[]
-OK ちらつき webkit 390 書体遅れ 保存方式=1 コマ=508 検知=1 変化=[]
+OK 速さ 390 今 3036ms 保存 1654ms（上限 2000ms）
+OK 速さ 1280 今 2052ms 保存 1242ms（上限 2000ms）
+OK ちらつき webkit 390  保存方式=1 コマ=270 検知=1 変化=[]
+OK ちらつき webkit 390 書体遅れ 保存方式=1 コマ=499 検知=1 変化=[]
 OK メニューの＋ webkit 390 今 [True, False, True, False, True, False, True, False]
+OK 自己診断のボタン webkit 390 今
 OK メニューの＋ webkit 390 保存 [True, False, True, False, True, False, True, False]
+OK 自己診断のボタン webkit 390 保存
 OK 機能 webkit 390 いいね 今=[True, ['up'], True] 保存=[True, ['up'], True]
 OK 機能 webkit 390 言語 今=ja 保存=ja
 OK 機能 webkit 390 シェア 今=[2, 12] 保存=[2, 12]
@@ -83,12 +91,15 @@ OK 機能 webkit 390 目次 今=11 保存=11
 OK 機能 webkit 390 上部の帯 今=[True, True] 保存=[True, True]
 OK 機能 webkit 390 下に進んだときの帯とヘッダーの高さ 今=[True, 67] 保存=[True, 67]
 OK 機能 webkit 390 自己診断 今=[] 保存=[]
+OK 機能 webkit 390 自己診断を押す 今=[] 保存=[]
 OK 機能 webkit 390 4択 今=[4, 'true', 'ご経験と年収をうかがい、業界の相場で見た今の立ち位置と、次に狙える選択肢を一緒に整理します。'] 保存=[4, 'true', 'ご経験と年収をうかがい、業界の相場で見た今の立ち位置と、次に狙える選択肢を一緒に整理します。']
 OK 機能 webkit 390 計測 今=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth'] 保存=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth']
 OK 機能 webkit 390 エラー 今=[] 保存=[]
 OK 見た目 webkit 390 高さ 26494/26494 はみ出し 0 比較 993 消えた [] 違い 0
-OK ちらつき webkit 1280  保存方式=1 コマ=332 検知=1 変化=[]
-OK ちらつき webkit 1280 書体遅れ 保存方式=1 コマ=511 検知=1 変化=[]
+OK ちらつき webkit 1280  保存方式=1 コマ=329 検知=1 変化=[]
+OK ちらつき webkit 1280 書体遅れ 保存方式=1 コマ=503 検知=1 変化=[]
+OK 自己診断のボタン webkit 1280 今
+OK 自己診断のボタン webkit 1280 保存
 OK 機能 webkit 1280 いいね 今=[True, ['up'], True] 保存=[True, ['up'], True]
 OK 機能 webkit 1280 言語 今=ja 保存=ja
 OK 機能 webkit 1280 シェア 今=[2, 12] 保存=[2, 12]
@@ -97,6 +108,7 @@ OK 機能 webkit 1280 目次 今=23 保存=23
 OK 機能 webkit 1280 上部の帯 今=[True, True] 保存=[True, True]
 OK 機能 webkit 1280 下に進んだときの帯とヘッダーの高さ 今=[True, 70] 保存=[True, 70]
 OK 機能 webkit 1280 自己診断 今=[] 保存=[]
+OK 機能 webkit 1280 自己診断を押す 今=[] 保存=[]
 OK 機能 webkit 1280 4択 今=[4, 'true', 'ご経験と年収をうかがい、業界の相場で見た今の立ち位置と、次に狙える選択肢を一緒に整理します。'] 保存=[4, 'true', 'ご経験と年収をうかがい、業界の相場で見た今の立ち位置と、次に狙える選択肢を一緒に整理します。']
 OK 機能 webkit 1280 計測 今=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth'] 保存=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth']
 OK 機能 webkit 1280 エラー 今=[] 保存=[]
