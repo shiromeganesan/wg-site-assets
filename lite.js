@@ -30,7 +30,10 @@ D.addEventListener('DOMContentLoaded',function(){
  B.hc.forEach(function(x){H.classList.add(x)});
  function at(e,a){a.forEach(function(x){if(e.getAttribute(x[0])!==x[1])e.setAttribute(x[0],x[1])})}
  at(D.body,B.body);for(var k in B.secs){var e=D.getElementById(k);if(e){at(e,B.secs[k].a);e.innerHTML=B.secs[k].h}}
+ /* 記事内のセルフチェック（.mz-tool）：保存した見た目にはボタンの動きが付いていないので、組み立て直して動きを付け、改行などの見た目は保存したものを写す（2026-12-24） */
+ var TL=[].map.call(D.querySelectorAll('.mz-tool[data-ready]'),function(t){var o=t.cloneNode(true);[].slice.call(t.children).forEach(function(x){if(/(^| )mzt-(hint|q|out)( |$)/.test(x.className))x.remove()});t.removeAttribute('data-ready');return[t,o]});
  W.__wgFunc&&W.__wgFunc();
+ TL.forEach(function(p){['hint','q','ql','opts','opt','inrow','in','unit','out'].forEach(function(k){var n=p[0].querySelectorAll('.mzt-'+k),o=p[1].querySelectorAll('.mzt-'+k);if(n.length!==o.length)return;[].forEach.call(o,function(x,i){[].forEach.call(x.attributes,function(a){n[i].setAttribute(a.name,a.value)});if(/^(hint|ql|opt|unit|out)$/.test(k))n[i].innerHTML=x.innerHTML})})});
  /* スマホのメニュー：「＋」で開閉（script#wg-jbr にある処理と同じもの。wg-jbr を止めているのでここで動かす。2026-12-24） */
  (function(){var lt=0,sx=0,sy=0,tg=function(e){var t=e.target,l=t&&t.closest&&t.closest(".m_navigationMenu li.wgdd");if(!l)return false;if(t.closest(".wgsub")){e.stopPropagation();return false}if(innerWidth>768)return false;e.preventDefault();e.stopPropagation();l.classList.toggle("wg-open");return true};window.addEventListener("touchstart",function(e){var t=e.touches[0];sx=t.clientX;sy=t.clientY},{capture:true,passive:true});window.addEventListener("touchend",function(e){var t=e.changedTouches[0];if(Math.abs(t.clientX-sx)>10||Math.abs(t.clientY-sy)>10)return;if(tg(e))lt=Date.now()},{capture:true,passive:false});window.addEventListener("click",function(e){if(Date.now()-lt<800){var t=e.target;if(t.closest&&t.closest(".m_navigationMenu li.wgdd")&&!t.closest(".wgsub")){e.preventDefault();e.stopPropagation()}return}tg(e)},true)})();
  /* ヘッダー：PCはスクロールで1段に縮める・幅が狭いときは三本線（記事本文の script#wg-jbr にある処理と同じもの。wg-jbr を止めているのでここで動かす。2026-12-23） */
