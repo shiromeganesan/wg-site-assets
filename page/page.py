@@ -86,7 +86,7 @@ def compile_():
   open(OUT+'ch.txt','w').write(''.join(sorted(CH)))
   T=os.environ.get('MINCHO','node_modules/@expo-google-fonts/shippori-mincho-b1')
   for w,f in((500,'500Medium'),(700,'700Bold')):
-    subprocess.run(['pyftsubset',f'{T}/{f}/ShipporiMinchoB1_{f}.ttf','--text-file='+OUT+'ch.txt','--flavor=woff2','--layout-features=*','--layout-features-=palt,vpal,halt,vhal,pwid,hwid',f'--output-file=dist/b/p-{P}-{w}.woff2'],check=True);print('書体',w,len(CH),'字',os.path.getsize(f'dist/b/p-{P}-{w}.woff2')//1024,'KB')
+    subprocess.run(['pyftsubset',f'{T}/{f}/ShipporiMinchoB1_{f}.ttf','--text-file='+OUT+'ch.txt','--flavor=woff2',f'--output-file=dist/b/p-{P}-{w}.woff2'],check=True);print('書体',w,len(CH),'字',os.path.getsize(f'dist/b/p-{P}-{w}.woff2')//1024,'KB')
   ver=hashlib.md5(b''.join(open(f,'rb').read() for f in sorted(glob.glob(f'dist/b/p-{P}-*')))).hexdigest()[:8]
   open(f'dist/b/p-{P}.ver','w').write(ver);print(P,ver);loader()
 # 全ページ共通の読み込み役。版の一覧に無いページでは何もしない
