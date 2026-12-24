@@ -1,4 +1,4 @@
-/*lite list*/(function(){var W=window,D=document,H=D.documentElement,BASE='https://shiromeganesan.github.io/wg-site-assets/',v='';
+/*lite list*/(function(){var W=window,D=document,H=D.documentElement,BASE='https://shiromeganesan.github.io/wg-site-assets/',v='f1a05666';
 if(!v||location.pathname.replace(/\/$/,'')!=='/magazine')return;
 var iw=W.innerWidth,ap=W.CSS&&CSS.supports&&CSS.supports('word-break','auto-phrase'),wk=!ap&&/AppleWebKit/.test(navigator.userAgent)&&!/Chrom(e|ium)\//.test(navigator.userAgent);
 var V=iw<600?'-sp':iw>=1180?'-pc':'';if(!V||!(ap||wk))return;V=(ap?'c':'w')+V;
@@ -6,7 +6,7 @@ W.__wgLiteList=1;
 H.lang='ja';/* 日本語のページだと示す（script#wg-lang を止めているので、ここで付ける） */
 /* 整形スクリプトを、実行される前に止める（保存済みの結果を使うため） */
 var OFF=/^(wg-kin|wg-brk|wg-phr2|wg-fmz|wg-h1|wg-lang|wg-h3|wg-slash|wg-jbr)$/,FN=/^(wg-ep-hash|wg-tagf|wg-featjs|wg-prclick|wg-allview|wg-rankjs|wg-railjs|wg-sitefont|wg-cv|wg-cardlike)$/;/* FN＝機能。本文を差し替えたあとに、元の順番で動かす */
-var hs=D.createElement('style');hs.id='wg-lh';hs.textContent='html[data-wglh] body{opacity:0!important}';D.head.appendChild(hs);H.setAttribute('data-wglh','');
+var hs=D.createElement('style');hs.id='wg-lh';hs.textContent='html[data-wglh] body{opacity:0!important}html[data-wgls] [id^="section-"]{display:none!important}'/* 差し替える前の本文は配置計算をしない（捨てる分の計算を省く） */;D.head.appendChild(hs);H.setAttribute('data-wglh','');H.setAttribute('data-wgls','');
 var pl=D.createElement('link');pl.rel='preload';pl.as='script';
 var mo=new MutationObserver(function(r){for(var i=0;i<r.length;i++)for(var a=r[i].addedNodes,j=0;j<a.length;j++)if(a[j].nodeName==='SCRIPT'&&(OFF.test(a[j].id)||FN.test(a[j].id))){a[j].type='x-off';if(a[j].id==='wg-sitefont'){pl.href=a[j].src;D.head.appendChild(pl)}}});mo.observe(H,{childList:true,subtree:true});
 /* テーマCSS（7.3MB）を、一覧で使う指定だけの版に */
@@ -28,10 +28,11 @@ D.addEventListener('DOMContentLoaded',function(){
   var ip=Promise.race([Promise.all(im),new Promise(function(r){setTimeout(r,1200)})]);
   Promise.all([500,700].map(function(w){return D.fonts.load(w+' 20px '+F,'\u3042')}).concat(ip)).then(show,function(){ff.remove();show()});setTimeout(function(){if(!ok){ff.remove();show()}},2500)}
  if(!B||!s8||W.__h()!==B.h){/* 一覧が保存後に直されている：今までの方式で表示 */
-  W.__wgLiteList=0;if(l){l.disabled=false;s.remove()}run(/./);return}
+  W.__wgLiteList=0;H.removeAttribute('data-wgls');if(l){l.disabled=false;s.remove()}run(/./);return}
  var c=D.createElement('style');c.id='wg-lc';c.textContent=B.css+'html body .wgmz-idx p.mz-pknote{line-height:'+(iw<600?1.75:1.8)+'!important}';D.head.appendChild(c);B.hc.forEach(function(x){H.classList.add(x)});
  function at(e,a){a.forEach(function(x){if(e.getAttribute(x[0])!==x[1])e.setAttribute(x[0],x[1])})}
  at(D.body,B.body);for(var k in B.secs){var e=D.getElementById(k);if(e){at(e,B.secs[k].a);e.innerHTML=B.secs[k].h}}
+ H.removeAttribute('data-wgls');
  /* スマホのメニュー：「＋」で開閉（script#wg-jbr にある処理と同じもの。wg-jbr を止めているのでここで動かす。2026-12-24） */
  (function(){var lt=0,sx=0,sy=0,tg=function(e){var t=e.target,l=t&&t.closest&&t.closest(".m_navigationMenu li.wgdd");if(!l)return false;if(t.closest(".wgsub")){e.stopPropagation();return false}if(innerWidth>768)return false;e.preventDefault();e.stopPropagation();l.classList.toggle("wg-open");return true};window.addEventListener("touchstart",function(e){var t=e.touches[0];sx=t.clientX;sy=t.clientY},{capture:true,passive:true});window.addEventListener("touchend",function(e){var t=e.changedTouches[0];if(Math.abs(t.clientX-sx)>10||Math.abs(t.clientY-sy)>10)return;if(tg(e))lt=Date.now()},{capture:true,passive:false});window.addEventListener("click",function(e){if(Date.now()-lt<800){var t=e.target;if(t.closest&&t.closest(".m_navigationMenu li.wgdd")&&!t.closest(".wgsub")){e.preventDefault();e.stopPropagation()}return}tg(e)},true)})();
  /* ヘッダー：PCはスクロールで1段に縮める・幅が狭いときは三本線（script#wg-jbr にある処理と同じもの。wg-jbr を止めているのでここで動かす。2026-12-24） */

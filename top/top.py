@@ -115,6 +115,14 @@ def go(g,u=U,**k):
     try:g.goto(u,timeout=60000,**k);return
     except Exception:
       if i==2:raise
+# 縮む動きの途中を測らないよう、高さが0.6秒続けて同じになるまで待つ（最長6秒）
+def settle(g,i):
+  h=None;n=0
+  for _ in range(30):
+    v=g.evaluate("i=>Math.round(document.getElementById(i).getBoundingClientRect().height)",i);n=n+1 if v==h else 0;h=v
+    if n>=3:break
+    g.wait_for_timeout(200)
+  return h
 def film(b,e,w,slow,sd):
   c=ctx(b,w,1,slow,F,sd);g=c.new_page();er=[];g.on('pageerror',lambda x:er.append(str(x)[:80]));go(g,wait_until='domcontentloaded');g.wait_for_timeout(9000 if slow else 7000)
   n,f,l=g.evaluate('__n'),g.evaluate('__f'),g.evaluate('window.__wgLiteTop||0');g.evaluate("document.querySelector('h1').style.setProperty('letter-spacing','2px','important')");g.wait_for_timeout(700);d=g.evaluate('__f.length')-len(f);c.close()
@@ -151,7 +159,7 @@ def func(b,e,w):
   for L in(0,1):
     c=ctx(b,w,L,init="window.__g=[];window.dataLayer=window.dataLayer||[];const _p=dataLayer.push;dataLayer.push=function(a){try{if(a&&a[0]=='event')__g.push(a[1]+JSON.stringify(a[2]||{}).slice(0,80))}catch(e){}return _p.apply(this,arguments)}")
     g=c.new_page();go(g);g.wait_for_timeout(5500);o={};o['言語']=g.evaluate('document.documentElement.lang')
-    if w>=769:g.evaluate('scrollTo(0,1500)');g.wait_for_timeout(900);o['下に進んだときのヘッダーの高さ']=g.evaluate("Math.round(document.getElementById('section-93').getBoundingClientRect().height)");g.evaluate('scrollTo(0,0)');g.wait_for_timeout(700)
+    if w>=769:g.evaluate('scrollTo(0,1500)');g.wait_for_timeout(900);o['下に進んだときのヘッダーの高さ']=settle(g,'section-93');g.evaluate('scrollTo(0,0)');g.wait_for_timeout(700)
     if w<600:o['メニューの＋']=plus(g);ok(o['メニューの＋'] and o['メニューの＋']==[True,False]*(len(o['メニューの＋'])//2),f'メニューの＋ {e} {w} {"保存" if L else "今"} {o["メニューの＋"]}');g.evaluate('window.__g=[]')
     o['リンク全部']=g.evaluate("(()=>{const l=[...document.querySelectorAll('body a')].map(a=>a.getAttribute('href')+(a.target||''));return l.length+' '+l.join().split('').reduce((h,c)=>(h*33+c.charCodeAt(0))>>>0,5381)})()")
     o['本文']=g.evaluate("(()=>{const t=document.body.innerText.replace(/[\\s\\u2060\\u200b]/g,'');return t.length+' '+t.split('').reduce((h,c)=>(h*33+c.charCodeAt(0))>>>0,5381)})()")
