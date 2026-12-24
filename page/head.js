@@ -54,6 +54,8 @@ D.addEventListener('DOMContentLoaded',function(){
  if(W.IntersectionObserver)[['.s_footer-peraichi','wg-ftv']].forEach(function(x){var e=D.querySelector(x[0]);if(e)new IntersectionObserver(function(en){H.classList.toggle(x[1],en[en.length-1].isIntersecting)}).observe(e)});
  /* 「目次へ戻る」（script#wg-back-toc にある処理と同じもの） */
  D.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.wg-back-toc a'),t=a&&D.getElementById(a.getAttribute('href').slice(1)),f;if(!t)return;e.preventDefault();t.scrollIntoView({behavior:W.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});f=t.querySelector('a');if(f)f.focus({preventScroll:true});try{history.replaceState(null,'','#'+t.id)}catch(_){}});
+ /* あとから動かす処理が「読み込み完了を待つ」書き方でも動くようにする（完了の合図はもう過ぎているので、すぐに呼ぶ）。/marketing/ の下の固定ボタンが出なくなっていたため（2026-12-25） */
+ var ae=D.addEventListener;D.addEventListener=function(k,f){if(k==='DOMContentLoaded'&&D.readyState!=='loading'){Promise.resolve().then(function(){(f.handleEvent||f).call(f.handleEvent?f:D,new Event(k))});return}return ae.apply(D,arguments)};
  run(1);
 });
 })();

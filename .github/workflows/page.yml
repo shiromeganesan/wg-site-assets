@@ -147,7 +147,7 @@ jobs:
           for i in 1 2 3 4 5; do
             git fetch -q origin main; git reset -q --hard origin/main
             python3 page/publish.py || exit 1
-            git add -A b lite-page.js page/state.json page/log; git diff --cached --quiet && exit 0
+            git add -A b lite-page.js page; git diff --cached --quiet && exit 0
             git commit -qF page/msg.txt; git push -q origin HEAD:main && { gh api -X POST repos/${{ github.repository }}/pages/builds || true; exit 0; }; sleep 5
           done
           exit 1
