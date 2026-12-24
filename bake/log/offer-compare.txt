@@ -56,9 +56,10 @@ OK 機能 chromium 390 自己診断を押す 今=[] 保存=[]
 OK 機能 chromium 390 4択 今=[4, 'true', '転職は前提にしません。いまの会社で続ける道も含めて、次の一手を一緒に考えます。'] 保存=[4, 'true', '転職は前提にしません。いまの会社で続ける道も含めて、次の一手を一緒に考えます。']
 OK 機能 chromium 390 計測 今=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth'] 保存=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth']
 OK 機能 chromium 390 エラー 今=[] 保存=[]
+OK 押せるか chromium 390 部品 185 押した 17 変化あり 15 かぶり [] 違い [] エラー []
 OK 見た目 chromium 390 高さ 21866/21866 はみ出し 0 比較 867 消えた [] 違い 0
-OK ちらつき chromium 1280  保存方式=1 コマ=360 検知=1 変化=[]
-OK ちらつき chromium 1280 書体遅れ 保存方式=1 コマ=540 検知=1 変化=[]
+OK ちらつき chromium 1280  保存方式=1 コマ=359 検知=1 変化=[]
+OK ちらつき chromium 1280 書体遅れ 保存方式=1 コマ=539 検知=1 変化=[]
 OK 自己診断のボタン chromium 1280 今
 OK 自己診断のボタン chromium 1280 保存
 OK 機能 chromium 1280 いいね 今=[True, ['up'], True] 保存=[True, ['up'], True]
@@ -73,11 +74,12 @@ OK 機能 chromium 1280 自己診断を押す 今=[] 保存=[]
 OK 機能 chromium 1280 4択 今=[4, 'true', '転職は前提にしません。いまの会社で続ける道も含めて、次の一手を一緒に考えます。'] 保存=[4, 'true', '転職は前提にしません。いまの会社で続ける道も含めて、次の一手を一緒に考えます。']
 OK 機能 chromium 1280 計測 今=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth'] 保存=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth']
 OK 機能 chromium 1280 エラー 今=[] 保存=[]
+OK 押せるか chromium 1280 部品 185 押した 21 変化あり 18 かぶり [] 違い [] エラー []
 OK 見た目 chromium 1280 高さ 15580/15580 はみ出し 0 比較 867 消えた [] 違い 0
-OK 速さ 390 今 1836ms 保存 873ms（上限 2000ms）
-OK 速さ 1280 今 1733ms 保存 1060ms（上限 2000ms）
-OK ちらつき webkit 390  保存方式=1 コマ=308 検知=1 変化=[]
-OK ちらつき webkit 390 書体遅れ 保存方式=1 コマ=514 検知=1 変化=[]
+OK 速さ 390 今 2214ms 保存 1042ms（上限 2000ms）
+OK 速さ 1280 今 1561ms 保存 740ms（上限 2000ms）
+OK ちらつき webkit 390  保存方式=1 コマ=288 検知=1 変化=[]
+OK ちらつき webkit 390 書体遅れ 保存方式=1 コマ=516 検知=1 変化=[]
 OK メニューの＋ webkit 390 今 [True, False, True, False, True, False, True, False]
 OK 自己診断のボタン webkit 390 今
 OK メニューの＋ webkit 390 保存 [True, False, True, False, True, False, True, False]
@@ -95,9 +97,10 @@ OK 機能 webkit 390 自己診断を押す 今=[] 保存=[]
 OK 機能 webkit 390 4択 今=[4, 'true', '転職は前提にしません。いまの会社で続ける道も含めて、次の一手を一緒に考えます。'] 保存=[4, 'true', '転職は前提にしません。いまの会社で続ける道も含めて、次の一手を一緒に考えます。']
 OK 機能 webkit 390 計測 今=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth'] 保存=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth']
 OK 機能 webkit 390 エラー 今=[] 保存=[]
+OK 押せるか webkit 390 部品 185 押した 17 変化あり 15 かぶり [] 違い [] エラー []
 OK 見た目 webkit 390 高さ 21865/21865 はみ出し 0 比較 867 消えた [] 違い 0
-OK ちらつき webkit 1280  保存方式=1 コマ=337 検知=1 変化=[]
-OK ちらつき webkit 1280 書体遅れ 保存方式=1 コマ=516 検知=1 変化=[]
+OK ちらつき webkit 1280  保存方式=1 コマ=338 検知=1 変化=[]
+OK ちらつき webkit 1280 書体遅れ 保存方式=1 コマ=519 検知=1 変化=[]
 OK 自己診断のボタン webkit 1280 今
 OK 自己診断のボタン webkit 1280 保存
 OK 機能 webkit 1280 いいね 今=[True, ['up'], True] 保存=[True, ['up'], True]
@@ -112,5 +115,6 @@ OK 機能 webkit 1280 自己診断を押す 今=[] 保存=[]
 OK 機能 webkit 1280 4択 今=[4, 'true', '転職は前提にしません。いまの会社で続ける道も含めて、次の一手を一緒に考えます。'] 保存=[4, 'true', '転職は前提にしません。いまの会社で続ける道も含めて、次の一手を一緒に考えます。']
 OK 機能 webkit 1280 計測 今=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth'] 保存=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth']
 OK 機能 webkit 1280 エラー 今=[] 保存=[]
+OK 押せるか webkit 1280 部品 185 押した 21 変化あり 18 かぶり [] 違い [] エラー []
 OK 見た目 webkit 1280 高さ 15611/15611 はみ出し 0 比較 867 消えた [] 違い 0
 結果 すべてOK

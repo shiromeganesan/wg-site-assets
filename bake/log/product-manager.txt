@@ -37,7 +37,7 @@ c-sp 254 KB gz 42 keys 12 hc ['wg-fh0']
 500 55 KB
 700 56 KB
 lite.js 141 KB
-OK ちらつき chromium 390  保存方式=1 コマ=359 検知=1 変化=[]
+OK ちらつき chromium 390  保存方式=1 コマ=360 検知=1 変化=[]
 OK ちらつき chromium 390 書体遅れ 保存方式=1 コマ=539 検知=1 変化=[]
 OK メニューの＋ chromium 390 今 [True, False, True, False, True, False, True, False]
 OK 自己診断のボタン chromium 390 今
@@ -56,8 +56,9 @@ OK 機能 chromium 390 自己診断を押す 今=[] 保存=[]
 OK 機能 chromium 390 4択 今=[4, 'true', 'ご経験と年収をうかがい、業界の相場で見た今の立ち位置と、次に狙える選択肢を一緒に整理します。'] 保存=[4, 'true', 'ご経験と年収をうかがい、業界の相場で見た今の立ち位置と、次に狙える選択肢を一緒に整理します。']
 OK 機能 chromium 390 計測 今=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth'] 保存=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth']
 OK 機能 chromium 390 エラー 今=[] 保存=[]
+OK 押せるか chromium 390 部品 200 押した 26 変化あり 24 かぶり [] 違い [] エラー []
 OK 見た目 chromium 390 高さ 30187/30187 はみ出し 0 比較 1374 消えた [] 違い 0
-OK ちらつき chromium 1280  保存方式=1 コマ=360 検知=1 変化=[]
+OK ちらつき chromium 1280  保存方式=1 コマ=359 検知=1 変化=[]
 OK ちらつき chromium 1280 書体遅れ 保存方式=1 コマ=539 検知=1 変化=[]
 OK 自己診断のボタン chromium 1280 今
 OK 自己診断のボタン chromium 1280 保存
@@ -73,14 +74,15 @@ OK 機能 chromium 1280 自己診断を押す 今=[] 保存=[]
 OK 機能 chromium 1280 4択 今=[4, 'true', 'ご経験と年収をうかがい、業界の相場で見た今の立ち位置と、次に狙える選択肢を一緒に整理します。'] 保存=[4, 'true', 'ご経験と年収をうかがい、業界の相場で見た今の立ち位置と、次に狙える選択肢を一緒に整理します。']
 OK 機能 chromium 1280 計測 今=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth'] 保存=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth']
 OK 機能 chromium 1280 エラー 今=[] 保存=[]
+OK 押せるか chromium 1280 部品 200 押した 30 変化あり 27 かぶり [] 違い [] エラー []
 OK 見た目 chromium 1280 高さ 20209/20209 はみ出し 0 比較 1374 消えた [] 違い 3
       ('DIV||プロダクトの戦略・ロードマップづくり#1', [129, 4573, 127, 41], [129, 4573, 132, 41], [])
       ('DIV||AI・LLM（大規模言語モデル）を使った機能#1', [129, 4679, 146, 41], [129, 4679, 149, 41], [])
       ('DIV||Webサービス・ソフトウェアの開発に関わった経験#1', [129, 6689, 246, 41], [129, 6689, 206, 41], [])
-OK 速さ 390 今 2572ms 保存 1347ms（上限 2000ms）
-OK 速さ 1280 今 1565ms 保存 1106ms（上限 2000ms）
-OK ちらつき webkit 390  保存方式=1 コマ=296 検知=1 変化=[]
-OK ちらつき webkit 390 書体遅れ 保存方式=1 コマ=515 検知=1 変化=[]
+OK 速さ 390 今 3191ms 保存 1510ms（上限 2000ms）
+OK 速さ 1280 今 2126ms 保存 744ms（上限 2000ms）
+OK ちらつき webkit 390  保存方式=1 コマ=288 検知=1 変化=[]
+OK ちらつき webkit 390 書体遅れ 保存方式=1 コマ=520 検知=1 変化=[]
 OK メニューの＋ webkit 390 今 [True, False, True, False, True, False, True, False]
 OK 自己診断のボタン webkit 390 今
 OK メニューの＋ webkit 390 保存 [True, False, True, False, True, False, True, False]
@@ -98,13 +100,14 @@ OK 機能 webkit 390 自己診断を押す 今=[] 保存=[]
 OK 機能 webkit 390 4択 今=[4, 'true', 'ご経験と年収をうかがい、業界の相場で見た今の立ち位置と、次に狙える選択肢を一緒に整理します。'] 保存=[4, 'true', 'ご経験と年収をうかがい、業界の相場で見た今の立ち位置と、次に狙える選択肢を一緒に整理します。']
 OK 機能 webkit 390 計測 今=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth'] 保存=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth']
 OK 機能 webkit 390 エラー 今=[] 保存=[]
+OK 押せるか webkit 390 部品 200 押した 26 変化あり 24 かぶり [] 違い [] エラー []
 OK 見た目 webkit 390 高さ 30244/30264 はみ出し 0 比較 1374 消えた [] 違い 4
       ('P||SaaS・インターネットサービス企業の求人（2026年11月、ホワイトグラッシーズが紹介できる求人を編集部が集計）', [26, 3091, 338, 35], [26, 3091, 327, 35], [])
       ('FIGURE|mz-hb-product-manager-1|必須条件に書かれていることの割合Webサービス・ソフトウェ', [26, 9028, 338, 611], [26, 9028, 338, 630], [])
       ('DIV||Webサービス・ソフトウェアの開発に関わった経験73.5%#1', [39, 9078, 312, 58], [39, 9078, 312, 77], [])
       ('DIV||Webサービス・ソフトウェアの開発に関わった経験#1', [39, 9083, 312, 20], [39, 9083, 195, 39], [])
-OK ちらつき webkit 1280  保存方式=1 コマ=334 検知=1 変化=[]
-OK ちらつき webkit 1280 書体遅れ 保存方式=1 コマ=516 検知=1 変化=[]
+OK ちらつき webkit 1280  保存方式=1 コマ=328 検知=1 変化=[]
+OK ちらつき webkit 1280 書体遅れ 保存方式=1 コマ=508 検知=1 変化=[]
 OK 自己診断のボタン webkit 1280 今
 OK 自己診断のボタン webkit 1280 保存
 OK 機能 webkit 1280 いいね 今=[True, ['up'], True] 保存=[True, ['up'], True]
@@ -119,6 +122,7 @@ OK 機能 webkit 1280 自己診断を押す 今=[] 保存=[]
 OK 機能 webkit 1280 4択 今=[4, 'true', 'ご経験と年収をうかがい、業界の相場で見た今の立ち位置と、次に狙える選択肢を一緒に整理します。'] 保存=[4, 'true', 'ご経験と年収をうかがい、業界の相場で見た今の立ち位置と、次に狙える選択肢を一緒に整理します。']
 OK 機能 webkit 1280 計測 今=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth'] 保存=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth']
 OK 機能 webkit 1280 エラー 今=[] 保存=[]
+OK 押せるか webkit 1280 部品 200 押した 30 変化あり 27 かぶり [] 違い [] エラー []
 OK 見た目 webkit 1280 高さ 20215/20215 はみ出し 0 比較 1374 消えた [] 違い 5
       ('DIV||エンジニア・デザイナーとの開発の推進#1', [129, 4521, 183, 41], [129, 4521, 186, 41], [])
       ('DIV||プロダクトの戦略・ロードマップづくり#1', [129, 4573, 134, 41], [129, 4573, 129, 41], [])
