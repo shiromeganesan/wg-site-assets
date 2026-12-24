@@ -1,7 +1,7 @@
 /*lite page*/(function(){var W=window,D=document,H=D.documentElement,BASE='__BASE__',L=__LIST__[location.pathname.replace(/^\/|\/$/g,'')];
 if(!L)return;var SL=L[0],v=L[1];
 var iw=W.innerWidth,ap=W.CSS&&CSS.supports&&CSS.supports('word-break','auto-phrase'),wk=!ap&&/AppleWebKit/.test(navigator.userAgent)&&!/Chrom(e|ium)\//.test(navigator.userAgent);
-/* 今までの方式は481px以上で余白を、320pxで改行を別に決めるため、保存した形と同じになる幅（340〜480px、1180px以上）だけで使う */var V=iw>=340&&iw<=480?'-sp':iw>=1180?'-pc':'';if(!V||!(ap||wk))return;V=(ap?'c':'w')+V;
+/* 今までの方式は481px以上で余白を、320pxで改行を別に決めるため、保存した形と同じになる幅（340〜480px、1180px以上）だけで使う */var V=iw>=340&&iw<=480?'-sp':iw>=1180?'-pc':'';if(!V||!(ap||wk)||(V==='-pc'&&L[3]))return;/* L[3]：PCでは今までの方式のほうが速いページ */V=(ap?'c':'w')+V;
 W.__wgLitePage=1;
 H.lang='ja';
 /* 整形スクリプトを、実行される前に止める（保存済みの結果を使うため） */
@@ -17,6 +17,8 @@ function fa(){return Promise.all([].slice.call(Array.from(D.fonts||[])).filter(f
 /* 明朝は、一覧で使う字だけの書体を先に読む */
 var F='"Shippori Mincho B1"',ff=D.createElement('style');ff.id='wg-lf';ff.textContent=[500,700].map(function(w){var u=BASE+'b/p-'+SL+'-'+w+'.woff2?'+v,q=D.createElement('link');q.rel='preload';q.as='font';q.type='font/woff2';q.crossOrigin='';q.href=u;D.head.appendChild(q);return '@font-face{font-family:'+F+';font-weight:'+w+';font-display:block;src:url('+u+') format("woff2")}'}).join('');D.head.appendChild(ff);
 D.write('<script src="'+BASE+'b/p-'+SL+'-'+V+'.js?'+v+'"><\/script>');
+/* 照合は、ほかの処理が文字やボタンを書き換える前の、いちばん早い時点で行う（/business/・/recruit/ は上のボタンを書き換える処理がある） */
+W.addEventListener('DOMContentLoaded',function(){W.__h0=(function(){__HASH__})()},true);
 D.addEventListener('DOMContentLoaded',function(){
  mo.disconnect();var B=W.__wgBake;
  W.__h=function(){__HASH__};
@@ -29,7 +31,7 @@ D.addEventListener('DOMContentLoaded',function(){
  function cp(a,b){if(!a.__wf){a.__wf=1;/* 1つの部品に写すのは1回だけ。入力エラーの印（ng）などを消さない */b.classList.forEach(function(k){a.classList.add(k)});var v=b.getAttribute('style');if(v!==null&&!/display: ?none/.test(v))a.setAttribute('style',v)}if(!/^(SELECT|TEXTAREA|SVG|STYLE|SCRIPT|IFRAME)$/i.test(a.tagName))kid(a,b)}
  function ct(e){return /^(INPUT|SELECT|TEXTAREA|BUTTON)$/.test(e.tagName)||e.querySelector('input,select,textarea,button')}
  function kid(l,s){if(l.querySelector(':scope>iframe'))return;var q=[].slice.call(l.children),o=[],i,j,n;
-  if(nm(l)===nm(s)){for(i=0;i<s.childNodes.length;i++){n=s.childNodes[i];if(n.nodeType===1&&q[0]&&q[0].tagName===n.tagName&&nm(q[0])===nm(n))o.push([q.shift(),n]);else o.push([D.importNode(n,true)])}
+  if(!l.querySelector('iframe')/* reCAPTCHA の枠は置き直すと壊れるので触らない */&&nm(l)===nm(s)){for(i=0;i<s.childNodes.length;i++){n=s.childNodes[i];if(n.nodeType===1&&q[0]&&q[0].tagName===n.tagName&&nm(q[0])===nm(n))o.push([q.shift(),n]);else o.push([D.importNode(n,true)])}
    if(!q.length){if(l.__wk)return;l.__wk=1;while(l.firstChild)l.removeChild(l.firstChild);o.forEach(function(y){l.appendChild(y[0]);if(y[1])cp(y[0],y[1])});return}}
   /* 中身が増えている所（年の選択肢など）は、対応する部品どうしで見た目だけを写す */q=[].slice.call(l.children);var z=[].slice.call(s.children);for(i=j=0;i<q.length;i++)for(var k=j;k<z.length;k++)if(q[i].tagName===z[k].tagName&&(nm(q[i])===nm(z[k])||(ct(q[i])&&ct(z[k])&&q[i].className.split(' ')[0]===z[k].className.split(' ')[0]))){cp(q[i],z[k]);j=k+1;break}}
  var ok=0;function fin(){if(vo)vo.forEach(function(x){var e=D.querySelector(x[0]);if(!e)return;if(/^#vo-/.test(location.hash))x[1].querySelectorAll('[style]').forEach(function(y){y.removeAttribute('style')});kid(e,x[1]);x[1].classList.forEach(function(k){e.classList.add(k)})});var t0=Date.now();function show(){if(ok)return;/* フォームの下の「エントリー後の流れ」は、フォームより0.2秒ほど遅れて足される。そろってから出す */if(W.__wgLitePage&&Date.now()-t0<2500&&(B.fm||[]).some(function(x){var l=D.getElementById(x[0]);return l&&/class="[^"]*\bwgaft\b/.test(x[1])&&!l.querySelector('.wgaft')})){setTimeout(show,20);return}ok=1;if(W.__wgLitePage)form(1);/* 最初の画面に入る部品は、出した直後に薄くなる演出を付けない */[].forEach.call(D.querySelectorAll('[data-aos]'),function(e){if(e.getBoundingClientRect().top<innerHeight){e.removeAttribute('data-aos');e.removeAttribute('data-aos-duration')}});/* ページ内リンクで開かれたときは、見せる前に行き先の区画をヘッダーのすぐ下にそろえる（今までの方式と同じ位置。別の位置へ戻ってきたときは動かさない） */function al(){var q=null,h=D.querySelector('.p-header-fixed'),d;try{q=location.hash.length>1&&D.getElementById(decodeURIComponent(location.hash.slice(1)))}catch(e){}if(!q||!h)return;d=q.getBoundingClientRect().top-h.getBoundingClientRect().height;if(Math.abs(d)>1&&Math.abs(d)<=60)W.scrollBy(0,d)}
@@ -40,11 +42,13 @@ D.addEventListener('DOMContentLoaded',function(){
   var im=[].filter.call(D.images,function(i){if(i.closest('#mz-bar'))return false;var r=i.getBoundingClientRect();return i.src&&r.width>0&&r.top<innerHeight&&r.bottom>=0&&getComputedStyle(i).display!=='none'}).map(function(i){return i.complete?0:new Promise(function(r){i.addEventListener('load',r);i.addEventListener('error',r)})});
   var ip=Promise.race([Promise.all(im),new Promise(function(r){setTimeout(r,1200)})]);
   Promise.all([500,700].map(function(w){return D.fonts.load(w+' 20px '+F,'\u3042')}).concat(ip,fa())).then(show,function(){ff.remove();show()});setTimeout(function(){if(!ok){ff.remove();show()}},2500)}
- if(!B||W.__h()!==B.h){/* 一覧が保存後に直されている：今までの方式で表示 */
+ if(!B||W.__h0!==B.h){/* 一覧が保存後に直されている：今までの方式で表示 */
   W.__wgLitePage=0;H.removeAttribute('data-wgls');if(l){l.disabled=false;s.remove()}if(l2)p2.insertBefore(l2,n2&&n2.parentNode===p2?n2:null);run(0);return}
  /* 整形で足されたCSSは、元の名前と順番のまま戻す（共通処理が同じものを後ろに足し直さないように） */B.css.forEach(function(x){if(x[0]&&D.getElementById(x[0]))return;var c=D.createElement('style');if(x[0])c.id=x[0];else c.setAttribute('data-wglc','');c.textContent=x[1];D.head.appendChild(c)});B.hc.forEach(function(x){H.classList.add(x)});
  function at(e,a){/* 保存した形に無い属性（演出の指定など）は外す */[].slice.call(e.attributes).forEach(function(y){if(y.name!=='id'&&!a.some(function(x){return x[0]===y.name}))e.removeAttribute(y.name)});a.forEach(function(x){if(e.getAttribute(x[0])!==x[1])e.setAttribute(x[0],x[1])})}
+ var fk=[].slice.call(D.querySelectorAll('script[type="x-off"][data-wgfn]'));/* 本文の中に置かれた機能（/contact/ のフォームなど）は、差し替えで消えるので取っておく（2026-12-25） */
  at(D.body,B.body);var pv=null;B.secs.forEach(function(x){var e=x.i&&D.getElementById(x.i);if(!e||e.parentNode!==D.body){e=D.createElement(x.t);if(x.i)e.id=x.i;if(pv)pv.after(e);else D.body.prepend(e)}at(e,x.a);e.innerHTML=x.h;pv=e});for(var k=(B.sl||[]).length-1;k>=0;k--){var q=D.querySelector('i[data-wgslot="'+k+'"]'),m=D.createElement('template');if(q){m.innerHTML=B.sl[k];q.replaceWith(m.content)}}
+ fk.forEach(function(x){if(x.isConnected)return;var y=D.createElement('script');[].forEach.call(x.attributes,function(a){y.setAttribute(a.name,a.value)});y.textContent=x.textContent;D.body.appendChild(y)});(B.fm||[]).forEach(function(x){var e=D.getElementById(x[0]);if(e)e.removeAttribute('data-done')});
  H.removeAttribute('data-wgls');
  /* スマホのメニュー：「＋」で開閉（script#wg-jbr にある処理と同じもの。wg-jbr を止めているのでここで動かす。2026-12-24） */
  (function(){var lt=0,sx=0,sy=0,tg=function(e){var t=e.target,l=t&&t.closest&&t.closest(".m_navigationMenu li.wgdd");if(!l)return false;if(t.closest(".wgsub")){e.stopPropagation();return false}if(innerWidth>768)return false;e.preventDefault();e.stopPropagation();l.classList.toggle("wg-open");return true};window.addEventListener("touchstart",function(e){var t=e.touches[0];sx=t.clientX;sy=t.clientY},{capture:true,passive:true});window.addEventListener("touchend",function(e){var t=e.changedTouches[0];if(Math.abs(t.clientX-sx)>10||Math.abs(t.clientY-sy)>10)return;if(tg(e))lt=Date.now()},{capture:true,passive:false});window.addEventListener("click",function(e){if(Date.now()-lt<800){var t=e.target;if(t.closest&&t.closest(".m_navigationMenu li.wgdd")&&!t.closest(".wgsub")){e.preventDefault();e.stopPropagation()}return}tg(e)},true)})();
@@ -58,6 +62,8 @@ D.addEventListener('DOMContentLoaded',function(){
  var vo=['#wgvo-filter','#wgvo-info','[data-wgvoall]'].map(function(q){var e=D.querySelector(q);if(e)e.remove();return [q,e]}).filter(function(x){return x[1]});
  /* テーマの絞り込み：ペライチの「ページ内リンクで動く」処理より先に絞り込む（今までの方式と同じ順番。逆だと、絞り込む前の位置まで動いてしまう） */
  if(vo.length)D.querySelectorAll('a[href^="#vo-theme-"]').forEach(function(a){a.addEventListener=function(k,f,o){if(k!=='click'||!D.currentScript||!/site-font/.test(D.currentScript.src))return Element.prototype.addEventListener.call(a,k,f,o);W.addEventListener('click',function(e){if(a.contains(e.target))f.call(a,e)},true)}});
+ /* /faq/ の目次：今までの方式ではあとから足される部品なので、ペライチの「ページ内リンクで動く」処理が付かず、ブラウザ標準の動きで止まる。同じ位置で止まるよう、付けさせない */
+ if(SL==='faq')D.querySelectorAll('a[href^="#wg-faq-"],.wg-back-toc a').forEach(function(a){a.addEventListener=function(k,f,o){if(k==='click'&&/peraichi_setting/.test(String(new Error().stack)))return;return Element.prototype.addEventListener.call(a,k,f,o)}});
  /* あとから動かす処理が「読み込み完了を待つ」書き方でも動くようにする（完了の合図はもう過ぎているので、すぐに呼ぶ）。/marketing/ の下の固定ボタンが出なくなっていたため（2026-12-25） */
  var ae=D.addEventListener;D.addEventListener=function(k,f){if(k==='DOMContentLoaded'&&D.readyState!=='loading'){Promise.resolve().then(function(){(f.handleEvent||f).call(f.handleEvent?f:D,new Event(k))});return}return ae.apply(D,arguments)};
  run(1);

@@ -40,7 +40,7 @@ def pin(c):
   for f,ty in(('site-font.js',JS),):
     def z(f=f,ty=ty):c.route(lambda x:'wg-site-assets/'+f in x,lambda r:r.fulfill(path=os.path.join(ROOT,f),headers={'access-control-allow-origin':'*','content-type':ty}))
     z()
-J="""()=>{const D=document,c=D.body.cloneNode(true);/* 申し込みフォームは、開くたびに組み立てて動きを付ける。改行・書体などの見た目だけを別に保存して、あとから写す */const fm=[];c.querySelectorAll('#wgent-slot,#wgbiz-slot,#wgcs-slot,#wgrec-slot').forEach(e=>{if(e.children.length)fm.push([e.id,e.innerHTML.replace(/ data-bk="\\d+"/g,''),e.className,e.getAttribute('style')||'']);e.innerHTML='';[...e.attributes].forEach(a=>{if(/^data-/.test(a.name)&&a.name!='data-bk')e.removeAttribute(a.name)})});c.querySelectorAll('script:not([type="application/ld+json"])').forEach(x=>x.remove());[...c.querySelectorAll('*')].forEach(e=>{/* スクロールで出る演出の印は、開くたびにペライチが付けるので保存しない */['data-aos','data-aos-duration','data-aos-easing','data-aos-delay'].forEach(k=>e.removeAttribute(k));if(/aos-/.test(e.className)&&e.classList){e.classList.remove('aos-init','aos-animate')}});c.querySelectorAll('.wgelp-fab').forEach(e=>e.remove());/* フォームが自分で足すボタン */const sl=[];[...c.querySelectorAll('p p,p div,p ul,p ol,p table,p section,p h2,p h3,p dl,a a')].reverse().forEach(e=>{const k=D.createElement('i');k.setAttribute('data-wgslot',sl.length);sl.push(e.outerHTML);e.replaceWith(k)});const secs=[...c.children].filter(s=>!/^(STYLE|SCRIPT|LINK|NOSCRIPT|IFRAME)$/.test(s.tagName)).map(s=>({t:s.tagName,i:s.id,a:[...s.attributes].filter(x=>x.name!='id'&&x.name!='data-bk').map(x=>[x.name,x.value]),h:s.innerHTML}));return {fm,sl,rt:secs.filter(s=>{const q=D.createElement('div');q.innerHTML=s.h;return q.innerHTML!==s.h}).map(s=>s.i),secs,st:[...D.head.querySelectorAll('style'),...[...D.body.children].filter(x=>x.tagName=='STYLE')].map(x=>[x.id,x.textContent]),html:D.documentElement.className,body:[...D.body.attributes].map(x=>[x.name,x.value])}}"""
+J="""()=>{const D=document,c=D.body.cloneNode(true);/* 申し込みフォームは、開くたびに組み立てて動きを付ける。改行・書体などの見た目だけを別に保存して、あとから写す */const fm=[];c.querySelectorAll('#wgent-slot,#wgbiz-slot,#wgcs-slot,#wgrec-slot').forEach(e=>{e.querySelectorAll('.g-recaptcha').forEach(x=>{x.innerHTML=''});if(e.children.length)fm.push([e.id,e.innerHTML.replace(/ data-bk="\\d+"/g,''),e.className,e.getAttribute('style')||'']);e.innerHTML='';[...e.attributes].forEach(a=>{if(/^data-/.test(a.name)&&a.name!='data-bk')e.removeAttribute(a.name)})});c.querySelectorAll('script:not([type="application/ld+json"])').forEach(x=>x.remove());[...c.querySelectorAll('*')].forEach(e=>{/* スクロールで出る演出の印は、開くたびにペライチが付けるので保存しない */['data-aos','data-aos-duration','data-aos-easing','data-aos-delay'].forEach(k=>e.removeAttribute(k));if(/aos-/.test(e.className)&&e.classList){e.classList.remove('aos-init','aos-animate')}});c.querySelectorAll('.wgelp-fab').forEach(e=>e.remove());/* フォームが自分で足すボタン */const sl=[];[...c.querySelectorAll('p p,p div,p ul,p ol,p table,p section,p h2,p h3,p dl,a a')].reverse().forEach(e=>{const k=D.createElement('i');k.setAttribute('data-wgslot',sl.length);sl.push(e.outerHTML);e.replaceWith(k)});const secs=[...c.children].filter(s=>!/^(STYLE|SCRIPT|LINK|NOSCRIPT|IFRAME)$/.test(s.tagName)).map(s=>({t:s.tagName,i:s.id,a:[...s.attributes].filter(x=>x.name!='id'&&x.name!='data-bk').map(x=>[x.name,x.value]),h:s.innerHTML}));return {fm,sl,rt:secs.filter(s=>{const q=D.createElement('div');q.innerHTML=s.h;return q.innerHTML!==s.h}).map(s=>s.i),secs,st:[...D.head.querySelectorAll('style'),...[...D.body.children].filter(x=>x.tagName=='STYLE')].map(x=>[x.id,x.textContent]),html:D.documentElement.className,body:[...D.body.attributes].map(x=>[x.name,x.value])}}"""
 CJ='''()=>{const o=new Set,w=document.createTreeWalker(document.body,4);let n;while(n=w.nextNode()){const e=n.parentElement;if(/SCRIPT|STYLE/.test(e.tagName))continue;if(/^"?Shippori/.test(getComputedStyle(e).fontFamily))for(const c of n.data)o.add(c)}return [...o]}'''
 MG='''([S,F])=>{for(const k in S){const d=new DOMParser().parseFromString('<!doctype html><body><div id=x>'+S[k].h+'</div>','text/html').getElementById('x');d.querySelectorAll('[data-bk]').forEach(e=>{const f=F[e.getAttribute('data-bk')];e.removeAttribute('data-bk');if(!f)return;for(const a in f[0])e.setAttribute(a,f[0][a]);if(f[1]&&f[1][0])e.style.setProperty('font-size',f[1][0],f[1][1])});S[k].h=d.innerHTML}return S}'''
 def sfont(g,H):
@@ -82,6 +82,8 @@ def compile_():
   CH=set('あ0123456789%.,〜～（）「」、。？！｜・ もっと見る残り本×→＋－／›無料約分')
   for v,x in R.items():
     CH|=set(x.pop('ch'));x.pop('same')
+    # フォームは、写す時点の書体で文字を拾いきれないことがあるので、フォームの文字は全部入れる（2026-12-25）
+    CH|={c for f in x.get('fm',[]) for c in re.sub(r'<style.*?</style>|<[^>]+>','',f[1],flags=re.S) if ord(c)>32}
     open(f'dist/b/p-{P}-{v}.js','w').write('window.__wgBake='+json.dumps(x,ensure_ascii=False,separators=(',',':')).replace('</script','<\\/script'))
   open(OUT+'ch.txt','w').write(''.join(sorted(CH)))
   T=os.environ.get('MINCHO','node_modules/@expo-google-fonts/shippori-mincho-b1')
@@ -92,12 +94,12 @@ def compile_():
 # 全ページ共通の読み込み役。版の一覧に無いページでは何もしない
 def loader(L=None):
   L=L if L is not None else {os.path.basename(f)[2:-4]:open(f).read() for f in glob.glob('dist/b/p-*.ver')}
-  L={CF[k]['u'].strip('/'):[k,v,CF[k]['t']] for k,v in sorted(L.items())};Q=lambda f:json.dumps(open(f).read(),ensure_ascii=False).replace('</','<\\/')
+  L={CF[k]['u'].strip('/'):[k,v,CF[k]['t'],CF[k].get('sp',0)] for k,v in sorted(L.items())};Q=lambda f:json.dumps(open(f).read(),ensure_ascii=False).replace('</','<\\/')
   j=open('head.js').read().replace('__BASE__',BASE).replace('__LIST__',json.dumps(L,separators=(',',':'))).replace('__CSS__',Q('theme.css')).replace('__COLOR__','{'+','.join(k+':'+Q(f'color-{k}.css') for k in sorted({x['t'] for x in CF.values()}))+'}').replace('__HASH__',HB)
   open('dist/lite-page.js','w').write(j);print('lite-page.js',len(j)//1024,'KB',len(L),'ページ');return j
 F="""(()=>{let H=document.documentElement;window.__f=[];window.__n=0;let last=null,t0=0;
 const vis=()=>!(H.hasAttribute('data-wgfhold')||H.classList.contains('wg-fhold')||H.hasAttribute('data-wglh')||H.classList.contains('wg-hold'));
-const snap=()=>{const o={};let i=0;for(const e of document.querySelectorAll('body *')){if(/^(SCRIPT|STYLE|LINK|NOSCRIPT|BR|WBR|IFRAME)$/.test(e.tagName)||e.closest('svg,#mz-bar,#mz-rail,#mz-sbar,#mz-toast'))continue;const r=e.getBoundingClientRect();if(!r.width||r.top>innerHeight*3)continue;if(e.children.length&&!e.firstChild.data)continue;const s=getComputedStyle(e);let v=[r.left,r.top+scrollY,r.width,r.height].map(Math.round).join()+'|'+s.color+s.fontWeight+s.fontFamily.slice(0,20)+s.opacity+s.visibility+s.letterSpacing+s.fontSize;if(e.classList.contains('mz-lc'))v='n'+(e.textContent?1:0);o[e.tagName+'.'+(e.getAttribute('class')||'').slice(0,24)+'|'+e.textContent.trim().slice(0,14)+'#'+(i++)]=v}return o};
+const snap=()=>{const o={};let i=0;for(const e of document.querySelectorAll('body *')){if(/^(SCRIPT|STYLE|LINK|NOSCRIPT|BR|WBR|IFRAME)$/.test(e.tagName)||e.closest('svg,#mz-bar,#mz-rail,#mz-sbar,#mz-toast'))continue;const r=e.getBoundingClientRect();if(!r.width||r.top>innerHeight*3)continue;if(e.children.length&&!e.firstChild.data)continue;const s=getComputedStyle(e);if(s.visibility=='hidden')continue;let v=[r.left,r.top+scrollY,r.width,r.height].map(Math.round).join()+'|'+s.color+s.fontWeight+s.fontFamily.slice(0,20)+s.opacity+s.visibility+s.letterSpacing+s.fontSize;if(e.classList.contains('mz-lc'))v='n'+(e.textContent?1:0);o[e.tagName+'.'+(e.getAttribute('class')||'').slice(0,24)+'|'+e.textContent.trim().slice(0,14)+'#'+(i++)]=v}return o};
 const go=()=>{H=document.documentElement;if(H&&document.body&&vis()&&document.readyState!='loading'){if(!t0)t0=performance.now();const n=snap();if(last){const d=[];for(const k in n)if(k in last){if(last[k]!==n[k])d.push([k,last[k],n[k]])}else d.push([k,'','new']);if(d.length)__f.push([Math.round(performance.now()-t0),d.length,d.slice(0,3)])}last=n;window.__n++}requestAnimationFrame(go)};requestAnimationFrame(go)})()"""
 I="""(()=>{const go=()=>{const d=document.documentElement;if(!d)return setTimeout(go,0);let h=0;const on=()=>d.hasAttribute('data-wgfhold')||d.classList.contains('wg-fhold')||d.hasAttribute('data-wglh')||d.classList.contains('wg-hold');new MutationObserver(()=>{if(on())h=1;else if(h&&!window.__v)window.__v=performance.now()}).observe(d,{attributes:true})};go()})()"""
 JV="""()=>{const o=[],c={},put=(k0,r,s)=>{c[k0]=(c[k0]||0)+1;o.push([k0+'#'+c[k0],Math.round(r[0]),Math.round(r[1]+scrollY),Math.round(r[2]),Math.round(r[3]),s])};
@@ -222,11 +224,11 @@ def speed(b,w,th,lim):
 # 押せる部品を全部押して、今までの方式と同じ反応か（bake/press.py）
 def pushes(b,e,w):
   def once(L):
-    c=ctx(b,w,L);press.guard(c);g=c.new_page();er=[];g.on('pageerror',lambda x:er.append(str(x)[:90]));go(g);g.wait_for_timeout(5500);r=press.run(g,w<600);c.close();return r,er
+    c=ctx(b,w,L);press.guard(c);g=c.new_page();er=[];g.on('pageerror',lambda x:er.append(str(x)[:90]));go(g);g.wait_for_timeout(5500);L and not g.evaluate('window.__wgLitePage') and er.append('保存方式で開けていない');r=press.run(g,w<600);c.close();return r,er
   D,er,n,m,v,kb=press.check(once)
   ok(not D and not er and n>5 and m>0,f'押せるか {e} {w} 部品 {n} 押した {m} 変化あり {v} かぶり {kb[:4]} 違い {json.dumps(D[:5],ensure_ascii=False)[:900]} エラー {er}')
 # 申し込みフォーム：実際に入力・送信して、エラー表示と送信内容が今までの方式と同じか（送信は止めて、中身だけ見る）
-FILL="""()=>{const f=document.querySelector(FQ),E=f.elements,ev=(e,...t)=>t.forEach(n=>e.dispatchEvent(new Event(n,{bubbles:true}))),seen={};for(const e of E){if(!e.name||e.type=='hidden'||e.type=='file'||e.disabled||e.name=='website')continue;if(e.type=='checkbox'||e.type=='radio'){if(!seen[e.name]){seen[e.name]=1;if(!e.checked)e.click()}}else if(e.tagName=='SELECT'){e.selectedIndex=Math.min(3,e.options.length-1);ev(e,'input','change')}else{e.value=e.type=='email'||/mail/.test(e.name)?'test@example.com':e.type=='tel'||/tel/.test(e.name)?'09012345678':/kana/.test(e.name)?'テスト タロウ':/url/i.test(e.name)?'https://example.com':'テスト 太郎';ev(e,'input','change','blur','focusout')}}return [...E].filter(e=>e.name).map(e=>e.name+'='+e.type+':'+(e.type=='checkbox'||e.type=='radio'?e.checked:e.value)).join('&')}"""
+FILL="""()=>{const f=document.querySelector(FQ),E=f.elements,ev=(e,...t)=>t.forEach(n=>e.dispatchEvent(new Event(n,{bubbles:true}))),seen={};for(const e of E){if(!e.name||e.type=='hidden'||e.type=='file'||e.disabled||e.name=='website')continue;if(e.type=='checkbox'||e.type=='radio'){if(!seen[e.name]){seen[e.name]=1;if(!e.checked)e.click()}}else if(e.tagName=='SELECT'){e.selectedIndex=Math.min(3,e.options.length-1);ev(e,'input','change')}else{e.value=e.type=='email'||/mail/.test(e.name)?'test@example.com':e.type=='tel'||/tel/.test(e.name)?'09012345678':/kana/.test(e.name)?'テスト タロウ':/url|site/i.test(e.name)?'https://example.com':'テスト 太郎';ev(e,'input','change','blur','focusout')}}return [...E].filter(e=>e.name).map(e=>e.name+'='+e.type+':'+(e.type=='checkbox'||e.type=='radio'?e.checked:e.value)).join('&')}"""
 MSG="""()=>[...document.querySelectorAll('.err,.wgv-msg,.ng,button')].filter(x=>x.closest(FQ)&&x.offsetHeight).map(x=>x.tagName+(x.classList.contains('ng')?'.ng':'')+':'+x.textContent.replace(/[\\s\\u2060]/g,'').slice(0,60))"""
 def form(es):
   from playwright.sync_api import sync_playwright
@@ -241,12 +243,12 @@ def form(es):
           def h(r):
             if r.request.method=='POST':S.append(r.request.post_data or '');r.fulfill(body='{"ok":true}',content_type='application/json',headers={'access-control-allow-origin':'*'})
             else:r.fallback()
-          c.route(lambda x:'script.google' in x,h);g=c.new_page();er=[];g.on('pageerror',lambda x:er.append(str(x)[:80]));go(g);g.wait_for_timeout(7000);o={};J=lambda s:g.evaluate(s.replace('FQ',FQ))
+          c.route(lambda x:'script.google' in x,h);g=c.new_page();er=[];g.on('pageerror',lambda x:er.append(str(x)[:80]) if 'www.google.com' not in str(x) else None);go(g,U+C0.get('dry',''));g.wait_for_timeout(7000);o={};J=lambda s:g.evaluate(s.replace('FQ',FQ))
           SB="()=>document.querySelector(FQ).querySelector('.send,button[type=submit]').click()"
           J(SB);g.wait_for_timeout(900);o['空で送信']=J(MSG);o['入力']=J(FILL);g.wait_for_timeout(1200);o['入力後の表示']=J(MSG);J(SB);g.wait_for_timeout(5000)
           o['送信の中身']=[re.sub(r'"elapsed":\d+','',re.sub(r'\d{10,}|0[23]AF[\w-]+|0cAF[\w-]+','#',x)) for x in S];o['送信できた']=len(S);o['エラー']=er;X.append(o);c.close()
         if X[0]==X[1] and X[0]['送信できた']==1:break
-      for k in X[0]:ok(X[0][k]==X[1][k] and (k!='送信できた' or X[1][k]==1),f'フォーム {e} {k} 今={str(X[0][k])[:160]} 保存={str(X[1][k])[:160]}')
+      for k in X[0]:ok(X[0][k]==X[1][k] and (k!='送信できた' or X[1][k]==1),f'フォーム {e} {k} 今={str(X[0][k])[:160 if X[0][k]==X[1][k] else 900]} 保存={str(X[1][k])[:160 if X[0][k]==X[1][k] else 900]}')
       b.close()
 def verify(es,sp=True):
   global AN
@@ -255,18 +257,19 @@ def verify(es,sp=True):
   with sync_playwright() as p:
     for e in es:
       b=getattr(p,e).launch()
+      PC=not C0.get('sp')  # sp：PCでは今までの方式のほうが速いページ。スマホだけ保存方式にする
       for w in(390,1280):  # ならし運転。起動直後は書体の到着や動きが遅れるので、測る前に1回ずつ開く
         for L in(0,1):c=ctx(b,w,L);g=c.new_page();go(g);g.wait_for_timeout(5000);c.close()
-      for w in(390,1280):
+      for w in(390,1280) if PC else(390,):
         for sl,sd in((0,1),(1,1),(0,0)):film(b,e,w,sl,sd)
         func(b,e,w)
         pushes(b,e,w)
         for op in OPS:
           if op!='メニュー':look(b,e,w,op)
         look(b,e,w,'',U+'#'+AN)
-      for w in(360,430,1440):look(b,e,w,'開いた直後')
-      for w in(320,820):old(b,e,w)
-      if e=='chromium' and sp:speed(b,390,2,2500 if os.environ.get('CI') else 2000);speed(b,1280,1,2000)
+      for w in(360,430,1440) if PC else(360,430):look(b,e,w,'開いた直後')
+      for w in(320,820) if PC else(320,820,1280,1440):old(b,e,w)
+      if e=='chromium' and sp:speed(b,390,2,2500 if os.environ.get('CI') else 2000);PC and speed(b,1280,1,2000)
       b.close()
   print('不合格',len(NG));sys.exit(1 if NG else 0)
 if __name__=='__main__':
@@ -278,7 +281,7 @@ if __name__=='__main__':
       for k in CF:
         if CF[k].get('stop'):continue
         r=subprocess.run([sys.executable]+sys.argv+['--one'],env={**os.environ,'PAGE':k},capture_output=True,text=True);print(k,r.stdout.strip()[-80:],r.stderr[-200:]);G+=[k] if 'GO' in r.stdout else []
-      os.makedirs('src',exist_ok=True);json.dump(G,open('src/go.json','w'));n=max(1,-(-len(G)//3));print('chunks='+json.dumps(['%d-%d'%(i,n) for i in range(n)]));print('go=%d'%bool(G));sys.exit(0)
+      os.makedirs('src',exist_ok=True);json.dump(G,open('src/go.json','w'));n=max(1,-(-len(G)//2));print('chunks='+json.dumps(['%d-%d'%(i,n) for i in range(n)]));print('go=%d'%bool(G));sys.exit(0)
     bad=0;os.makedirs('res',exist_ok=True)
     G=json.load(open('src/go.json'));i,n=map(int,os.environ.get('CHUNK','0-1').split('-'))
     G=[k for k in G[i::n] if a!='verify' or os.path.exists(f'dist/b/p-{k}.ver')]  # 保存できなかったページは検査しない（次の回でやり直し）

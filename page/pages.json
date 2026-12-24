@@ -21,70 +21,71 @@
  },
  "case-study": {
   "u": "case-study/",
-  "t": "a"
+  "t": "a",
+  "sp": 1
  },
  "member": {
   "u": "member/",
-  "t": "a"
+  "t": "a",
+  "sp": 1
  },
  "member-nozaki": {
   "u": "member/nozaki/",
-  "t": "a",
-  "stop": 1
+  "t": "a"
  },
  "member-haraguchi": {
   "u": "member/haraguchi/",
-  "t": "a",
-  "stop": 1
+  "t": "a"
  },
  "member-watanabe": {
   "u": "member/watanabe/",
-  "t": "a",
-  "stop": 1
+  "t": "a"
  },
  "member-shikami": {
   "u": "member/shikami/",
-  "t": "a",
-  "stop": 1
+  "t": "a"
  },
  "saas": {
   "u": "saas/",
-  "t": "a",
-  "stop": 1
+  "t": "a"
  },
  "faq": {
   "u": "faq/",
-  "t": "a",
-  "stop": 1
+  "t": "a"
  },
  "company": {
   "u": "company/",
-  "t": "a",
-  "stop": 1
+  "t": "a"
  },
  "business": {
   "u": "business/",
   "t": "a",
+  "form": "#wgbiz-entry",
+  "dry": "#wgdry",
   "stop": 1
  },
  "contact": {
   "u": "contact/",
   "t": "a",
+  "form": "#wgbiz-entry",
+  "dep": [
+   "forms/bizform.js"
+  ],
+  "dry": "#wgdry",
   "stop": 1
  },
  "recruit": {
   "u": "recruit/",
   "t": "a",
-  "stop": 1
+  "form": "#wgrec-entry",
+  "dry": "#wgdry"
  },
  "news": {
   "u": "news/",
-  "t": "a",
-  "stop": 1
+  "t": "a"
  },
  "privacy": {
   "u": "privacy/",
-  "t": "b",
-  "stop": 1
+  "t": "b"
  }
 }

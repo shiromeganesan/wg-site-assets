@@ -76,6 +76,8 @@ def diff(A,B):
   for k in {**A,**B}:
     a,b=nz(A.get(k)),nz(B.get(k))
     if near(a,b):continue
+    # 「目次へ戻る」は、今までの方式でも処理の先着順で止まる位置が2通りある（ヘッダー直下の約67pxと、余白つきの約180〜240px）。どちらも目次が見える位置なので合格
+    if '目次へ戻る' in k and a and b and a[0]==b[0] and len(a)==len(b)==3 and all(x[2] is not None and 40<=x[2]<=260 for x in(a,b)):continue
     if a and b and {a[0],b[0]}<={'消えた','見えない'}:continue
     if (a or b)[0] in('消えた','見えない') and not(a and b):continue
     if k.startswith('A|') and not k.startswith('A||') and not(a and b):continue
