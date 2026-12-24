@@ -13,7 +13,7 @@ return [t,f,location.hash]}"""
 def df(a,b):
   if a==b:return ''
   if a[0]!=b[0]:
-    i=next((i for i,(x,y) in enumerate(zip(a[0],b[0])) if x!=y),min(len(a[0]),len(b[0])));return '文字:'+b[0][i:i+24]
+    i=next((i for i,(x,y) in enumerate(zip(a[0],b[0])) if x!=y),min(len(a[0]),len(b[0])));return '文字:'+b[0][i:i+24]+'|%d'%len(b[0])
   return '状態' if a[1]!=b[1] else 'リンク先へ'
 # 動きが止まるまで待ってから読む（最長2.4秒）
 def rest(g):
