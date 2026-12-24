@@ -75,7 +75,9 @@ def look(b,eng,w,again=True):
   X=[]
   for L in(0,1):
     c=ctx(b,w,L);g=c.new_page();go(g);g.wait_for_timeout(2500);g.evaluate(SC);g.wait_for_timeout(1500);X.append(g.evaluate(J));c.close()
-  a={k:(r,s) for k,r,s in X[0][0]};n={k:(r,s) for k,r,s in X[1][0]};mis=[k for k in a if k not in n];ch=[]
+  # いいねの件数は、検査中に読者が押すと変わる。件数だけの違いは見た目の不合格にしない（2026-12-25）
+  nk=lambda k:re.sub(r'\d+(?=解像度が上がった)','',k)
+  a={nk(k):(r,s) for k,r,s in X[0][0]};n={nk(k):(r,s) for k,r,s in X[1][0]};mis=[k for k in a if k not in n];ch=[]
   for k in a:
     if k in n and (a[k][0][2] or n[k][0][2]) and not k.startswith(('DIV||[data','DIV||@imp','ARTICLE','DIV|section')):
       if any(abs(a[k][0][i]-n[k][0][i])>2 for i in(0,2,3)) or a[k][1]!=n[k][1]:ch.append((k[:60],a[k][0],n[k][0],[(x,y) for x,y in zip(a[k][1].split('|'),n[k][1].split('|')) if x!=y][:3]))
