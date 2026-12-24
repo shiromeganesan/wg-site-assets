@@ -1,6 +1,6 @@
-OK ちらつき chromium 390   保存方式=1 コマ=185 検知=1 変化=[] エラー=[]
+OK ちらつき chromium 390   保存方式=1 コマ=288 検知=1 変化=[] エラー=[]
 OK ちらつき chromium 390 書体遅れ  保存方式=1 コマ=251 検知=1 変化=[] エラー=[]
-OK ちらつき chromium 390  初めての人 保存方式=1 コマ=224 検知=1 変化=[] エラー=[]
+OK ちらつき chromium 390  初めての人 保存方式=1 コマ=217 検知=1 変化=[] エラー=[]
 OK メニューの＋ chromium 390 今 [True, False, True, False, True, False, True, False]
 OK メニューの＋ chromium 390 保存 [True, False, True, False, True, False, True, False]
 OK 機能 chromium 390 言語 今=ja 保存=ja
@@ -9,9 +9,9 @@ OK 機能 chromium 390 いいね前 今=[40, False, '4', 'false'] 保存=[40, Fa
 OK 機能 chromium 390 いいね 今=[[40, True, '17', 'true'], ['up'], 'https://whiteglasses.co.jp/magazine/'] 保存=[[40, True, '17', 'true'], ['up'], 'https://whiteglasses.co.jp/magazine/']
 OK 機能 chromium 390 いいね取消 今=[[40, False, '17', 'false'], ['up', 'down']] 保存=[[40, False, '17', 'false'], ['up', 'down']]
 OK 機能 chromium 390 カード 今=/magazine/agency-to-consulting/,/magazine/agency-sales-ai/,/magazine/retail-media-career/,/magazine/digital-marketing-career-change/,/magazine/offer-compare/,/m 保存=/magazine/agency-to-consulting/,/magazine/agency-sales-ai/,/magazine/retail-media-career/,/magazine/digital-marketing-career-change/,/magazine/offer-compare/,/m
-OK 機能 chromium 390 順位 今=https://whiteglasses.co.jp/magazine/digital-marketing-jobs/マーケティングの職種一覧。12職種の違いと必須条件を、求人データで比べる,https://whiteglasses.co.jp/magazine/marketer-salary/マーケターの年収相場は？ 保存=https://whiteglasses.co.jp/magazine/digital-marketing-jobs/マーケティングの職種一覧。12職種の違いと必須条件を、求人データで比べる,https://whiteglasses.co.jp/magazine/marketer-salary/マーケターの年収相場は？
+OK 機能 chromium 390 順位 今=https://whiteglasses.co.jp/magazine/marketer-salary/マーケターの年収相場は？転職で決まった年収データと、提示額が決まるまで,https://whiteglasses.co.jp/magazine/digital-marketing-jobs/マーケティングの職種一覧。 保存=https://whiteglasses.co.jp/magazine/marketer-salary/マーケターの年収相場は？転職で決まった年収データと、提示額が決まるまで,https://whiteglasses.co.jp/magazine/digital-marketing-jobs/マーケティングの職種一覧。
 OK 機能 chromium 390 構造化データ 今=3699 保存=3699
-OK 機能 chromium 390 リンク全部 今=139 1634170114 保存=139 1634170114
+OK 機能 chromium 390 リンク全部 今=139 4035760034 保存=139 4035760034
 OK 機能 chromium 390 計測 今=['magazine_like', 'magazine_more', 'magazine_tag_filter', 'magazine_unlike', 'magazine_zukan_open'] 保存=['magazine_like', 'magazine_more', 'magazine_tag_filter', 'magazine_unlike', 'magazine_zukan_open']
 OK 機能 chromium 390 戻ったときの位置 今=45 保存=45
 OK 見た目 chromium 390 開いた直後 高さ 7541/7541 はみ出し 0 比較 942 違い 0 消えた [] 結果 / 位置 0/0 エラー []
@@ -24,18 +24,18 @@ OK 見た目 chromium 390 テーマ4 高さ 6158/6158 はみ出し 0 比較 942 
 OK 見た目 chromium 390 #all 高さ 7211/7211 はみ出し 0 比較 942 違い 0 消えた [] 結果 / 位置 199/199 エラー []
 OK 見た目 chromium 390 #career 高さ 7216/7216 はみ出し 0 比較 942 違い 0 消えた [] 結果 / 位置 199/199 エラー []
 OK 見た目 chromium 390 #job-mkt 高さ 7449/7449 はみ出し 0 比較 942 違い 0 消えた [] 結果 / 位置 199/199 エラー []
-OK ちらつき chromium 1280   保存方式=1 コマ=213 検知=1 変化=[] エラー=[]
-OK ちらつき chromium 1280 書体遅れ  保存方式=1 コマ=236 検知=1 変化=[] エラー=[]
-OK ちらつき chromium 1280  初めての人 保存方式=1 コマ=171 検知=1 変化=[] エラー=[]
+OK ちらつき chromium 1280   保存方式=1 コマ=161 検知=1 変化=[] エラー=[]
+OK ちらつき chromium 1280 書体遅れ  保存方式=1 コマ=203 検知=1 変化=[] エラー=[]
+OK ちらつき chromium 1280  初めての人 保存方式=1 コマ=203 検知=1 変化=[] エラー=[]
 OK 機能 chromium 1280 言語 今=ja 保存=ja
 OK 機能 chromium 1280 下に進んだときのヘッダーの高さ 今=70 保存=70
 OK 機能 chromium 1280 いいね前 今=[40, False, '4', 'false'] 保存=[40, False, '4', 'false']
 OK 機能 chromium 1280 いいね 今=[[40, True, '17', 'true'], ['up'], 'https://whiteglasses.co.jp/magazine/'] 保存=[[40, True, '17', 'true'], ['up'], 'https://whiteglasses.co.jp/magazine/']
 OK 機能 chromium 1280 いいね取消 今=[[40, False, '17', 'false'], ['up', 'down']] 保存=[[40, False, '17', 'false'], ['up', 'down']]
 OK 機能 chromium 1280 カード 今=/magazine/agency-to-consulting/,/magazine/agency-sales-ai/,/magazine/retail-media-career/,/magazine/digital-marketing-career-change/,/magazine/offer-compare/,/m 保存=/magazine/agency-to-consulting/,/magazine/agency-sales-ai/,/magazine/retail-media-career/,/magazine/digital-marketing-career-change/,/magazine/offer-compare/,/m
-OK 機能 chromium 1280 順位 今=https://whiteglasses.co.jp/magazine/digital-marketing-jobs/マーケティングの職種一覧。12職種の違いと必須条件を、求人データで比べる,https://whiteglasses.co.jp/magazine/marketer-salary/マーケターの年収相場は？ 保存=https://whiteglasses.co.jp/magazine/digital-marketing-jobs/マーケティングの職種一覧。12職種の違いと必須条件を、求人データで比べる,https://whiteglasses.co.jp/magazine/marketer-salary/マーケターの年収相場は？
+OK 機能 chromium 1280 順位 今=https://whiteglasses.co.jp/magazine/marketer-salary/マーケターの年収相場は？転職で決まった年収データと、提示額が決まるまで,https://whiteglasses.co.jp/magazine/digital-marketing-jobs/マーケティングの職種一覧。 保存=https://whiteglasses.co.jp/magazine/marketer-salary/マーケターの年収相場は？転職で決まった年収データと、提示額が決まるまで,https://whiteglasses.co.jp/magazine/digital-marketing-jobs/マーケティングの職種一覧。
 OK 機能 chromium 1280 構造化データ 今=3699 保存=3699
-OK 機能 chromium 1280 リンク全部 今=139 1634170114 保存=139 1634170114
+OK 機能 chromium 1280 リンク全部 今=139 4035760034 保存=139 4035760034
 OK 機能 chromium 1280 計測 今=['magazine_like', 'magazine_more', 'magazine_tag_filter', 'magazine_unlike', 'magazine_zukan_open', 'pr_impression'] 保存=['magazine_like', 'magazine_more', 'magazine_tag_filter', 'magazine_unlike', 'magazine_zukan_open', 'pr_impression']
 OK 機能 chromium 1280 戻ったときの位置 今=45 保存=45
 OK 見た目 chromium 1280 開いた直後 高さ 4763/4763 はみ出し 0 比較 942 違い 0 消えた [] 結果 / 位置 0/0 エラー []

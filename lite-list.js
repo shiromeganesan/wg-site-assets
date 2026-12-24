@@ -1,4 +1,4 @@
-/*lite list*/(function(){var W=window,D=document,H=D.documentElement,BASE='https://shiromeganesan.github.io/wg-site-assets/',v='f1a05666';
+/*lite list*/(function(){var W=window,D=document,H=D.documentElement,BASE='https://shiromeganesan.github.io/wg-site-assets/',v='';
 if(!v||location.pathname.replace(/\/$/,'')!=='/magazine')return;
 var iw=W.innerWidth,ap=W.CSS&&CSS.supports&&CSS.supports('word-break','auto-phrase'),wk=!ap&&/AppleWebKit/.test(navigator.userAgent)&&!/Chrom(e|ium)\//.test(navigator.userAgent);
 var V=iw<600?'-sp':iw>=1180?'-pc':'';if(!V||!(ap||wk))return;V=(ap?'c':'w')+V;
