@@ -42,6 +42,7 @@ OK ちらつき chromium 390 書体遅れ 保存方式=1 コマ=539 検知=1 変
 OK メニューの＋ chromium 390 今 [True, False, True, False, True, False, True, False]
 OK メニューの＋ chromium 390 保存 [True, False, True, False, True, False, True, False]
 OK 機能 chromium 390 いいね 今=[True, ['up'], True] 保存=[True, ['up'], True]
+OK 機能 chromium 390 言語 今=ja 保存=ja
 OK 機能 chromium 390 シェア 今=[2, 12] 保存=[2, 12]
 OK 機能 chromium 390 メニュー 今=5 保存=5
 OK 機能 chromium 390 メニューの＋ 今=[True, False, True, False, True, False, True, False] 保存=[True, False, True, False, True, False, True, False]
@@ -52,12 +53,11 @@ OK 機能 chromium 390 自己診断 今=[] 保存=[]
 OK 機能 chromium 390 4択 今=[4, 'true', 'ご経験と年収をうかがい、業界の相場で見た今の立ち位置と、次に狙える選択肢を一緒に整理します。'] 保存=[4, 'true', 'ご経験と年収をうかがい、業界の相場で見た今の立ち位置と、次に狙える選択肢を一緒に整理します。']
 OK 機能 chromium 390 計測 今=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth'] 保存=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth']
 OK 機能 chromium 390 エラー 今=[] 保存=[]
-OK 見た目 chromium 390 高さ 32947/32918 はみ出し 0 比較 1628 消えた [] 違い 2
-      ('H2|mz1|結論：「顧客の成果」に責任を持つ仕事。入り口は3職種でいちばん狭い#1', [26, 2612, 338, 100], [26, 2612, 338, 71], [])
-      ('SPAN||結論：「顧客の成果」に責任を持つ仕事。入り口は3職種でいちばん狭い#1', [26, 2612, 338, 88], [26, 2612, 338, 59], [])
-OK ちらつき chromium 1280  保存方式=1 コマ=358 検知=1 変化=[]
-OK ちらつき chromium 1280 書体遅れ 保存方式=1 コマ=539 検知=1 変化=[]
+OK 見た目 chromium 390 高さ 32947/32947 はみ出し 0 比較 1628 消えた [] 違い 0
+OK ちらつき chromium 1280  保存方式=1 コマ=359 検知=1 変化=[]
+OK ちらつき chromium 1280 書体遅れ 保存方式=1 コマ=538 検知=1 変化=[]
 OK 機能 chromium 1280 いいね 今=[True, ['up'], True] 保存=[True, ['up'], True]
+OK 機能 chromium 1280 言語 今=ja 保存=ja
 OK 機能 chromium 1280 シェア 今=[2, 12] 保存=[2, 12]
 OK 機能 chromium 1280 メニュー 今=5 保存=5
 OK 機能 chromium 1280 目次 今=23 保存=23
@@ -69,13 +69,14 @@ OK 機能 chromium 1280 計測 今=['magazine_like', 'magazine_mid_choice', 'mag
 OK 機能 chromium 1280 エラー 今=[] 保存=[]
 OK 見た目 chromium 1280 高さ 21121/21121 はみ出し 0 比較 1628 消えた [] 違い 1
       ('DIV||売上・ARR（年間の継続収益）への責任#1', [129, 4600, 126, 41], [129, 4600, 135, 41], [])
-OK 速さ 390 今 3392ms 保存 1414ms（上限 2500ms）
-OK 速さ 1280 今 2032ms 保存 1071ms（上限 2000ms）
-OK ちらつき webkit 390  保存方式=1 コマ=267 検知=1 変化=[]
-OK ちらつき webkit 390 書体遅れ 保存方式=1 コマ=502 検知=1 変化=[]
+OK 速さ 390 今 2454ms 保存 1078ms（上限 2500ms）
+OK 速さ 1280 今 1613ms 保存 826ms（上限 2000ms）
+OK ちらつき webkit 390  保存方式=1 コマ=293 検知=1 変化=[]
+OK ちらつき webkit 390 書体遅れ 保存方式=1 コマ=522 検知=1 変化=[]
 OK メニューの＋ webkit 390 今 [True, False, True, False, True, False, True, False]
 OK メニューの＋ webkit 390 保存 [True, False, True, False, True, False, True, False]
 OK 機能 webkit 390 いいね 今=[True, ['up'], True] 保存=[True, ['up'], True]
+OK 機能 webkit 390 言語 今=ja 保存=ja
 OK 機能 webkit 390 シェア 今=[2, 12] 保存=[2, 12]
 OK 機能 webkit 390 メニュー 今=5 保存=5
 OK 機能 webkit 390 メニューの＋ 今=[True, False, True, False, True, False, True, False] 保存=[True, False, True, False, True, False, True, False]
@@ -89,9 +90,10 @@ OK 機能 webkit 390 エラー 今=[] 保存=[]
 OK 見た目 webkit 390 高さ 32923/32923 はみ出し 0 比較 1628 消えた [] 違い 2
       ('P||2026年11月、ホワイトグラッシーズが紹介できるSaaS企業の求人を編集部が集計#1', [26, 2971, 263, 35], [26, 2971, 267, 35], [])
       ('P||カスタマーサクセスの転職に強い、SaaSの転職エージェントを見る#1', [79, 30921, 233, 52], [77, 30921, 236, 52], [])
-OK ちらつき webkit 1280  保存方式=1 コマ=321 検知=1 変化=[]
-OK ちらつき webkit 1280 書体遅れ 保存方式=1 コマ=507 検知=1 変化=[]
+OK ちらつき webkit 1280  保存方式=1 コマ=332 検知=1 変化=[]
+OK ちらつき webkit 1280 書体遅れ 保存方式=1 コマ=514 検知=1 変化=[]
 OK 機能 webkit 1280 いいね 今=[True, ['up'], True] 保存=[True, ['up'], True]
+OK 機能 webkit 1280 言語 今=ja 保存=ja
 OK 機能 webkit 1280 シェア 今=[2, 12] 保存=[2, 12]
 OK 機能 webkit 1280 メニュー 今=5 保存=5
 OK 機能 webkit 1280 目次 今=23 保存=23

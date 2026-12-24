@@ -42,6 +42,7 @@ OK ちらつき chromium 390 書体遅れ 保存方式=1 コマ=539 検知=1 変
 OK メニューの＋ chromium 390 今 [True, False, True, False, True, False, True, False]
 OK メニューの＋ chromium 390 保存 [True, False, True, False, True, False, True, False]
 OK 機能 chromium 390 いいね 今=[True, ['up'], True] 保存=[True, ['up'], True]
+OK 機能 chromium 390 言語 今=ja 保存=ja
 OK 機能 chromium 390 シェア 今=[2, 12] 保存=[2, 12]
 OK 機能 chromium 390 メニュー 今=5 保存=5
 OK 機能 chromium 390 メニューの＋ 今=[True, False, True, False, True, False, True, False] 保存=[True, False, True, False, True, False, True, False]
@@ -52,13 +53,13 @@ OK 機能 chromium 390 自己診断 今=[['1', 13]] 保存=[['1', 13]]
 OK 機能 chromium 390 4択 今=[4, 'true', 'ご経験と年収をうかがい、業界の相場で見た今の立ち位置と、次に狙える選択肢を一緒に整理します。'] 保存=[4, 'true', 'ご経験と年収をうかがい、業界の相場で見た今の立ち位置と、次に狙える選択肢を一緒に整理します。']
 OK 機能 chromium 390 計測 今=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth'] 保存=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth']
 OK 機能 chromium 390 エラー 今=[] 保存=[]
-OK 見た目 chromium 390 高さ 51461/51402 はみ出し 0 比較 1473 消えた [] 違い 3
-      ('H2|mz-tool|あなたに合いそうなマーケティングの職種を、3つの質問で見る#1', [42, 39569, 306, 100], [42, 39569, 306, 71], [])
-      ('DIV||この記事で、キャリアの解像度は上がりましたか？役に立ったら、ハートを押してください（登録・ログインは不要です）', [42, 47193, 306, 321], [42, 47164, 306, 291], [])
-      ('P||この記事で、キャリアの解像度は上がりましたか？#1', [120, 47220, 150, 89], [59, 47191, 272, 59], [])
+OK 見た目 chromium 390 高さ 51461/51432 はみ出し 0 比較 1473 消えた [] 違い 2
+      ('DIV||この記事で、キャリアの解像度は上がりましたか？役に立ったら、ハートを押してください（登録・ログインは不要です）', [42, 47193, 306, 321], [42, 47193, 306, 291], [])
+      ('P||この記事で、キャリアの解像度は上がりましたか？#1', [120, 47220, 150, 89], [59, 47220, 272, 59], [])
 OK ちらつき chromium 1280  保存方式=1 コマ=359 検知=1 変化=[]
 OK ちらつき chromium 1280 書体遅れ 保存方式=1 コマ=538 検知=1 変化=[]
 OK 機能 chromium 1280 いいね 今=[True, ['up'], True] 保存=[True, ['up'], True]
+OK 機能 chromium 1280 言語 今=ja 保存=ja
 OK 機能 chromium 1280 シェア 今=[2, 12] 保存=[2, 12]
 OK 機能 chromium 1280 メニュー 今=5 保存=5
 OK 機能 chromium 1280 目次 今=23 保存=23
@@ -69,13 +70,14 @@ OK 機能 chromium 1280 4択 今=[4, 'true', 'ご経験と年収をうかがい�
 OK 機能 chromium 1280 計測 今=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth'] 保存=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth']
 OK 機能 chromium 1280 エラー 今=[] 保存=[]
 OK 見た目 chromium 1280 高さ 30630/30630 はみ出し 0 比較 1473 消えた [] 違い 0
-OK 速さ 390 今 3402ms 保存 1434ms（上限 2500ms）
-OK 速さ 1280 今 2063ms 保存 978ms（上限 2000ms）
-OK ちらつき webkit 390  保存方式=1 コマ=278 検知=1 変化=[]
-OK ちらつき webkit 390 書体遅れ 保存方式=1 コマ=507 検知=1 変化=[]
+OK 速さ 390 今 3106ms 保存 1290ms（上限 2500ms）
+OK 速さ 1280 今 1716ms 保存 711ms（上限 2000ms）
+OK ちらつき webkit 390  保存方式=1 コマ=284 検知=1 変化=[]
+OK ちらつき webkit 390 書体遅れ 保存方式=1 コマ=509 検知=1 変化=[]
 OK メニューの＋ webkit 390 今 [True, False, True, False, True, False, True, False]
 OK メニューの＋ webkit 390 保存 [True, False, True, False, True, False, True, False]
 OK 機能 webkit 390 いいね 今=[True, ['up'], True] 保存=[True, ['up'], True]
+OK 機能 webkit 390 言語 今=ja 保存=ja
 OK 機能 webkit 390 シェア 今=[2, 12] 保存=[2, 12]
 OK 機能 webkit 390 メニュー 今=5 保存=5
 OK 機能 webkit 390 メニューの＋ 今=[True, False, True, False, True, False, True, False] 保存=[True, False, True, False, True, False, True, False]
@@ -95,6 +97,7 @@ OK 見た目 webkit 390 高さ 51510/51480 はみ出し 0 比較 1473 消えた 
 OK ちらつき webkit 1280  保存方式=1 コマ=329 検知=1 変化=[]
 OK ちらつき webkit 1280 書体遅れ 保存方式=1 コマ=521 検知=1 変化=[]
 OK 機能 webkit 1280 いいね 今=[True, ['up'], True] 保存=[True, ['up'], True]
+OK 機能 webkit 1280 言語 今=ja 保存=ja
 OK 機能 webkit 1280 シェア 今=[2, 12] 保存=[2, 12]
 OK 機能 webkit 1280 メニュー 今=5 保存=5
 OK 機能 webkit 1280 目次 今=23 保存=23

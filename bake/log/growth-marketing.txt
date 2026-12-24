@@ -42,6 +42,7 @@ OK ちらつき chromium 390 書体遅れ 保存方式=1 コマ=540 検知=1 変
 OK メニューの＋ chromium 390 今 [True, False, True, False, True, False, True, False]
 OK メニューの＋ chromium 390 保存 [True, False, True, False, True, False, True, False]
 OK 機能 chromium 390 いいね 今=[True, ['up'], True] 保存=[True, ['up'], True]
+OK 機能 chromium 390 言語 今=ja 保存=ja
 OK 機能 chromium 390 シェア 今=[2, 12] 保存=[2, 12]
 OK 機能 chromium 390 メニュー 今=5 保存=5
 OK 機能 chromium 390 メニューの＋ 今=[True, False, True, False, True, False, True, False] 保存=[True, False, True, False, True, False, True, False]
@@ -52,15 +53,11 @@ OK 機能 chromium 390 自己診断 今=[] 保存=[]
 OK 機能 chromium 390 4択 今=[4, 'true', 'ご経験と年収をうかがい、業界の相場で見た今の立ち位置と、次に狙える選択肢を一緒に整理します。'] 保存=[4, 'true', 'ご経験と年収をうかがい、業界の相場で見た今の立ち位置と、次に狙える選択肢を一緒に整理します。']
 OK 機能 chromium 390 計測 今=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth'] 保存=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth']
 OK 機能 chromium 390 エラー 今=[] 保存=[]
-OK 見た目 chromium 390 高さ 24489/24459 はみ出し 0 比較 1143 消えた [] 違い 5
-      ('DIV||@media(max-width:360px){.mz-persona.mz-pc>p[style*="#D6', [26, 13545, 338, 2768], [26, 13545, 338, 2738], [])
-      ('DIV||ペルソナASaaS企業でプロダクトマーケティングを担う人慎也さん（仮名）｜33歳・SaaS企業でアプリのプロダ', [26, 13545, 338, 1433], [26, 13545, 338, 1402], [])
-      ('DIV||ペルソナASaaS企業でプロダクトマーケティングを担う人慎也さん（仮名）｜33歳・SaaS企業でアプリのプロダ', [27, 13798, 336, 220], [27, 13798, 336, 190], [])
-      ('H3||SaaS企業でプロダクトマーケティングを担う人#1', [45, 13846, 300, 91], [45, 13846, 300, 61], [])
-      ('SPAN||SaaS企業でプロダクトマーケティングを担う人#1', [45, 13846, 300, 91], [45, 13846, 300, 61], [])
+OK 見た目 chromium 390 高さ 24489/24489 はみ出し 0 比較 1143 消えた [] 違い 0
 OK ちらつき chromium 1280  保存方式=1 コマ=359 検知=1 変化=[]
 OK ちらつき chromium 1280 書体遅れ 保存方式=1 コマ=539 検知=1 変化=[]
 OK 機能 chromium 1280 いいね 今=[True, ['up'], True] 保存=[True, ['up'], True]
+OK 機能 chromium 1280 言語 今=ja 保存=ja
 OK 機能 chromium 1280 シェア 今=[2, 12] 保存=[2, 12]
 OK 機能 chromium 1280 メニュー 今=5 保存=5
 OK 機能 chromium 1280 目次 今=23 保存=23
@@ -77,13 +74,14 @@ OK 見た目 chromium 1280 高さ 17129/17129 はみ出し 0 比較 1143 消え�
       ('SPAN||1,000万円#1', [217, 2481, 105, 39], [204, 2481, 92, 32], [('27px', '22.5px'), ('31.05px', '25.875px')])
       ('SMALL||万円#1', [290, 2495, 30, 21], [266, 2490, 30, 21], [])
       ('DIV||CRM・MA（メールやLINE、会員向けの施策）#1', [129, 7627, 152, 41], [129, 7627, 158, 41], [])
-OK 速さ 390 今 2946ms 保存 1550ms（上限 2500ms）
-OK 速さ 1280 今 2077ms 保存 1085ms（上限 2000ms）
-OK ちらつき webkit 390  保存方式=1 コマ=275 検知=1 変化=[]
-OK ちらつき webkit 390 書体遅れ 保存方式=1 コマ=503 検知=1 変化=[]
+OK 速さ 390 今 3308ms 保存 1353ms（上限 2500ms）
+OK 速さ 1280 今 1648ms 保存 799ms（上限 2000ms）
+OK ちらつき webkit 390  保存方式=1 コマ=250 検知=1 変化=[]
+OK ちらつき webkit 390 書体遅れ 保存方式=1 コマ=500 検知=1 変化=[]
 OK メニューの＋ webkit 390 今 [True, False, True, False, True, False, True, False]
 OK メニューの＋ webkit 390 保存 [True, False, True, False, True, False, True, False]
 OK 機能 webkit 390 いいね 今=[True, ['up'], True] 保存=[True, ['up'], True]
+OK 機能 webkit 390 言語 今=ja 保存=ja
 OK 機能 webkit 390 シェア 今=[2, 12] 保存=[2, 12]
 OK 機能 webkit 390 メニュー 今=5 保存=5
 OK 機能 webkit 390 メニューの＋ 今=[True, False, True, False, True, False, True, False] 保存=[True, False, True, False, True, False, True, False]
@@ -96,9 +94,10 @@ OK 機能 webkit 390 計測 今=['magazine_like', 'magazine_mid_choice', 'magazi
 OK 機能 webkit 390 エラー 今=[] 保存=[]
 OK 見た目 webkit 390 高さ 24484/24484 はみ出し 0 比較 1143 消えた [] 違い 1
       ('P||2026年12月、ホワイトグラッシーズが紹介できる求人を編集部が集計#1', [26, 2782, 200, 35], [26, 2782, 210, 35], [])
-OK ちらつき webkit 1280  保存方式=1 コマ=326 検知=1 変化=[]
-OK ちらつき webkit 1280 書体遅れ 保存方式=1 コマ=510 検知=1 変化=[]
+OK ちらつき webkit 1280  保存方式=1 コマ=319 検知=1 変化=[]
+OK ちらつき webkit 1280 書体遅れ 保存方式=1 コマ=499 検知=1 変化=[]
 OK 機能 webkit 1280 いいね 今=[True, ['up'], True] 保存=[True, ['up'], True]
+OK 機能 webkit 1280 言語 今=ja 保存=ja
 OK 機能 webkit 1280 シェア 今=[2, 12] 保存=[2, 12]
 OK 機能 webkit 1280 メニュー 今=5 保存=5
 OK 機能 webkit 1280 目次 今=23 保存=23

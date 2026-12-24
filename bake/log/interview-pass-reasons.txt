@@ -29,7 +29,7 @@ No user sessions are running outdated binaries.
 No VM guests are running outdated hypervisor (qemu) binaries on this host.
 func 63 KB / mz.js 221 KB
 いいね 12
-c-pc 233 KB gz 41 keys 1 hc ['wg-fh0']
+c-pc 234 KB gz 41 keys 1 hc ['wg-fh0']
 w-sp 241 KB gz 42 keys 2 hc ['wg-fh0', 'wgjbr']
 w-pc 241 KB gz 42 keys 1 hc ['wg-fh0', 'wgjbr']
 c-sp 234 KB gz 41 keys 2 hc ['wg-fh0']
@@ -42,6 +42,7 @@ OK ちらつき chromium 390 書体遅れ 保存方式=1 コマ=539 検知=1 変
 OK メニューの＋ chromium 390 今 [True, False, True, False, True, False, True, False]
 OK メニューの＋ chromium 390 保存 [True, False, True, False, True, False, True, False]
 OK 機能 chromium 390 いいね 今=[True, ['up'], True] 保存=[True, ['up'], True]
+OK 機能 chromium 390 言語 今=ja 保存=ja
 OK 機能 chromium 390 シェア 今=[2, 12] 保存=[2, 12]
 OK 機能 chromium 390 メニュー 今=5 保存=5
 OK 機能 chromium 390 メニューの＋ 今=[True, False, True, False, True, False, True, False] 保存=[True, False, True, False, True, False, True, False]
@@ -53,9 +54,10 @@ OK 機能 chromium 390 4択 今=[4, 'true', 'ご経験と年収をうかがい�
 OK 機能 chromium 390 計測 今=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth'] 保存=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth']
 OK 機能 chromium 390 エラー 今=[] 保存=[]
 OK 見た目 chromium 390 高さ 28822/28822 はみ出し 0 比較 1188 消えた [] 違い 0
-OK ちらつき chromium 1280  保存方式=1 コマ=359 検知=1 変化=[]
-OK ちらつき chromium 1280 書体遅れ 保存方式=1 コマ=539 検知=1 変化=[]
+OK ちらつき chromium 1280  保存方式=1 コマ=360 検知=1 変化=[]
+OK ちらつき chromium 1280 書体遅れ 保存方式=1 コマ=540 検知=1 変化=[]
 OK 機能 chromium 1280 いいね 今=[True, ['up'], True] 保存=[True, ['up'], True]
+OK 機能 chromium 1280 言語 今=ja 保存=ja
 OK 機能 chromium 1280 シェア 今=[2, 12] 保存=[2, 12]
 OK 機能 chromium 1280 メニュー 今=5 保存=5
 OK 機能 chromium 1280 目次 今=23 保存=23
@@ -70,13 +72,14 @@ OK 見た目 chromium 1280 高さ 20131/20150 はみ出し 0 比較 1188 消え�
       ('DIV||1位経験が、求める仕事に合っている48.1%#1', [129, 4210, 682, 34], [129, 4210, 682, 53], [])
       ('DIV||1位経験が、求める仕事に合っている#1', [129, 4216, 246, 20], [129, 4216, 138, 41], [])
       ('ASIDE||htmlbodyasidea#mz-salchk{display:block!important;text', [898, 180, 300, 19431], [898, 180, 300, 19450], [])
-OK 速さ 390 今 2983ms 保存 1272ms（上限 2500ms）
-OK 速さ 1280 今 1880ms 保存 936ms（上限 2000ms）
-OK ちらつき webkit 390  保存方式=1 コマ=254 検知=1 変化=[]
-OK ちらつき webkit 390 書体遅れ 保存方式=1 コマ=505 検知=1 変化=[]
+OK 速さ 390 今 2086ms 保存 1158ms（上限 2500ms）
+OK 速さ 1280 今 1528ms 保存 908ms（上限 2000ms）
+OK ちらつき webkit 390  保存方式=1 コマ=291 検知=1 変化=[]
+OK ちらつき webkit 390 書体遅れ 保存方式=1 コマ=509 検知=1 変化=[]
 OK メニューの＋ webkit 390 今 [True, False, True, False, True, False, True, False]
 OK メニューの＋ webkit 390 保存 [True, False, True, False, True, False, True, False]
 OK 機能 webkit 390 いいね 今=[True, ['up'], True] 保存=[True, ['up'], True]
+OK 機能 webkit 390 言語 今=ja 保存=ja
 OK 機能 webkit 390 シェア 今=[2, 12] 保存=[2, 12]
 OK 機能 webkit 390 メニュー 今=5 保存=5
 OK 機能 webkit 390 メニューの＋ 今=[True, False, True, False, True, False, True, False] 保存=[True, False, True, False, True, False, True, False]
@@ -88,9 +91,10 @@ OK 機能 webkit 390 4択 今=[4, 'true', 'ご経験と年収をうかがい、�
 OK 機能 webkit 390 計測 今=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth'] 保存=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth']
 OK 機能 webkit 390 エラー 今=[] 保存=[]
 OK 見た目 webkit 390 高さ 28937/28937 はみ出し 0 比較 1188 消えた [] 違い 0
-OK ちらつき webkit 1280  保存方式=1 コマ=318 検知=1 変化=[]
+OK ちらつき webkit 1280  保存方式=1 コマ=333 検知=1 変化=[]
 OK ちらつき webkit 1280 書体遅れ 保存方式=1 コマ=509 検知=1 変化=[]
 OK 機能 webkit 1280 いいね 今=[True, ['up'], True] 保存=[True, ['up'], True]
+OK 機能 webkit 1280 言語 今=ja 保存=ja
 OK 機能 webkit 1280 シェア 今=[2, 12] 保存=[2, 12]
 OK 機能 webkit 1280 メニュー 今=5 保存=5
 OK 機能 webkit 1280 目次 今=23 保存=23
