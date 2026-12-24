@@ -66,8 +66,16 @@ def run(g,mobile,skip=''):
 # 今までの方式(A)と保存方式(B)の食い違い
 def diff(A,B):
   D=[]
+  # 数字の桁やお礼の表示が消えただけの差は違いに数えない：出てきた文字が同じで長さがほぼ同じなら一致、後ろの文字が消えただけなら変化なしとみなす
+  def nz(v):
+    if v and isinstance(v[1],str) and v[1].startswith('文字:|'):return [v[0],'']+v[2:]
+    return v
+  def near(a,b):
+    if not(a and b and a[0]==b[0] and str(a[1]).startswith('文字:') and str(b[1]).startswith('文字:')):return False
+    (s,m),(u,n)=a[1].rsplit('|',1),b[1].rsplit('|',1);return s==u and abs(int(m)-int(n))<=max(15,int(m)//100)
   for k in {**A,**B}:
-    a,b=A.get(k),B.get(k)
+    a,b=nz(A.get(k)),nz(B.get(k))
+    if near(a,b):continue
     if a and b and {a[0],b[0]}<={'消えた','見えない'}:continue
     if (a or b)[0] in('消えた','見えない') and not(a and b):continue
     if k.startswith('A|') and not k.startswith('A||') and not(a and b):continue
