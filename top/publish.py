@@ -1,11 +1,13 @@
 # 検査の結果を反映する。合格なら差し替え、不合格なら今までの方式（lite-top.js の版を空にする）
 import os,sys,json,glob,shutil,re
 H=os.path.dirname(os.path.abspath(__file__));R=os.path.dirname(H);ok=sys.argv[1]=='true';s=open(H+'/src/sig').read().strip()
-os.makedirs(H+'/log',exist_ok=True)
+shutil.rmtree(H+'/log',ignore_errors=True);os.makedirs(H+'/log',exist_ok=True)
 L=glob.glob(H+'/logs/*/result.txt')
 for f in L:shutil.copy(f,H+'/log/'+os.path.basename(os.path.dirname(f))+'.txt')
 P=H+'/state.json';M=json.load(open(P)) if os.path.exists(P) else {}
 ng=[f for f in L if re.search(r'^NG ',open(f).read(),re.M)]
+# ちらつきが1件でも見つかった環境があれば、ほかのMacでの測り直しに合格していても公開しない（2026-12-24）
+if any(re.search(r'^NG ちらつき.*変化=\[\[',open(f).read(),re.M) for f in L):ok=False
 # 検査している間に top/head.js が直されていたら、古い版で上書きしない（2026-12-24）
 if ok:
   d=open(H+'/dist/lite-top.js').read();old=[x for x in re.split(r'__[A-Z]+__',open(H+'/head.js').read()) if x.strip() not in d]

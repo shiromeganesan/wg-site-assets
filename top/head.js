@@ -12,6 +12,8 @@ var l2=null,p2,n2;var mo=new MutationObserver(function(r){for(var i=0;i<r.length
 /* テーマCSS（7.3MB）を、一覧で使う指定だけの版に */
 var l=D.querySelector('link[rel="stylesheet"][href*="template_files/css/style.css"]'),s=null;
 if(l){s=D.createElement('style');s.id='wg-themelite';s.textContent=__CSS__;l.parentNode.insertBefore(s,l.nextSibling);l.disabled=true}
+/* メニューのアイコンは、使う4字だけの書体を theme.css に入れてあり、外の書体（FontAwesome）を待たずに出る。遅れて届くと幅が変わるため（2026-12-24） */
+function fa(){return Promise.all([].slice.call(Array.from(D.fonts||[])).filter(function(f){return /FontAwesome/.test(f.family)&&/f0c9/i.test(f.unicodeRange)}).map(function(f){return f.load()['catch'](function(){})}))}
 /* 明朝は、一覧で使う字だけの書体を先に読む */
 var F='"Shippori Mincho B1"',ff=D.createElement('style');ff.id='wg-lf';ff.textContent=[500,700].map(function(w){var u=BASE+'b/top-'+w+'.woff2?'+v,q=D.createElement('link');q.rel='preload';q.as='font';q.type='font/woff2';q.crossOrigin='';q.href=u;D.head.appendChild(q);return '@font-face{font-family:'+F+';font-weight:'+w+';font-display:block;src:url('+u+') format("woff2")}'}).join('');D.head.appendChild(ff);
 D.write('<script src="'+BASE+'b/top-'+V+'.js?'+v+'"><\/script>');
@@ -26,7 +28,7 @@ D.addEventListener('DOMContentLoaded',function(){
   /* 最初の画面に入る画像がそろってから出す（あとから現れるのを防ぐ） */
   var im=[].filter.call(D.images,function(i){if(i.closest('#mz-bar'))return false;var r=i.getBoundingClientRect();return i.src&&r.width>0&&r.top<innerHeight&&r.bottom>=0&&getComputedStyle(i).display!=='none'}).map(function(i){return i.complete?0:new Promise(function(r){i.addEventListener('load',r);i.addEventListener('error',r)})});
   var ip=Promise.race([Promise.all(im),new Promise(function(r){setTimeout(r,1200)})]);
-  Promise.all([500,700].map(function(w){return D.fonts.load(w+' 20px '+F,'\u3042')}).concat(ip)).then(show,function(){ff.remove();show()});setTimeout(function(){if(!ok){ff.remove();show()}},2500)}
+  Promise.all([500,700].map(function(w){return D.fonts.load(w+' 20px '+F,'\u3042')}).concat(ip,fa())).then(show,function(){ff.remove();show()});setTimeout(function(){if(!ok){ff.remove();show()}},2500)}
  if(!B||W.__h()!==B.h){/* 一覧が保存後に直されている：今までの方式で表示 */
   W.__wgLiteTop=0;H.removeAttribute('data-wgls');if(l){l.disabled=false;s.remove()}if(l2)p2.insertBefore(l2,n2&&n2.parentNode===p2?n2:null);run(/./);return}
  /* 整形で足されたCSSは、元の名前と順番のまま戻す（共通処理が同じものを後ろに足し直さないように） */B.css.forEach(function(x){if(x[0]&&D.getElementById(x[0]))return;var c=D.createElement('style');if(x[0])c.id=x[0];else c.setAttribute('data-wglc','');c.textContent=x[1];D.head.appendChild(c)});B.hc.forEach(function(x){H.classList.add(x)});

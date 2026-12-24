@@ -104,6 +104,7 @@ def serve(c,slow=False):
     if slow and 'woff2' in f:time.sleep(1.2)
     r.fulfill(path=f,headers={'access-control-allow-origin':'*','content-type':'font/woff2' if 'woff2' in f else JS})
   c.route(lambda x:'wg-site-assets/b/top-' in x,h)
+  if slow:c._fa=[];c.route(lambda x:'fontawesome-webfont' in x,lambda r:c._fa.append(r))  # アイコンの書体は、画面が出たあとに届かせる（film）
 def ctx(b,w,L,slow=False,init=None,sd=True):
   c=b.new_context(viewport={'width':w,'height':850},is_mobile=w<600,has_touch=w<600)
   if init:c.add_init_script(init)
@@ -134,7 +135,8 @@ def still(g,js):
   return h
 def film(b,e,w,slow,sd):
   for q in range(3):  # 見張り自体が動いていなかった回（わざと変えた分も検知できない）だけ測り直す。変化が1件でもあれば測り直さず不合格
-    c=ctx(b,w,1,slow,F,sd);g=c.new_page();er=[];g.on('pageerror',lambda x:er.append(str(x)[:80]));go(g,wait_until='domcontentloaded');g.wait_for_timeout(9000 if slow else 7000)
+    c=ctx(b,w,1,slow,F,sd);g=c.new_page();er=[];g.on('pageerror',lambda x:er.append(str(x)[:80]));go(g,wait_until='domcontentloaded');g.wait_for_timeout(4500 if slow else 7000)
+    if slow:[r.continue_() for r in c._fa];g.wait_for_timeout(4500)
     n,f,l=g.evaluate('__n'),g.evaluate('__f'),g.evaluate('window.__wgLiteTop||0');g.evaluate("document.querySelector('h1').style.setProperty('letter-spacing','2px','important')");g.wait_for_timeout(700);d=g.evaluate('__f.length')-len(f);c.close()
     if f or er or l!=1 or (n>30 and d>0):break
   # 件数が保存後に増えた分は、数字だけがその場で変わる（位置は動かない）。それ以外の変化は不合格

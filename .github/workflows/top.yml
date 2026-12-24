@@ -97,7 +97,7 @@ jobs:
           cd top; python3 top.py verify ${{ matrix.a.e }} $S 2>&1 | tee result.txt
       - if: always()
         uses: actions/upload-artifact@v4
-        with: { name: 'log-${{ runner.os }}-${{ matrix.a.e }}', path: top/result.txt, overwrite: true }
+        with: { name: 'log-${{ runner.os }}-${{ runner.arch }}-${{ matrix.a.e }}', path: top/result.txt, overwrite: true }
   vmac:
     needs: [fetch, compile]
     if: ${{ !cancelled() && needs.compile.result == 'success' }}
