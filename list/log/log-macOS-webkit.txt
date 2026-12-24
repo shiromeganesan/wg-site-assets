@@ -1,6 +1,6 @@
-OK ちらつき webkit 390   保存方式=1 コマ=150 検知=1 変化=[] エラー=[]
-OK ちらつき webkit 390 書体遅れ  保存方式=1 コマ=240 検知=1 変化=[] エラー=[]
-OK ちらつき webkit 390  初めての人 保存方式=1 コマ=175 検知=1 変化=[] エラー=[]
+OK ちらつき webkit 390   保存方式=1 コマ=170 検知=1 変化=[] エラー=[]
+OK ちらつき webkit 390 書体遅れ  保存方式=1 コマ=206 検知=1 変化=[] エラー=[]
+OK ちらつき webkit 390  初めての人 保存方式=1 コマ=173 検知=1 変化=[] エラー=[]
 OK メニューの＋ webkit 390 今 [True, False, True, False, True, False, True, False]
 OK メニューの＋ webkit 390 保存 [True, False, True, False, True, False, True, False]
 OK 機能 webkit 390 言語 今=ja 保存=ja
@@ -14,6 +14,7 @@ OK 機能 webkit 390 構造化データ 今=3699 保存=3699
 OK 機能 webkit 390 リンク全部 今=139 406719727 保存=139 406719727
 OK 機能 webkit 390 計測 今=['magazine_like', 'magazine_more', 'magazine_tag_filter', 'magazine_unlike', 'magazine_zukan_open'] 保存=['magazine_like', 'magazine_more', 'magazine_tag_filter', 'magazine_unlike', 'magazine_zukan_open']
 OK 機能 webkit 390 戻ったときの位置 今=44 保存=44
+OK 押せるか webkit 390 部品 209 押した 17 変化あり 16 かぶり [] 違い [] エラー []
 OK 見た目 webkit 390 開いた直後 高さ 7562/7562 はみ出し 0 比較 943 違い 0 消えた [] 結果 / 位置 0/0 エラー []
 OK 見た目 webkit 390 もっと見る 高さ 9144/9144 はみ出し 0 比較 943 違い 0 消えた [] 結果 True/True 位置 0/0 エラー []
 OK 見た目 webkit 390 メニュー 高さ 7562/7562 はみ出し 0 比較 943 違い 0 消えた [] 結果 5/5 位置 0/0 エラー []
@@ -24,9 +25,9 @@ OK 見た目 webkit 390 テーマ4 高さ 6179/6179 はみ出し 0 比較 943 �
 OK 見た目 webkit 390 #all 高さ 7233/7233 はみ出し 0 比較 944 違い 0 消えた [] 結果 / 位置 199/199 エラー []
 OK 見た目 webkit 390 #career 高さ 7237/7237 はみ出し 0 比較 942 違い 0 消えた [] 結果 / 位置 199/199 エラー []
 OK 見た目 webkit 390 #job-mkt 高さ 7470/7470 はみ出し 0 比較 942 違い 0 消えた [] 結果 / 位置 199/199 エラー []
-OK ちらつき webkit 1280   保存方式=1 コマ=153 検知=1 変化=[] エラー=[]
-OK ちらつき webkit 1280 書体遅れ  保存方式=1 コマ=234 検知=1 変化=[] エラー=[]
-OK ちらつき webkit 1280  初めての人 保存方式=1 コマ=180 検知=1 変化=[] エラー=[]
+OK ちらつき webkit 1280   保存方式=1 コマ=166 検知=1 変化=[] エラー=[]
+OK ちらつき webkit 1280 書体遅れ  保存方式=1 コマ=231 検知=1 変化=[] エラー=[]
+OK ちらつき webkit 1280  初めての人 保存方式=1 コマ=168 検知=1 変化=[] エラー=[]
 OK 機能 webkit 1280 言語 今=ja 保存=ja
 OK 機能 webkit 1280 下に進んだときのヘッダーの高さ 今=70 保存=70
 OK 機能 webkit 1280 いいね前 今=[40, False, '4', 'false'] 保存=[40, False, '4', 'false']
@@ -38,6 +39,7 @@ OK 機能 webkit 1280 構造化データ 今=3699 保存=3699
 OK 機能 webkit 1280 リンク全部 今=139 406719727 保存=139 406719727
 OK 機能 webkit 1280 計測 今=['magazine_like', 'magazine_more', 'magazine_tag_filter', 'magazine_unlike', 'magazine_zukan_open', 'pr_impression'] 保存=['magazine_like', 'magazine_more', 'magazine_tag_filter', 'magazine_unlike', 'magazine_zukan_open', 'pr_impression']
 OK 機能 webkit 1280 戻ったときの位置 今=45 保存=45
+OK 押せるか webkit 1280 部品 209 押した 25 変化あり 24 かぶり [] 違い [] エラー []
 OK 見た目 webkit 1280 開いた直後 高さ 4763/4763 はみ出し 0 比較 942 違い 0 消えた [] 結果 / 位置 0/0 エラー []
 OK 見た目 webkit 1280 もっと見る 高さ 6395/6395 はみ出し 0 比較 942 違い 0 消えた [] 結果 True/True 位置 0/0 エラー []
 OK 見た目 webkit 1280 メニュー 高さ 4763/4763 はみ出し 0 比較 942 違い 0 消えた [] 結果 5/5 位置 0/0 エラー []
