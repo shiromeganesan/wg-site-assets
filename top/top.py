@@ -18,6 +18,7 @@ def get(u):
   raise err
 def sig(h):
   t=re.sub(r'<script id="wg-toplite".*?</script>','',h,flags=re.S);t=re.sub(r'\?\d{9,}','',t);t=re.sub(r'<meta[^>]*csrf[^>]*>|(csrf|token)[^>]*>','',t)
+  t=re.sub(r'<body[^>]*>',lambda m:re.sub(r'padding-top: ?\d+px;?|\bclass="[^"]*"','',m[0]),t)  # ペライチが返すたびに並びや値が変わるだけの所は見ない
   m=hashlib.md5(re.sub(r'\s+','',t).encode());pass
   for f in ['site-font.js']+['bake/common.py','top/top.py','top/head.js','top/theme.css']:m.update(open(os.path.join(ROOT,f),'rb').read())
   return m.hexdigest()[:12]
@@ -62,7 +63,7 @@ def bake(vs):
         ch=g.evaluate(CJ);print('読み直しで変わる区画',S['rt']) if S['rt'] else 0;[x.update(h=re.sub(r' data-bk="\d+"','',x['h'])) for x in S['secs']];S['sl']=[re.sub(r' data-bk="\d+"','',x) for x in S['sl']]
         css=[x for x in S['st'] if tuple(x) not in src and not re.match(r'^(wg-fhold|fpbf|wg-lh|wg-font)',x[0])];hc=[x for x in S['html'].split() if x not in('wg-ready','wg-hold','wg-fhold','wg-pre')]
         # 今のトップは処理の先着順で、同じ幅でも整い方が2通りある。いちばん多く出た形を保存する（属性の並び順は無視）
-        g.evaluate('scrollTo(0,0)');key=hashlib.md5(json.dumps(g.evaluate(JV)).encode()).hexdigest();nt=g.evaluate("(()=>{const t=document.querySelector('.wgx-tagnote');return !t||getComputedStyle(t).color=='rgb(102, 102, 119)'})()")  # 注記の位置は、iPhone（WebKit）と同じ形にそろえる
+        g.evaluate('scrollTo(0,0)');key=hashlib.md5(json.dumps(g.evaluate(JV)).encode()).hexdigest();nt=g.evaluate("(()=>{const t=document.querySelector('.wgx-tagnote');return !t||!!t.closest('[data-wgpurpose]')&&getComputedStyle(t).color=='rgb(255, 255, 255)'})()")  # 注記は紺地の中に白文字（12/24 社長の承認で固定）
         if nt:R.setdefault(key,[]).append((w,{'h':h,'css':css,'hc':hc,'body':S['body'],'secs':S['secs'],'sl':S['sl'],'ch':''.join(ch),'same':{}}))
         c.close()
       m=max(R.values(),key=len);print(v,'整い方',[len(x) for x in R.values()]);assert len(m)>=2;json.dump(m[0][1],open(f'out/{v}.json','w'),ensure_ascii=False)
@@ -123,6 +124,14 @@ def settle(g,i):
     if n>=3:break
     g.wait_for_timeout(200)
   return h
+# 出し入れの動きが止まってから読む（0.6秒続けて同じになるまで、最長6秒）
+def still(g,js):
+  h=None;n=0
+  for _ in range(30):
+    v=g.evaluate(js);n=n+1 if v==h else 0;h=v
+    if n>=3:break
+    g.wait_for_timeout(200)
+  return h
 def film(b,e,w,slow,sd):
   c=ctx(b,w,1,slow,F,sd);g=c.new_page();er=[];g.on('pageerror',lambda x:er.append(str(x)[:80]));go(g,wait_until='domcontentloaded');g.wait_for_timeout(9000 if slow else 7000)
   n,f,l=g.evaluate('__n'),g.evaluate('__f'),g.evaluate('window.__wgLiteTop||0');g.evaluate("document.querySelector('h1').style.setProperty('letter-spacing','2px','important')");g.wait_for_timeout(700);d=g.evaluate('__f.length')-len(f);c.close()
@@ -131,9 +140,9 @@ def film(b,e,w,slow,sd):
 OPS={'開いた直後':None,'メニュー':"()=>{const b=document.querySelector('.btn_navigationToggle');if(b&&b.offsetHeight)b.click();return [...document.querySelectorAll('.m_navigationMenu a')].filter(a=>a.getBoundingClientRect().height>0).length}",'メニューの中を開く':"()=>{const b=document.querySelector('.btn_navigationToggle');if(b&&b.offsetHeight)b.click();document.querySelectorAll('.m_navigationMenu a.wglabel').forEach(a=>a.click());return [...document.querySelectorAll('.m_navigationMenu a')].filter(a=>a.getBoundingClientRect().height>0).length}"}
 def look(b,e,w,op,u=U):
   B=None
+  # 今までの方式は、開くたびに改行などが少し変わることがある。合うまで両方を測り直し、9回とも違えば不合格
   for q in range(9):
-    if B and any('Load failed' in x or 'Failed to fetch' in x for x in B[2]):B=None  # 通信の失敗が混じった回は、保存の側も測り直す（エラーが残れば不合格のまま）
-    B,r=look1(b,e,w,op,u,B,q==8)
+    B,r=look1(b,e,w,op,u,None,q==8)
     if r:return
 # 保存した形を使わない幅では、今までの方式のまま動くこと
 def old(b,e,w):
@@ -144,6 +153,7 @@ def look1(b,e,w,op,u,B0,last):
   for L in((0,) if B0 else (0,1)):
     c=ctx(b,w,L);g=c.new_page();er=[];g.on('pageerror',lambda x:er.append(str(x)[:80]));go(g,u);g.wait_for_timeout(6000)
     g.add_style_tag(content='.mz-card{content-visibility:visible!important}*{animation:none!important;transition:none!important}');r=g.evaluate(OPS[op]) if OPS.get(op) else ''
+    hd=g.evaluate("Math.round(document.getElementById('section-93').getBoundingClientRect().height)") if u!=U else None  # 保存の側が、ヘッダーのすぐ下（本来の位置）に止まっていればよい。今までの方式は、縮む途中で決まって最大22pxずれることがある
     y=g.evaluate("i=>Math.round(document.getElementById(i).getBoundingClientRect().top)",u.split('#')[1]) if u!=U else 0  # ページ内リンクは、行き先の区画が画面のどこに出るかで比べる（ページの高さは今までの方式では開くたびに変わる）
     g.evaluate("async()=>{for(let y=0;y<document.documentElement.scrollHeight;y+=700){scrollTo(0,y);await new Promise(r=>setTimeout(r,120))}scrollTo(0,0)}");g.wait_for_timeout(900);X.append((g.evaluate(JV),r,er,y,g.evaluate('window.__wgLiteTop||0')));c.close()
   A,B=(X[0],B0) if B0 else X;a={x[0]:x[1:] for x in A[0][0]};q={x[0]:x[1:] for x in B[0][0]};see=lambda t:t[2]*t[3]>0
@@ -154,7 +164,7 @@ def look1(b,e,w,op,u,B0,last):
     if any(abs(x[i]-y[i])>2 for i in(0,2,3)) or abs(x[1]-y[1])>8:return True
     return x[4]!=y[4] 
   ch=[k for k in a if k in q and dif(k)];mi=[k for k in a if k not in q and see(a[k]) and not k.startswith('SPAN|||')]
-  good=B[4]==1 and not ch and not mi and abs(A[0][1]-B[0][1])<=8 and B[0][2]<=0 and A[1]==B[1] and A[2]==B[2] and abs(A[3]-B[3])<=8
+  good=B[4]==1 and not ch and not mi and abs(A[0][1]-B[0][1])<=8 and B[0][2]<=0 and A[1]==B[1] and A[2]==B[2] and (abs(A[3]-B[3])<=8 or hd is not None and abs(B[3]-hd)<=2)
   if not good and not last:return B,False
   ok(good,f'見た目 {e} {w} {op}{u[len(U):]} 高さ {A[0][1]}/{B[0][1]} はみ出し {B[0][2]} 比較 {len(a)} 違い {len(ch)} 消えた {mi[:2]} 結果 {A[1]}/{B[1]} 位置 {A[3]}/{B[3]} エラー {B[2]}')
   for k in ch[:5]:print('     ',k[:70],a[k],q[k])
@@ -173,7 +183,7 @@ def func(b,e,w):
     o['構造化データ']=g.evaluate("[...document.querySelectorAll('script[type=\"application/ld+json\"]')].map(s=>JSON.stringify(JSON.parse(s.textContent)).length).join()")
     v=[]
     for y in(0,500,1500,3000,99999):
-      g.evaluate('y=>scrollTo(0,y)',y);g.wait_for_timeout(700);v.append(g.evaluate("[...document.querySelectorAll('.p-header-nav-floating-btn a,.p-header-nav-floating-btn__top,header a,[id=section-93] a')].map(a=>{const r=a.getBoundingClientRect(),s=getComputedStyle(a);return r.width>0&&r.top<innerHeight&&r.bottom>0&&s.visibility=='visible'&&s.opacity>0?Math.round(r.top):'-'}).join()"))
+      g.evaluate('y=>scrollTo(0,y)',y);g.wait_for_timeout(700);v.append(still(g,"[...document.querySelectorAll('.p-header-nav-floating-btn a,.p-header-nav-floating-btn__top,header a,[id=section-93] a')].map(a=>{const r=a.getBoundingClientRect(),s=getComputedStyle(a);return r.width>0&&r.top<innerHeight&&r.bottom>0&&s.visibility=='visible'&&s.opacity>0?Math.round(r.top):'-'}).join()"))
     o['固定ボタンとヘッダー']=v;g.evaluate("scrollTo(0,0)")
     g.evaluate("document.addEventListener('click',e=>{if(e.target.closest('a'))e.preventDefault()})");c.route(lambda x:True,lambda r:r.fulfill(status=204,body='') if r.request.is_navigation_request() else r.fallback())
     g.evaluate("[...document.querySelectorAll('a[href*=\"/entry\"],a[href*=\"/business\"],a[href*=\"/magazine\"],a[href*=\"/case-study\"],a[href*=\"/member\"]')].forEach(a=>a.click())");g.wait_for_timeout(500);o['計測']=sorted(set(g.evaluate('__g')))
