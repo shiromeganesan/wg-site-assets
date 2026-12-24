@@ -40,6 +40,7 @@ def sfont(g,H):
   g.evaluate("u=>new Promise(r=>{const s=document.createElement('script');s.src=u;s.onload=s.onerror=r;document.head.appendChild(s)})",src);g.wait_for_timeout(3500)
   return g.evaluate("()=>{const o={};document.querySelectorAll('[data-bk]').forEach(e=>{const a={};['data-wgfs','data-wgfsg','data-wg15','data-wg15g'].forEach(k=>{if(e.hasAttribute(k))a[k]=e.getAttribute(k)});if(Object.keys(a).length)o[e.getAttribute('data-bk')]=[a,(a['data-wgfs']||a['data-wg15'])?[e.style.getPropertyValue('font-size'),e.style.getPropertyPriority('font-size')]:null]});return o}")
 
+LK="document.querySelectorAll('[id^=section-] a[href]').length"
 def bake(vs):
   from playwright.sync_api import sync_playwright
   H=page();t=H;os.makedirs('out',exist_ok=True)
@@ -49,14 +50,23 @@ def bake(vs):
     h=g.evaluate("()=>{const s8=document.getElementById('section-8');"+HASH_BODY+"}");src=set(map(tuple,g.evaluate("[...document.querySelectorAll('style')].map(x=>[x.id,x.textContent])")));b.close()
     for v in vs:
       n,k=v.split('-');b=getattr(p,'chromium' if n=='c' else 'webkit').launch();ref=None
+      need=0  # ならし運転を兼ねて3回開き、メニューなどの項目が全部そろったときのリンクの数を数える。足りない回は保存しない（2026-12-25、メニューの3項目が入る前に写して不合格になったため）
+      for _ in range(3):
+        c=b.new_context(viewport={'width':390 if k=='sp' else 1280,'height':850});off(c);pin(c);g=c.new_page();g.route(lambda x:x==U,lambda r:r.fulfill(body=t,content_type='text/html; charset=utf-8'))
+        try:g.goto(U,timeout=60000);g.wait_for_timeout(6000);need=max(need,g.evaluate(LK))
+        except Exception:pass
+        c.close()
       for w in((390,320,360,375,430,560) if k=='sp' else (1280,1180,1440)):
-        for q in range(3):
+        for q in range(6):
           c=b.new_context(viewport={'width':w,'height':850},is_mobile=w<600,has_touch=w<600);off(c);pin(c)
           g=c.new_page();g.route(lambda x:x==U,lambda r:r.fulfill(body=t,content_type='text/html; charset=utf-8'))
-          try:g.goto(U,timeout=60000);g.wait_for_timeout(5000);break
+          try:
+            g.goto(U,timeout=60000);g.wait_for_timeout(5000);m=g.evaluate(LK)
+            if m<need:raise Exception(f'項目がそろっていない {m}/{need}')
+            break
           except Exception as e:
-            c.close()
-            if q==2:raise
+            print(v,w,q,str(e)[:80],flush=True);c.close()
+            if q==5:raise
         g.evaluate('()=>{let i=0;document.querySelectorAll("[id^=section-] *").forEach(e=>e.setAttribute("data-bk",i++))}');S=g.evaluate(J)
         s8=re.sub(r' data-bk="\d+"','',S['secs']['section-8']['h'])
         if ref is None:
