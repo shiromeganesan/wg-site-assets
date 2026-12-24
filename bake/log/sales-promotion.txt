@@ -17,6 +17,7 @@ No VM guests are running outdated hypervisor (qemu) binaries on this host.
 Running kernel seems to be up-to-date.
 
 Restarting services...
+ systemctl restart packagekit.service
 
 Service restarts being deferred:
  systemctl restart hosted-compute-agent.service
@@ -35,12 +36,15 @@ c-sp 224 KB gz 41 keys 4 hc ['wg-fh0']
 明朝の文字数 218
 500 55 KB
 700 56 KB
-lite.js 139 KB
+lite.js 140 KB
 OK ちらつき chromium 390  保存方式=1 コマ=359 検知=1 変化=[]
-OK ちらつき chromium 390 書体遅れ 保存方式=1 コマ=539 検知=1 変化=[]
+OK ちらつき chromium 390 書体遅れ 保存方式=1 コマ=540 検知=1 変化=[]
+OK メニューの＋ chromium 390 今 [True, False, True, False, True, False, True, False]
+OK メニューの＋ chromium 390 保存 [True, False, True, False, True, False, True, False]
 OK 機能 chromium 390 いいね 今=[True, ['up'], True] 保存=[True, ['up'], True]
 OK 機能 chromium 390 シェア 今=[2, 12] 保存=[2, 12]
 OK 機能 chromium 390 メニュー 今=5 保存=5
+OK 機能 chromium 390 メニューの＋ 今=[True, False, True, False, True, False, True, False] 保存=[True, False, True, False, True, False, True, False]
 OK 機能 chromium 390 目次 今=11 保存=11
 OK 機能 chromium 390 上部の帯 今=[True, True] 保存=[True, True]
 OK 機能 chromium 390 下に進んだときの帯とヘッダーの高さ 今=[True, 67] 保存=[True, 67]
@@ -68,13 +72,16 @@ OK 見た目 chromium 1280 高さ 17950/17950 はみ出し 0 比較 1221 消え�
       ('SMALL||万#1', [179, 2644, 15, 21], [174, 2641, 15, 21], [])
       ('SPAN||740万円#1', [225, 2626, 85, 44], [217, 2627, 80, 39], [('30px', '27px'), ('34.5px', '31.05px')])
       ('SPAN||740万円#2', [225, 2626, 85, 44], [217, 2627, 80, 39], [('30px', '27px'), ('34.5px', '31.05px')])
-OK 速さ 390 今 2778ms 保存 1440ms（上限 2500ms）
-OK 速さ 1280 今 1992ms 保存 941ms（上限 2000ms）
-OK ちらつき webkit 390  保存方式=1 コマ=276 検知=1 変化=[]
-OK ちらつき webkit 390 書体遅れ 保存方式=1 コマ=509 検知=1 変化=[]
+OK 速さ 390 今 2510ms 保存 1345ms（上限 2500ms）
+OK 速さ 1280 今 1908ms 保存 1084ms（上限 2000ms）
+OK ちらつき webkit 390  保存方式=1 コマ=284 検知=1 変化=[]
+OK ちらつき webkit 390 書体遅れ 保存方式=1 コマ=520 検知=1 変化=[]
+OK メニューの＋ webkit 390 今 [True, False, True, False, True, False, True, False]
+OK メニューの＋ webkit 390 保存 [True, False, True, False, True, False, True, False]
 OK 機能 webkit 390 いいね 今=[True, ['up'], True] 保存=[True, ['up'], True]
 OK 機能 webkit 390 シェア 今=[2, 12] 保存=[2, 12]
 OK 機能 webkit 390 メニュー 今=5 保存=5
+OK 機能 webkit 390 メニューの＋ 今=[True, False, True, False, True, False, True, False] 保存=[True, False, True, False, True, False, True, False]
 OK 機能 webkit 390 目次 今=11 保存=11
 OK 機能 webkit 390 上部の帯 今=[True, True] 保存=[True, True]
 OK 機能 webkit 390 下に進んだときの帯とヘッダーの高さ 今=[True, 67] 保存=[True, 67]
@@ -84,8 +91,8 @@ OK 機能 webkit 390 計測 今=['magazine_like', 'magazine_mid_choice', 'magazi
 OK 機能 webkit 390 エラー 今=[] 保存=[]
 OK 見た目 webkit 390 高さ 26488/26488 はみ出し 0 比較 1221 消えた [] 違い 1
       ('P||2026年12月、ホワイトグラッシーズが紹介できる求人を編集部が集計#1', [26, 2963, 200, 35], [26, 2963, 210, 35], [])
-OK ちらつき webkit 1280  保存方式=1 コマ=332 検知=1 変化=[]
-OK ちらつき webkit 1280 書体遅れ 保存方式=1 コマ=510 検知=1 変化=[]
+OK ちらつき webkit 1280  保存方式=1 コマ=326 検知=1 変化=[]
+OK ちらつき webkit 1280 書体遅れ 保存方式=1 コマ=513 検知=1 変化=[]
 OK 機能 webkit 1280 いいね 今=[True, ['up'], True] 保存=[True, ['up'], True]
 OK 機能 webkit 1280 シェア 今=[2, 12] 保存=[2, 12]
 OK 機能 webkit 1280 メニュー 今=5 保存=5

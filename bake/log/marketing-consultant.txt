@@ -36,12 +36,15 @@ c-sp 227 KB gz 41 keys 4 hc ['wg-fh0']
 明朝の文字数 206
 500 53 KB
 700 54 KB
-lite.js 139 KB
-OK ちらつき chromium 390  保存方式=1 コマ=360 検知=1 変化=[]
+lite.js 140 KB
+OK ちらつき chromium 390  保存方式=1 コマ=359 検知=1 変化=[]
 OK ちらつき chromium 390 書体遅れ 保存方式=1 コマ=539 検知=1 変化=[]
+OK メニューの＋ chromium 390 今 [True, False, True, False, True, False, True, False]
+OK メニューの＋ chromium 390 保存 [True, False, True, False, True, False, True, False]
 OK 機能 chromium 390 いいね 今=[True, ['up'], True] 保存=[True, ['up'], True]
 OK 機能 chromium 390 シェア 今=[2, 12] 保存=[2, 12]
 OK 機能 chromium 390 メニュー 今=5 保存=5
+OK 機能 chromium 390 メニューの＋ 今=[True, False, True, False, True, False, True, False] 保存=[True, False, True, False, True, False, True, False]
 OK 機能 chromium 390 目次 今=11 保存=11
 OK 機能 chromium 390 上部の帯 今=[True, True] 保存=[True, True]
 OK 機能 chromium 390 下に進んだときの帯とヘッダーの高さ 今=[True, 67] 保存=[True, 67]
@@ -56,8 +59,8 @@ OK 見た目 chromium 390 高さ 26835/26776 はみ出し 0 比較 1233 消え�
       ('H3||支援会社でデジタルマーケティングの提案を担う人#1', [45, 16094, 300, 91], [45, 16094, 300, 61], [])
       ('SPAN||支援会社でデジタルマーケティングの提案を担う人#1', [45, 16094, 300, 91], [45, 16094, 300, 61], [])
       ('H2|mz6|マーケティングコンサルタントの年収：求人の中央値は550万〜850万円#1', [26, 18320, 338, 100], [26, 18289, 338, 71], [])
-OK ちらつき chromium 1280  保存方式=1 コマ=360 検知=1 変化=[]
-OK ちらつき chromium 1280 書体遅れ 保存方式=1 コマ=540 検知=1 変化=[]
+OK ちらつき chromium 1280  保存方式=1 コマ=359 検知=1 変化=[]
+OK ちらつき chromium 1280 書体遅れ 保存方式=1 コマ=539 検知=1 変化=[]
 OK 機能 chromium 1280 いいね 今=[True, ['up'], True] 保存=[True, ['up'], True]
 OK 機能 chromium 1280 シェア 今=[2, 12] 保存=[2, 12]
 OK 機能 chromium 1280 メニュー 今=5 保存=5
@@ -75,13 +78,16 @@ OK 見た目 chromium 1280 高さ 18301/18301 はみ出し 0 比較 1233 消え�
       ('SMALL||万#1', [179, 2612, 15, 21], [174, 2609, 15, 21], [])
       ('SPAN||850万円#1', [225, 2594, 85, 44], [217, 2595, 80, 39], [('30px', '27px'), ('34.5px', '31.05px')])
       ('SPAN||850万円#2', [225, 2594, 85, 44], [217, 2595, 80, 39], [('30px', '27px'), ('34.5px', '31.05px')])
-OK 速さ 390 今 2012ms 保存 1132ms（上限 2500ms）
-OK 速さ 1280 今 1599ms 保存 908ms（上限 2000ms）
-OK ちらつき webkit 390  保存方式=1 コマ=294 検知=1 変化=[]
-OK ちらつき webkit 390 書体遅れ 保存方式=1 コマ=518 検知=1 変化=[]
+OK 速さ 390 今 2821ms 保存 1251ms（上限 2500ms）
+OK 速さ 1280 今 1998ms 保存 1042ms（上限 2000ms）
+OK ちらつき webkit 390  保存方式=1 コマ=283 検知=1 変化=[]
+OK ちらつき webkit 390 書体遅れ 保存方式=1 コマ=511 検知=1 変化=[]
+OK メニューの＋ webkit 390 今 [True, False, True, False, True, False, True, False]
+OK メニューの＋ webkit 390 保存 [True, False, True, False, True, False, True, False]
 OK 機能 webkit 390 いいね 今=[True, ['up'], True] 保存=[True, ['up'], True]
 OK 機能 webkit 390 シェア 今=[2, 12] 保存=[2, 12]
 OK 機能 webkit 390 メニュー 今=5 保存=5
+OK 機能 webkit 390 メニューの＋ 今=[True, False, True, False, True, False, True, False] 保存=[True, False, True, False, True, False, True, False]
 OK 機能 webkit 390 目次 今=11 保存=11
 OK 機能 webkit 390 上部の帯 今=[True, True] 保存=[True, True]
 OK 機能 webkit 390 下に進んだときの帯とヘッダーの高さ 今=[True, 67] 保存=[True, 67]
@@ -93,8 +99,8 @@ OK 見た目 webkit 390 高さ 26894/26894 はみ出し 0 比較 1233 消えた 
       ('P||2026年12月、ホワイトグラッシーズが紹介できる求人を編集部が集計#1', [26, 2932, 200, 35], [26, 2932, 210, 35], [])
       ('P||支援会社への転職に強い、マーケティングの転職エージェントを見る#1', [50, 24693, 291, 52], [44, 24693, 302, 52], [])
       ('A||支援会社への転職に強い、マーケティングの転職エージェントを見る#1', [51, 24696, 288, 46], [44, 24696, 302, 46], [])
-OK ちらつき webkit 1280  保存方式=1 コマ=333 検知=1 変化=[]
-OK ちらつき webkit 1280 書体遅れ 保存方式=1 コマ=519 検知=1 変化=[]
+OK ちらつき webkit 1280  保存方式=1 コマ=331 検知=1 変化=[]
+OK ちらつき webkit 1280 書体遅れ 保存方式=1 コマ=507 検知=1 変化=[]
 OK 機能 webkit 1280 いいね 今=[True, ['up'], True] 保存=[True, ['up'], True]
 OK 機能 webkit 1280 シェア 今=[2, 12] 保存=[2, 12]
 OK 機能 webkit 1280 メニュー 今=5 保存=5

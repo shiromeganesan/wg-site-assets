@@ -36,12 +36,15 @@ c-sp 222 KB gz 41 keys 5 hc ['wg-fh0']
 明朝の文字数 205
 500 52 KB
 700 54 KB
-lite.js 139 KB
-OK ちらつき chromium 390  保存方式=1 コマ=359 検知=1 変化=[]
-OK ちらつき chromium 390 書体遅れ 保存方式=1 コマ=539 検知=1 変化=[]
+lite.js 140 KB
+OK ちらつき chromium 390  保存方式=1 コマ=360 検知=1 変化=[]
+OK ちらつき chromium 390 書体遅れ 保存方式=1 コマ=540 検知=1 変化=[]
+OK メニューの＋ chromium 390 今 [True, False, True, False, True, False, True, False]
+OK メニューの＋ chromium 390 保存 [True, False, True, False, True, False, True, False]
 OK 機能 chromium 390 いいね 今=[True, ['up'], True] 保存=[True, ['up'], True]
 OK 機能 chromium 390 シェア 今=[2, 12] 保存=[2, 12]
 OK 機能 chromium 390 メニュー 今=5 保存=5
+OK 機能 chromium 390 メニューの＋ 今=[True, False, True, False, True, False, True, False] 保存=[True, False, True, False, True, False, True, False]
 OK 機能 chromium 390 目次 今=11 保存=11
 OK 機能 chromium 390 上部の帯 今=[True, True] 保存=[True, True]
 OK 機能 chromium 390 下に進んだときの帯とヘッダーの高さ 今=[True, 67] 保存=[True, 67]
@@ -53,7 +56,7 @@ OK 見た目 chromium 390 高さ 27146/27117 はみ出し 0 比較 1194 消え�
       ('H2|mz1|結論：分析の経験がもっとも強く問われ、伸ばした先の選択肢が広い職種#1', [26, 2451, 338, 100], [26, 2451, 338, 71], [])
       ('SPAN||結論：分析の経験がもっとも強く問われ、伸ばした先の選択肢が広い職種#1', [26, 2451, 338, 88], [26, 2451, 338, 59], [])
 OK ちらつき chromium 1280  保存方式=1 コマ=360 検知=1 変化=[]
-OK ちらつき chromium 1280 書体遅れ 保存方式=1 コマ=539 検知=1 変化=[]
+OK ちらつき chromium 1280 書体遅れ 保存方式=1 コマ=540 検知=1 変化=[]
 OK 機能 chromium 1280 いいね 今=[True, ['up'], True] 保存=[True, ['up'], True]
 OK 機能 chromium 1280 シェア 今=[2, 12] 保存=[2, 12]
 OK 機能 chromium 1280 メニュー 今=5 保存=5
@@ -71,13 +74,16 @@ OK 見た目 chromium 1280 高さ 18167/18167 はみ出し 0 比較 1194 消え�
       ('SMALL||万#1', [179, 2654, 15, 21], [174, 2651, 15, 21], [])
       ('SPAN||810万円#1', [225, 2636, 85, 44], [217, 2637, 80, 39], [('30px', '27px'), ('34.5px', '31.05px')])
       ('SPAN||810万円#2', [225, 2636, 85, 44], [217, 2637, 80, 39], [('30px', '27px'), ('34.5px', '31.05px')])
-OK 速さ 390 今 2510ms 保存 1197ms（上限 2500ms）
-OK 速さ 1280 今 1796ms 保存 958ms（上限 2000ms）
-OK ちらつき webkit 390  保存方式=1 コマ=281 検知=1 変化=[]
-OK ちらつき webkit 390 書体遅れ 保存方式=1 コマ=512 検知=1 変化=[]
+OK 速さ 390 今 2034ms 保存 1130ms（上限 2500ms）
+OK 速さ 1280 今 1621ms 保存 913ms（上限 2000ms）
+OK ちらつき webkit 390  保存方式=1 コマ=296 検知=1 変化=[]
+OK ちらつき webkit 390 書体遅れ 保存方式=1 コマ=518 検知=1 変化=[]
+OK メニューの＋ webkit 390 今 [True, False, True, False, True, False, True, False]
+OK メニューの＋ webkit 390 保存 [True, False, True, False, True, False, True, False]
 OK 機能 webkit 390 いいね 今=[True, ['up'], True] 保存=[True, ['up'], True]
 OK 機能 webkit 390 シェア 今=[2, 12] 保存=[2, 12]
 OK 機能 webkit 390 メニュー 今=5 保存=5
+OK 機能 webkit 390 メニューの＋ 今=[True, False, True, False, True, False, True, False] 保存=[True, False, True, False, True, False, True, False]
 OK 機能 webkit 390 目次 今=11 保存=11
 OK 機能 webkit 390 上部の帯 今=[True, True] 保存=[True, True]
 OK 機能 webkit 390 下に進んだときの帯とヘッダーの高さ 今=[True, 67] 保存=[True, 67]
@@ -87,8 +93,8 @@ OK 機能 webkit 390 計測 今=['magazine_like', 'magazine_mid_choice', 'magazi
 OK 機能 webkit 390 エラー 今=[] 保存=[]
 OK 見た目 webkit 390 高さ 27121/27121 はみ出し 0 比較 1194 消えた [] 違い 1
       ('P||2026年12月、ホワイトグラッシーズが紹介できる求人を編集部が集計#1', [26, 2882, 200, 35], [26, 2882, 210, 35], [])
-OK ちらつき webkit 1280  保存方式=1 コマ=331 検知=1 変化=[]
-OK ちらつき webkit 1280 書体遅れ 保存方式=1 コマ=516 検知=1 変化=[]
+OK ちらつき webkit 1280  保存方式=1 コマ=332 検知=1 変化=[]
+OK ちらつき webkit 1280 書体遅れ 保存方式=1 コマ=515 検知=1 変化=[]
 OK 機能 webkit 1280 いいね 今=[True, ['up'], True] 保存=[True, ['up'], True]
 OK 機能 webkit 1280 シェア 今=[2, 12] 保存=[2, 12]
 OK 機能 webkit 1280 メニュー 今=5 保存=5

@@ -36,12 +36,15 @@ c-sp 203 KB gz 38 keys 6 hc ['wg-fh0']
 明朝の文字数 207
 500 53 KB
 700 54 KB
-lite.js 139 KB
-OK ちらつき chromium 390  保存方式=1 コマ=359 検知=1 変化=[]
-OK ちらつき chromium 390 書体遅れ 保存方式=1 コマ=539 検知=1 変化=[]
+lite.js 140 KB
+OK ちらつき chromium 390  保存方式=1 コマ=360 検知=1 変化=[]
+OK ちらつき chromium 390 書体遅れ 保存方式=1 コマ=540 検知=1 変化=[]
+OK メニューの＋ chromium 390 今 [True, False, True, False, True, False, True, False]
+OK メニューの＋ chromium 390 保存 [True, False, True, False, True, False, True, False]
 OK 機能 chromium 390 いいね 今=[True, ['up'], True] 保存=[True, ['up'], True]
 OK 機能 chromium 390 シェア 今=[2, 12] 保存=[2, 12]
 OK 機能 chromium 390 メニュー 今=5 保存=5
+OK 機能 chromium 390 メニューの＋ 今=[True, False, True, False, True, False, True, False] 保存=[True, False, True, False, True, False, True, False]
 OK 機能 chromium 390 目次 今=11 保存=11
 OK 機能 chromium 390 上部の帯 今=[True, True] 保存=[True, True]
 OK 機能 chromium 390 下に進んだときの帯とヘッダーの高さ 今=[True, 67] 保存=[True, 67]
@@ -53,7 +56,7 @@ OK 見た目 chromium 390 高さ 21008/20978 はみ出し 0 比較 906 消えた
       ('H2|mz3|2025年のリテールメディアは、2007年のインターネット広告と同規模#1', [26, 5721, 338, 100], [26, 5721, 338, 71], [])
       ('SPAN||2025年のリテールメディアは、2007年のインターネット広告と同規模#1', [26, 5721, 338, 88], [26, 5721, 338, 59], [])
 OK ちらつき chromium 1280  保存方式=1 コマ=359 検知=1 変化=[]
-OK ちらつき chromium 1280 書体遅れ 保存方式=1 コマ=540 検知=1 変化=[]
+OK ちらつき chromium 1280 書体遅れ 保存方式=1 コマ=539 検知=1 変化=[]
 OK 機能 chromium 1280 いいね 今=[True, ['up'], True] 保存=[True, ['up'], True]
 OK 機能 chromium 1280 シェア 今=[2, 12] 保存=[2, 12]
 OK 機能 chromium 1280 メニュー 今=3 保存=3
@@ -66,13 +69,16 @@ OK 機能 chromium 1280 計測 今=['magazine_like', 'magazine_mid_choice', 'mag
 OK 機能 chromium 1280 エラー 今=[] 保存=[]
 OK 見た目 chromium 1280 高さ 15358/15358 はみ出し 0 比較 906 消えた [] 違い 1
       ('P||2029年までの伸び（予測）#1', [333, 1953, 92, 46], [307, 1953, 145, 46], [])
-OK 速さ 390 今 2863ms 保存 1362ms（上限 2500ms）
-OK 速さ 1280 今 2021ms 保存 1185ms（上限 2000ms）
-OK ちらつき webkit 390  保存方式=1 コマ=273 検知=1 変化=[]
-OK ちらつき webkit 390 書体遅れ 保存方式=1 コマ=503 検知=1 変化=[]
+OK 速さ 390 今 2820ms 保存 1367ms（上限 2500ms）
+OK 速さ 1280 今 1877ms 保存 1012ms（上限 2000ms）
+OK ちらつき webkit 390  保存方式=1 コマ=250 検知=1 変化=[]
+OK ちらつき webkit 390 書体遅れ 保存方式=1 コマ=505 検知=1 変化=[]
+OK メニューの＋ webkit 390 今 [True, False, True, False, True, False, True, False]
+OK メニューの＋ webkit 390 保存 [True, False, True, False, True, False, True, False]
 OK 機能 webkit 390 いいね 今=[True, ['up'], True] 保存=[True, ['up'], True]
 OK 機能 webkit 390 シェア 今=[2, 12] 保存=[2, 12]
 OK 機能 webkit 390 メニュー 今=5 保存=5
+OK 機能 webkit 390 メニューの＋ 今=[True, False, True, False, True, False, True, False] 保存=[True, False, True, False, True, False, True, False]
 OK 機能 webkit 390 目次 今=11 保存=11
 OK 機能 webkit 390 上部の帯 今=[True, True] 保存=[True, True]
 OK 機能 webkit 390 下に進んだときの帯とヘッダーの高さ 今=[True, 67] 保存=[True, 67]
@@ -86,8 +92,8 @@ OK 見た目 webkit 390 高さ 20978/21100 はみ出し 0 比較 906 消えた [
       ('DIV||インターネット広告費は、18年で約6.7倍に6,003億円2007年1兆1,594億円2015年4兆459億円', [26, 6014, 338, 315], [26, 6043, 338, 407], [])
       ('DIV||6,003億円2007年1兆1,594億円2015年4兆459億円2025年今のリテールと同じ規模18年で約6', [26, 6049, 338, 253], [26, 6078, 338, 346], [])
       ('P||マーケティングの転職エージェントとして、担当メンバーと転職先を見る#1', [52, 19460, 287, 52], [49, 19581, 292, 52], [])
-OK ちらつき webkit 1280  保存方式=1 コマ=327 検知=1 変化=[]
-OK ちらつき webkit 1280 書体遅れ 保存方式=1 コマ=512 検知=1 変化=[]
+OK ちらつき webkit 1280  保存方式=1 コマ=324 検知=1 変化=[]
+OK ちらつき webkit 1280 書体遅れ 保存方式=1 コマ=508 検知=1 変化=[]
 OK 機能 webkit 1280 いいね 今=[True, ['up'], True] 保存=[True, ['up'], True]
 OK 機能 webkit 1280 シェア 今=[2, 12] 保存=[2, 12]
 OK 機能 webkit 1280 メニュー 今=3 保存=3
