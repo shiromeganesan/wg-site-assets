@@ -1,0 +1,144 @@
+name: top
+# トップページの「整形済み」を保存し直す（2026-12-23 白メガネ社長の承認）。考え方は bake.yml と同じ。
+# トップ・共通ファイルが変わったときだけ動き、Mac（iPhone・Macの書体）とLinuxの両方で検査に通ったら差し替える。落ちたら今までの方式に戻す。
+on:
+  push:
+    branches: [main]
+    paths: ['site-font.js','top/**','.github/workflows/top.yml']
+  schedule:
+    - cron: '12,42 * * * *'
+  workflow_dispatch:
+permissions: { contents: write, pages: write }
+concurrency: { group: top, cancel-in-progress: false }
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs: { go: '${{ steps.s.outputs.go }}', sha: '${{ steps.s.outputs.sha }}' }
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - id: s
+        run: cd top && G=$(python3 top.py fetch | tail -1) && echo "$G" | tee -a $GITHUB_OUTPUT && echo "sha=$(git rev-parse HEAD)" >> $GITHUB_OUTPUT
+      - uses: actions/upload-artifact@v4
+        with: { name: src, path: top/src/ }
+  mac:
+    needs: fetch
+    if: needs.fetch.outputs.go == '1'
+    runs-on: macos-latest
+    timeout-minutes: 60
+    steps: &bake
+      - uses: actions/checkout@v4
+        with: { ref: '${{ needs.fetch.outputs.sha }}' }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - uses: actions/download-artifact@v4
+        with: { name: src, path: top/src }
+      - run: |
+          if [ "$RUNNER_OS" = Linux ]; then sudo apt-get update -q >/dev/null; sudo apt-get install -y -q fonts-noto-cjk >/dev/null; fi
+          pip install -q playwright
+          if [ "$RUNNER_OS" = Linux ]; then playwright install --with-deps chromium >/dev/null; else playwright install chromium webkit; fi
+          cd top; if [ "$RUNNER_OS" = Linux ]; then python3 top.py bake c-sp; else python3 top.py bake c-pc,w-sp,w-pc; fi
+      - uses: actions/upload-artifact@v4
+        with: { name: 'raw-${{ runner.os }}', path: top/out/ }
+  # 混んで取れないときは、別の種類のMacで
+  mac2:
+    needs: [fetch, mac]
+    if: ${{ !cancelled() && needs.fetch.outputs.go == '1' && needs.mac.result != 'success' }}
+    runs-on: macos-15-intel
+    timeout-minutes: 60
+    steps: *bake
+  linux:
+    needs: fetch
+    if: needs.fetch.outputs.go == '1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps: *bake
+  compile:
+    needs: [fetch, mac, mac2, linux]
+    if: ${{ !cancelled() && needs.linux.result == 'success' && (needs.mac.result == 'success' || needs.mac2.result == 'success') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: '${{ needs.fetch.outputs.sha }}' }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - uses: actions/setup-node@v4
+        with: { node-version: '20' }
+      - uses: actions/download-artifact@v4
+        with: { name: src, path: top/src }
+      - uses: actions/download-artifact@v4
+        with: { pattern: 'raw-*', path: top/out, merge-multiple: true }
+      - run: pip install -q fonttools brotli && cd top && npm i --no-save --prefix . @expo-google-fonts/shippori-mincho-b1 >/dev/null && python3 top.py compile && node --check dist/lite-top.js
+      - uses: actions/upload-artifact@v4
+        with: { name: dist, path: top/dist/ }
+  verify:
+    needs: [fetch, compile]
+    if: ${{ !cancelled() && needs.compile.result == 'success' }}
+    strategy:
+      fail-fast: false
+      matrix: { a: [ {os: ubuntu-latest, e: chromium}, {os: ubuntu-latest, e: webkit} ] }
+    runs-on: '${{ matrix.a.os }}'
+    timeout-minutes: 60
+    steps: &verify
+      - uses: actions/checkout@v4
+        with: { ref: '${{ needs.fetch.outputs.sha }}' }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - uses: actions/download-artifact@v4
+        with: { name: src, path: top/src }
+      - uses: actions/download-artifact@v4
+        with: { name: dist, path: top/dist }
+      - run: |
+          set -o pipefail
+          if [ "$RUNNER_OS" = Linux ]; then sudo apt-get update -q >/dev/null; sudo apt-get install -y -q fonts-noto-cjk >/dev/null; D=--with-deps; S=; else S=--nospeed; fi
+          pip install -q playwright; playwright install $D ${{ matrix.a.e }} >/dev/null
+          cd top; python3 top.py verify ${{ matrix.a.e }} $S 2>&1 | tee result.txt
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: 'log-${{ runner.os }}-${{ matrix.a.e }}', path: top/result.txt, overwrite: true }
+  vmac:
+    needs: [fetch, compile]
+    if: ${{ !cancelled() && needs.compile.result == 'success' }}
+    strategy:
+      fail-fast: false
+      matrix: { a: [ {os: macos-latest, e: chromium}, {os: macos-latest, e: webkit} ] }
+    runs-on: '${{ matrix.a.os }}'
+    timeout-minutes: 60
+    steps: *verify
+  # 混んで取れないときは、別の種類のMacで
+  vmac2:
+    needs: [fetch, compile, vmac]
+    if: ${{ !cancelled() && needs.compile.result == 'success' && needs.vmac.result != 'success' }}
+    strategy:
+      fail-fast: false
+      matrix: { a: [ {os: macos-15-intel, e: chromium}, {os: macos-15-intel, e: webkit} ] }
+    runs-on: '${{ matrix.a.os }}'
+    timeout-minutes: 60
+    steps: *verify
+  publish:
+    needs: [fetch, compile, verify, vmac, vmac2]
+    if: ${{ !cancelled() && needs.compile.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/download-artifact@v4
+        with: { name: src, path: top/src }
+      - uses: actions/download-artifact@v4
+        with: { name: dist, path: top/dist }
+      - continue-on-error: true
+        uses: actions/download-artifact@v4
+        with: { pattern: 'log-*', path: top/logs }
+      - env: { OK: "${{ needs.verify.result == 'success' && (needs.vmac.result == 'success' || needs.vmac2.result == 'success') }}", GH_TOKEN: '${{ github.token }}' }
+        run: |
+          git config user.name bake-bot; git config user.email noreply@github.com
+          for i in 1 2 3 4 5; do
+            git fetch -q origin main; git reset -q --hard origin/main
+            python3 top/publish.py "$OK" || exit 1
+            git add -A b lite-top.js top/state.json top/log; git diff --cached --quiet && exit 0
+            git commit -qF top/msg.txt; git push -q origin HEAD:main && { gh api -X POST repos/${{ github.repository }}/pages/builds || true; exit 0; }; sleep 5
+          done
+          exit 1
