@@ -1,5 +1,5 @@
 # 使い方: python3 verify.py <slug> [--live]   1つでもNGなら終了コード1（差し替えない）
-import sys,json,re,statistics as S
+import sys,json,re,time,statistics as S
 from common import *
 from playwright.sync_api import sync_playwright
 slug=sys.argv[1];LIVE='--live' in sys.argv;U=SITE+slug+'/';NG=[]
@@ -74,12 +74,19 @@ def look(b,eng,w,again=True):
     print('  ランキングの並びの取得時期が違うため、見た目だけ比べ直す',mis[:2]);return look(b,eng,w,False)
   ok(abs(X[0][1]-X[1][1])<=130 and X[1][2]<=0 and len(mis)<=3 and len(ch)<=25,f'見た目 {eng} {w} 高さ {X[0][1]}/{X[1][1]} はみ出し {X[1][2]} 比較 {len(a)} 消えた {mis[:3]} 違い {len(ch)}')
   for x in ch[:6]:print('     ',x)
-def speed(b,w,th,lim):
+def meas(b,w,th):
   R={0:[],1:[]}
   for i in range(5):
     for L in(0,1):
       c=ctx(b,w,L,init=I);g=c.new_page();d=c.new_cdp_session(g);d.send('Emulation.setCPUThrottlingRate',{'rate':th});go(g);g.wait_for_timeout(3500);R[L].append(g.evaluate("(window.__v||99999)-performance.getEntriesByType('navigation')[0].responseEnd"));c.close()
-  o,n=S.median(R[0]),S.median(R[1]);ok(n<=lim and n<o,f'速さ {w} 今 {o:.0f}ms 保存 {n:.0f}ms（上限 {lim}ms）')
+  return S.median(R[0]),S.median(R[1])
+def speed(b,w,th,lim):  # 検査の機械がたまたま遅い回があるため、上限を超えたら間をあけて測り直す（3回とも超えたら不合格。2026-12-24）
+  for k in range(3):
+    o,n=meas(b,w,th)
+    if (n<=lim and n<o) or k==2:break
+    print(f'  速さ {w} {k+1}回目 今 {o:.0f}ms 保存 {n:.0f}ms（上限 {lim}ms）のため、測り直す',flush=True);time.sleep(WAIT)
+  ok(n<=lim and n<o,f'速さ {w} 今 {o:.0f}ms 保存 {n:.0f}ms（上限 {lim}ms）'+(f' {k+1}回目' if k else ''))
+WAIT=60
 with sync_playwright() as p:
   for eng in os.environ.get('ENG','chromium,webkit').split(','):
     b=getattr(p,eng).launch()
@@ -87,6 +94,6 @@ with sync_playwright() as p:
       film(b,eng,w,False)
       if not LIVE:film(b,eng,w,True)
       func(b,eng,w);look(b,eng,w)
-    if eng=='chromium':speed(b,390,2,2500 if os.environ.get('CI') else 2000);speed(b,1280,1,2000)
+    if eng=='chromium':speed(b,390,2,2000);speed(b,1280,1,2000)
     b.close()
 print('結果','NG %d件'%len(NG) if NG else 'すべてOK');sys.exit(1 if NG else 0)
