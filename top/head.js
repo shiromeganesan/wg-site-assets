@@ -12,8 +12,8 @@ var l2=null,p2,n2;var mo=new MutationObserver(function(r){for(var i=0;i<r.length
 /* テーマCSS（7.3MB）を、一覧で使う指定だけの版に */
 var l=D.querySelector('link[rel="stylesheet"][href*="template_files/css/style.css"]'),s=null;
 if(l){s=D.createElement('style');s.id='wg-themelite';s.textContent=__CSS__;l.parentNode.insertBefore(s,l.nextSibling);l.disabled=true}
-/* メニューのアイコンは、使う4字だけの書体を theme.css に入れてあり、外の書体（FontAwesome）を待たずに出る。遅れて届くと幅が変わるため（2026-12-24） */
-function fa(){return Promise.all([].slice.call(Array.from(D.fonts||[])).filter(function(f){return /FontAwesome/.test(f.family)&&/f0c9/i.test(f.unicodeRange)}).map(function(f){return f.load()['catch'](function(){})}))}
+/* メニューのアイコンは、使う4字だけの書体を theme.css に入れてあり、外の書体（FontAwesome）を待たずに出る。遅れて届くと幅が変わり、iPhone系のブラウザでは届くまで画面が白いままになることがあるため（2026-12-24） */
+function fa(){return Promise.all([].slice.call(Array.from(D.fonts||[])).filter(function(f){return /FontAwesome/.test(f.family)}).map(function(f){return f.load()['catch'](function(){})}))}
 /* 明朝は、一覧で使う字だけの書体を先に読む */
 var F='"Shippori Mincho B1"',ff=D.createElement('style');ff.id='wg-lf';ff.textContent=[500,700].map(function(w){var u=BASE+'b/top-'+w+'.woff2?'+v,q=D.createElement('link');q.rel='preload';q.as='font';q.type='font/woff2';q.crossOrigin='';q.href=u;D.head.appendChild(q);return '@font-face{font-family:'+F+';font-weight:'+w+';font-display:block;src:url('+u+') format("woff2")}'}).join('');D.head.appendChild(ff);
 D.write('<script src="'+BASE+'b/top-'+V+'.js?'+v+'"><\/script>');
