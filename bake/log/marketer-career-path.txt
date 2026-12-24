@@ -27,7 +27,7 @@ No containers need to be restarted.
 No user sessions are running outdated binaries.
 
 No VM guests are running outdated hypervisor (qemu) binaries on this host.
-func 63 KB / mz.js 221 KB
+func 63 KB / mz.js 222 KB
 いいね 9
 c-pc 196 KB gz 35 keys 2 hc ['wg-fh0']
 w-sp 205 KB gz 36 keys 6 hc ['wg-fh0', 'wgjbr']
@@ -74,10 +74,10 @@ OK 機能 chromium 1280 4択 今=[4, 'true', 'ご経験と年収をうかがい�
 OK 機能 chromium 1280 計測 今=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth'] 保存=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth']
 OK 機能 chromium 1280 エラー 今=[] 保存=[]
 OK 見た目 chromium 1280 高さ 14567/14567 はみ出し 0 比較 933 消えた [] 違い 0
-OK 速さ 390 今 2221ms 保存 1064ms（上限 2000ms）
-OK 速さ 1280 今 1552ms 保存 814ms（上限 2000ms）
-OK ちらつき webkit 390  保存方式=1 コマ=280 検知=1 変化=[]
-OK ちらつき webkit 390 書体遅れ 保存方式=1 コマ=509 検知=1 変化=[]
+OK 速さ 390 今 2303ms 保存 1125ms（上限 2000ms）
+OK 速さ 1280 今 1612ms 保存 882ms（上限 2000ms）
+OK ちらつき webkit 390  保存方式=1 コマ=291 検知=1 変化=[]
+OK ちらつき webkit 390 書体遅れ 保存方式=1 コマ=524 検知=1 変化=[]
 OK メニューの＋ webkit 390 今 [True, False, True, False, True, False, True, False]
 OK 自己診断のボタン webkit 390 今
 OK メニューの＋ webkit 390 保存 [True, False, True, False, True, False, True, False]
@@ -97,7 +97,7 @@ OK 機能 webkit 390 計測 今=['magazine_like', 'magazine_mid_choice', 'magazi
 OK 機能 webkit 390 エラー 今=[] 保存=[]
 OK 見た目 webkit 390 高さ 20201/20201 はみ出し 0 比較 933 消えた [] 違い 1
       ('P||マーケティングの転職エージェントとして、担当メンバーと転職先を見る#1', [52, 17976, 287, 52], [49, 17976, 292, 52], [])
-OK ちらつき webkit 1280  保存方式=1 コマ=331 検知=1 変化=[]
+OK ちらつき webkit 1280  保存方式=1 コマ=335 検知=1 変化=[]
 OK ちらつき webkit 1280 書体遅れ 保存方式=1 コマ=514 検知=1 変化=[]
 OK 自己診断のボタン webkit 1280 今
 OK 自己診断のボタン webkit 1280 保存
