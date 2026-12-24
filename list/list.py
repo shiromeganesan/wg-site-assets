@@ -3,6 +3,7 @@
 import re,json,hashlib,sys,os,time,glob,subprocess,urllib.request,statistics as ST
 HERE=os.path.dirname(os.path.abspath(__file__));ROOT=os.path.dirname(HERE);sys.path.insert(0,os.path.join(ROOT,'bake'))
 from common import HASH_BODY,plus
+import press
 os.chdir(HERE)
 U='https://whiteglasses.co.jp/magazine/';BASE='https://shiromeganesan.github.io/wg-site-assets/';JS='application/javascript; charset=utf-8'
 EX='https://script.google.com/macros/s/AKfycbxJ-M1UHx6c8-U_frrF1QSlRpjAQTDMum-gLg0IkxmoZqfrVbcU4ofavAh8AIb7qOD-cw/exec?a='
@@ -168,6 +169,12 @@ def func(b,e,w):
     a=g.evaluate("(()=>{const a=[...document.querySelectorAll('a.mz-card')].filter(a=>a.getBoundingClientRect().top>100&&a.offsetHeight)[0];return a.href})()");g.route(lambda x:x==a,lambda r:r.fulfill(body='<title>x</title>x',content_type='text/html'));g.evaluate("(()=>{[...document.querySelectorAll('a.mz-card')].filter(a=>a.getBoundingClientRect().top>100&&a.offsetHeight)[0].click()})()");g.wait_for_url(a);g.wait_for_timeout(300);g.go_back();g.wait_for_timeout(4000);o['戻ったときの位置']=round(g.evaluate('scrollY')/40)
     c.close();R.append(o)
   for k in R[0]:ok(R[0][k]==R[1][k],f'機能 {e} {w} {k} 今={str(R[0][k])[:160]} 保存={str(R[1][k])[:160]}')
+# 押せる部品を全部押して、今までの方式と同じ反応か（bake/press.py。2026-12-25 白メガネ社長の指示）
+def pushes(b,e,w):
+  def once(L):
+    c=ctx(b,w,L);press.guard(c);g=c.new_page();er=[];g.on('pageerror',lambda x:er.append(str(x)[:90]));go(g);g.wait_for_timeout(5500);r=press.run(g,w<600);c.close();return r,er
+  D,er,n,m,v,kb=press.check(once)
+  ok(not D and not er and n>50 and m>5,f'押せるか {e} {w} 部品 {n} 押した {m} 変化あり {v} かぶり {kb[:4]} 違い {json.dumps(D[:5],ensure_ascii=False)[:900]} エラー {er}')
 def speed(b,w,th,lim):
   R={0:[],1:[]}
   for i in range(7):
@@ -181,7 +188,7 @@ def verify(es,sp=True):
       b=getattr(p,e).launch()
       for w in(390,1280):
         for sl,sd in((0,1),(1,1),(0,0)):film(b,e,w,sl,sd)
-        func(b,e,w)
+        func(b,e,w);pushes(b,e,w)
         for op in OPS:look(b,e,w,op)
         for u in('#all','#career','#job-mkt'):look(b,e,w,'',U+u)
       for w in(320,360,375,430,560,1180,1440):look(b,e,w,'開いた直後')

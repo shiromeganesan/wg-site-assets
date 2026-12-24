@@ -1,6 +1,7 @@
 # 使い方: python3 verify.py <slug> [--live]   1つでもNGなら終了コード1（差し替えない）
 import sys,json,re,time,statistics as S
 from common import *
+import press
 from playwright.sync_api import sync_playwright
 slug=sys.argv[1];LIVE='--live' in sys.argv;U=SITE+slug+'/';NG=[]
 F="""(()=>{let H=document.documentElement;window.__f=[];window.__n=0;let last=null,t0=0;
@@ -64,6 +65,12 @@ def func(b,eng,w):
     o['4択']=g.evaluate("(()=>{const b=document.querySelectorAll('.mz-midc button');if(b[1])b[1].click();return [b.length,b[1]?b[1].getAttribute('aria-pressed'):null,(document.querySelector('.mz-midx .on')||{}).textContent]})()")
     g.evaluate("(()=>{const m=document.querySelector('.mz-midb');if(m){m.addEventListener('click',e=>e.preventDefault());m.click()}})()");g.evaluate("scrollTo(0,document.documentElement.scrollHeight)");g.wait_for_timeout(1500);o['計測']=sorted(set(g.evaluate('__g')));o['エラー']=er;c.close();R.append(o)
   for k in R[0]:ok(R[0][k]==R[1][k],f'機能 {eng} {w} {k} 今={R[0][k]} 保存={R[1][k]}')
+# 押せる部品を全部押して、今までの方式と同じ反応か（bake/press.py。2026-12-25 白メガネ社長の指示）
+def pushes(b,eng,w):
+  def once(L):
+    c=ctx(b,w,L);press.guard(c);g=c.new_page();er=[];g.on('pageerror',lambda e:er.append(str(e)[:90]));go(g);g.wait_for_timeout(5000);r=press.run(g,w<600);c.close();return r,er
+  D,er,n,m,v,kb=press.check(once)
+  ok(not D and not er and n>50 and m>5,f'押せるか {eng} {w} 部品 {n} 押した {m} 変化あり {v} かぶり {kb[:4]} 違い {json.dumps(D[:5],ensure_ascii=False)[:900]} エラー {er}')
 def look(b,eng,w,again=True):
   X=[]
   for L in(0,1):
@@ -95,7 +102,7 @@ with sync_playwright() as p:
     for w in(390,1280):
       film(b,eng,w,False)
       if not LIVE:film(b,eng,w,True)
-      func(b,eng,w);look(b,eng,w)
+      func(b,eng,w);pushes(b,eng,w);look(b,eng,w)
     if eng=='chromium':speed(b,390,2,2000);speed(b,1280,1,2000)
     b.close()
 print('結果','NG %d件'%len(NG) if NG else 'すべてOK');sys.exit(1 if NG else 0)

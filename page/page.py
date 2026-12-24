@@ -4,6 +4,7 @@
 import re,json,hashlib,sys,os,time,glob,subprocess,urllib.request,statistics as ST
 HERE=os.path.dirname(os.path.abspath(__file__));ROOT=os.path.dirname(HERE);sys.path.insert(0,os.path.join(ROOT,'bake'))
 from common import plus
+import press
 # 照合：本文の文字とリンク（スクリプト・スタイルを除く）
 HB="let h=5381;const S=[...document.body.children].filter(x=>/^section-/.test(x.id));for(const s of S){const w=document.createTreeWalker(s,5);let n;while(n=w.nextNode()){let t='';if(n.nodeType==3){if(/^(SCRIPT|STYLE)$/.test(n.parentNode.nodeName))continue;t=n.data.replace(/\\s+/g,'')}else if(n.nodeName=='A')t=n.getAttribute('href')||'';else if(n.nodeName=='IMG')t=(n.getAttribute('data-src')||n.getAttribute('src')||'').slice(-60);for(let i=0;i<t.length;i++)h=(h*33+t.charCodeAt(i))>>>0}}return h.toString(36)"
 os.chdir(HERE)
@@ -26,7 +27,7 @@ def sig(h):
   t=re.sub(r'<script id="wg-pagelite".*?</script>','',h,flags=re.S);t=re.sub(r'\?\d{9,}','',t);t=re.sub(r'<meta[^>]*csrf[^>]*>|(csrf|token)[^>]*>','',t)
   t=re.sub(r'<body[^>]*>',lambda m:re.sub(r'padding-top: ?\d+px;?|\bclass="[^"]*"','',m[0]),t)  # ペライチが返すたびに並びや値が変わるだけの所は見ない
   m=hashlib.md5(re.sub(r'\s+','',t).encode());pass
-  for f in ['site-font.js']+['bake/common.py','page/page.py','page/head.js','page/theme.css','page/color-%s.css'%C0['t']]+C0.get('dep',[]):m.update(open(os.path.join(ROOT,f),'rb').read())
+  for f in ['site-font.js']+['bake/common.py','bake/press.py','page/page.py','page/head.js','page/theme.css','page/color-%s.css'%C0['t']]+C0.get('dep',[]):m.update(open(os.path.join(ROOT,f),'rb').read())
   return m.hexdigest()[:12]
 def fetch():
   os.makedirs(SRC,exist_ok=True);h=get(U);open(SRC+'page.html','w').write(h)
@@ -218,6 +219,12 @@ def speed(b,w,th,lim):
     for L in(0,1):
       c=ctx(b,w,L,init=I,sd=False);g=c.new_page();d=c.new_cdp_session(g);d.send('Emulation.setCPUThrottlingRate',{'rate':th});go(g);g.wait_for_timeout(3000);R[L].append(g.evaluate("(window.__v||99999)-performance.getEntriesByType('navigation')[0].responseEnd"));c.close()
   o,n=ST.median(R[0]),ST.median(R[1]);ok(n<=lim and n<o,f'速さ {w} 今 {o:.0f}ms 保存 {n:.0f}ms（上限 {lim}ms）')
+# 押せる部品を全部押して、今までの方式と同じ反応か（bake/press.py）
+def pushes(b,e,w):
+  def once(L):
+    c=ctx(b,w,L);press.guard(c);g=c.new_page();er=[];g.on('pageerror',lambda x:er.append(str(x)[:90]));go(g);g.wait_for_timeout(5500);r=press.run(g,w<600);c.close();return r,er
+  D,er,n,m,v,kb=press.check(once)
+  ok(not D and not er and n>5 and m>0,f'押せるか {e} {w} 部品 {n} 押した {m} 変化あり {v} かぶり {kb[:4]} 違い {json.dumps(D[:5],ensure_ascii=False)[:900]} エラー {er}')
 # 申し込みフォーム：実際に入力・送信して、エラー表示と送信内容が今までの方式と同じか（送信は止めて、中身だけ見る）
 FILL="""()=>{const f=document.querySelector(FQ),E=f.elements,ev=(e,...t)=>t.forEach(n=>e.dispatchEvent(new Event(n,{bubbles:true}))),seen={};for(const e of E){if(!e.name||e.type=='hidden'||e.type=='file'||e.disabled||e.name=='website')continue;if(e.type=='checkbox'||e.type=='radio'){if(!seen[e.name]){seen[e.name]=1;if(!e.checked)e.click()}}else if(e.tagName=='SELECT'){e.selectedIndex=Math.min(3,e.options.length-1);ev(e,'input','change')}else{e.value=e.type=='email'||/mail/.test(e.name)?'test@example.com':e.type=='tel'||/tel/.test(e.name)?'09012345678':/kana/.test(e.name)?'テスト タロウ':/url/i.test(e.name)?'https://example.com':'テスト 太郎';ev(e,'input','change','blur','focusout')}}return [...E].filter(e=>e.name).map(e=>e.name+'='+e.type+':'+(e.type=='checkbox'||e.type=='radio'?e.checked:e.value)).join('&')}"""
 MSG="""()=>[...document.querySelectorAll('.err,.wgv-msg,.ng,button')].filter(x=>x.closest(FQ)&&x.offsetHeight).map(x=>x.tagName+(x.classList.contains('ng')?'.ng':'')+':'+x.textContent.replace(/[\\s\\u2060]/g,'').slice(0,60))"""
@@ -253,6 +260,7 @@ def verify(es,sp=True):
       for w in(390,1280):
         for sl,sd in((0,1),(1,1),(0,0)):film(b,e,w,sl,sd)
         func(b,e,w)
+        pushes(b,e,w)
         for op in OPS:
           if op!='メニュー':look(b,e,w,op)
         look(b,e,w,'',U+'#'+AN)
