@@ -132,14 +132,19 @@ OPS={'開いた直後':None,'メニュー':"()=>{const b=document.querySelector(
 def look(b,e,w,op,u=U):
   B=None
   for q in range(9):
+    if B and any('Load failed' in x or 'Failed to fetch' in x for x in B[2]):B=None  # 通信の失敗が混じった回は、保存の側も測り直す（エラーが残れば不合格のまま）
     B,r=look1(b,e,w,op,u,B,q==8)
     if r:return
+# 保存した形を使わない幅では、今までの方式のまま動くこと
+def old(b,e,w):
+  c=ctx(b,w,1);g=c.new_page();er=[];g.on('pageerror',lambda x:er.append(str(x)[:80]));go(g);g.wait_for_timeout(6000);l=g.evaluate('window.__wgLiteTop||0');v=g.evaluate("document.documentElement.hasAttribute('data-wglh')||getComputedStyle(document.body).opacity!='1'");x=g.evaluate('document.documentElement.scrollWidth-innerWidth');c.close()
+  ok(l==0 and not v and x<=0 and not er,f'今までの方式の幅 {e} {w} 保存方式={l} 隠れたまま={v} はみ出し {x} エラー={er}')
 def look1(b,e,w,op,u,B0,last):
   X=[]
   for L in((0,) if B0 else (0,1)):
     c=ctx(b,w,L);g=c.new_page();er=[];g.on('pageerror',lambda x:er.append(str(x)[:80]));go(g,u);g.wait_for_timeout(6000)
     g.add_style_tag(content='.mz-card{content-visibility:visible!important}*{animation:none!important;transition:none!important}');r=g.evaluate(OPS[op]) if OPS.get(op) else ''
-    y=g.evaluate('scrollY') if u!=U else 0
+    y=g.evaluate("i=>Math.round(document.getElementById(i).getBoundingClientRect().top)",u.split('#')[1]) if u!=U else 0  # ページ内リンクは、行き先の区画が画面のどこに出るかで比べる（ページの高さは今までの方式では開くたびに変わる）
     g.evaluate("async()=>{for(let y=0;y<document.documentElement.scrollHeight;y+=700){scrollTo(0,y);await new Promise(r=>setTimeout(r,120))}scrollTo(0,0)}");g.wait_for_timeout(900);X.append((g.evaluate(JV),r,er,y,g.evaluate('window.__wgLiteTop||0')));c.close()
   A,B=(X[0],B0) if B0 else X;a={x[0]:x[1:] for x in A[0][0]};q={x[0]:x[1:] for x in B[0][0]};see=lambda t:t[2]*t[3]>0
   # 日付の文字の大きさは、今までの方式では開くたびに12pxと13pxが入れ替わることがあるため、カードの日付は位置と大きさ（2pxまで）で比べる
@@ -193,7 +198,8 @@ def verify(es,sp=True):
         func(b,e,w)
         for op in OPS:look(b,e,w,op)
         look(b,e,w,'',U+'#section-90')
-      for w in(320,360,375,430,560,1180,1440):look(b,e,w,'開いた直後')
+      for w in(360,375,430,480,1180,1440):look(b,e,w,'開いた直後')
+      for w in(320,560,820):old(b,e,w)
       if e=='chromium' and sp:speed(b,390,2,2500 if os.environ.get('CI') else 2000);speed(b,1280,1,2000)
       b.close()
   print('不合格',len(NG));sys.exit(1 if NG else 0)

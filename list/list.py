@@ -128,12 +128,14 @@ def film(b,e,w,slow,sd):
 OPS={'開いた直後':None,'もっと見る':"()=>{const b=[...document.querySelectorAll('button')].find(b=>/もっと見る/.test(b.textContent)&&b.offsetHeight);if(b)b.click();return !!b}",'メニュー':"()=>{const b=document.querySelector('.btn_navigationToggle');if(b&&b.offsetHeight)b.click();return [...document.querySelectorAll('.m_navigationMenu a')].filter(a=>a.getBoundingClientRect().height>0).length}"}
 OPS.update({'テーマ%d'%i:"()=>{const b=[...document.querySelectorAll('.mz-topics [role=button]')].filter(x=>x.offsetHeight)[%d];if(b)b.click();return b&&b.textContent}"%i for i in(1,2,3,4)})
 def look(b,e,w,op,u=U):
-  X=[]
-  for L in(0,1):
-    c=ctx(b,w,L);g=c.new_page();er=[];g.on('pageerror',lambda x:er.append(str(x)[:80]));go(g,u);g.wait_for_timeout(4000)
-    g.add_style_tag(content='.mz-card{content-visibility:visible!important}*{animation:none!important;transition:none!important}');r=g.evaluate(OPS[op]) if OPS.get(op) else ''
-    y=g.evaluate('scrollY') if u!=U else 0
-    g.evaluate("async()=>{for(let y=0;y<document.documentElement.scrollHeight;y+=700){scrollTo(0,y);await new Promise(r=>setTimeout(r,120))}scrollTo(0,0)}");g.wait_for_timeout(900);X.append((g.evaluate(JV),r,er,y,g.evaluate('window.__wgLiteList||0')));c.close()
+  for q in range(3):  # 通信の失敗（外の数の取得など）が混じった回は、両方とも測り直す。3回とも残れば不合格のまま
+    X=[]
+    for L in(0,1):
+      c=ctx(b,w,L);g=c.new_page();er=[];g.on('pageerror',lambda x:er.append(str(x)[:80]));go(g,u);g.wait_for_timeout(4000)
+      g.add_style_tag(content='.mz-card{content-visibility:visible!important}*{animation:none!important;transition:none!important}');r=g.evaluate(OPS[op]) if OPS.get(op) else ''
+      y=g.evaluate('scrollY') if u!=U else 0
+      g.evaluate("async()=>{for(let y=0;y<document.documentElement.scrollHeight;y+=700){scrollTo(0,y);await new Promise(r=>setTimeout(r,120))}scrollTo(0,0)}");g.wait_for_timeout(900);X.append((g.evaluate(JV),r,er,y,g.evaluate('window.__wgLiteList||0')));c.close()
+    if not any('Load failed' in y or 'Failed to fetch' in y for x in X for y in x[2]):break
   A,B=X;a={x[0]:x[1:] for x in A[0][0]};q={x[0]:x[1:] for x in B[0][0]};see=lambda t:t[2]*t[3]>0
   # 日付の文字の大きさは、今までの方式では開くたびに12pxと13pxが入れ替わることがあるため、カードの日付は位置と大きさ（2pxまで）で比べる
   def dif(k):

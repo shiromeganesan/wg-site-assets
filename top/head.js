@@ -1,12 +1,12 @@
 /*lite top*/(function(){var W=window,D=document,H=D.documentElement,BASE='__BASE__',v='__VER__';
 if(!v||location.pathname!=='/')return;
 var iw=W.innerWidth,ap=W.CSS&&CSS.supports&&CSS.supports('word-break','auto-phrase'),wk=!ap&&/AppleWebKit/.test(navigator.userAgent)&&!/Chrom(e|ium)\//.test(navigator.userAgent);
-var V=iw<600?'-sp':iw>=1180?'-pc':'';if(!V||!(ap||wk))return;V=(ap?'c':'w')+V;
+/* 今までの方式は481px以上で余白を、320pxで改行を別に決めるため、保存した形と同じになる幅（340〜480px、1180px以上）だけで使う */var V=iw>=340&&iw<=480?'-sp':iw>=1180?'-pc':'';if(!V||!(ap||wk))return;V=(ap?'c':'w')+V;
 W.__wgLiteTop=1;
 H.lang='ja';
 /* 整形スクリプトを、実行される前に止める（保存済みの結果を使うため） */
 var OFF=/^(wgcs-top|wg-phr2|wg-orph|wg-fs|wg-topmz|wg-fmz|wg-lang|wg-slash|wg-jbr|wg-newtop|wg-topdata|wg-mzbar)$/,FN=/^wg-sitefont$/;/* FN＝機能。本文を差し替えたあとに、元の順番で動かす */
-var hs=D.createElement('style');hs.id='wg-lh';hs.textContent='html[data-wglh] body{opacity:0!important}html[data-wglh] [data-aos]{transition:none!important}html[data-wgls] body>*{display:none!important}'/* 差し替える前の本文は配置計算をしない（捨てる分の計算を省く） */;D.head.appendChild(hs);H.setAttribute('data-wglh','');H.setAttribute('data-wgls','');
+var hs=D.createElement('style');hs.id='wg-lh';hs.textContent='html[data-wglh] body{opacity:0!important}html[data-wglh] [data-aos],html[data-wglh] #section-93,html[data-wglh] #section-93 *{transition:none!important}html[data-wgls] body>*{display:none!important}'/* 見せる前はヘッダーも一度で縮める（縮む途中の高さで、ページ内リンクの止まる位置が決まるのを防ぐ） *//* 差し替える前の本文は配置計算をしない（捨てる分の計算を省く） */;D.head.appendChild(hs);H.setAttribute('data-wglh','');H.setAttribute('data-wgls','');
 var pl=D.createElement('link');pl.rel='preload';pl.as='script';
 var l2=null,p2,n2;var mo=new MutationObserver(function(r){for(var i=0;i<r.length;i++)for(var a=r[i].addedNodes,j=0;j<a.length;j++)if(a[j].nodeName==='LINK'&&/pageCustomStylesheets/.test(a[j].href)){l2=a[j];p2=l2.parentNode;n2=l2.nextSibling;l2.remove()}else if(a[j].nodeName==='SCRIPT'&&(OFF.test(a[j].id)||FN.test(a[j].id))){a[j].type='x-off';if(a[j].id==='wg-sitefont'){pl.href=a[j].src;D.head.appendChild(pl)}}});mo.observe(H,{childList:true,subtree:true});
 /* テーマCSS（7.3MB）を、一覧で使う指定だけの版に */
@@ -19,7 +19,8 @@ D.addEventListener('DOMContentLoaded',function(){
  mo.disconnect();var B=W.__wgBake;
  W.__h=function(){__HASH__};
  function run(re){var a=[].filter.call(D.querySelectorAll('script[type="x-off"]'),function(x){return re.test(x.id)}),i=0;(function nx(){for(;i<a.length;){var x=a[i++],y=D.createElement('script');y.id=x.id;if(x.src){y.async=false;y.src=x.src;if(x.id==='wg-sitefont'||x.id==='wg-jbr'){y.onload=y.onerror=nx;x.replaceWith(y);return}}else y.textContent=x.textContent;x.replaceWith(y)}fin()})()}
- function fin(){var ok=0;function show(){if(ok)return;ok=1;/* 最初の区画は、出した直後に薄くなる演出を付けない */var z=D.getElementById('section-97');if(z)['data-aos','data-aos-duration'].forEach(function(k){z.removeAttribute(k);[].forEach.call(z.querySelectorAll('['+k+']'),function(e){e.removeAttribute(k)})});requestAnimationFrame(function(){requestAnimationFrame(function(){H.removeAttribute('data-wglh')})})}
+ function fin(){var ok=0;function show(){if(ok)return;ok=1;/* 最初の区画は、出した直後に薄くなる演出を付けない */var z=D.getElementById('section-97');if(z)['data-aos','data-aos-duration'].forEach(function(k){z.removeAttribute(k);[].forEach.call(z.querySelectorAll('['+k+']'),function(e){e.removeAttribute(k)})});/* ページ内リンクで開かれたときは、見せる前に行き先の区画をヘッダーのすぐ下にそろえる（今までの方式と同じ位置。別の位置へ戻ってきたときは動かさない） */function al(){var q=null,h=D.getElementById('section-93'),d;try{q=location.hash.length>1&&D.getElementById(decodeURIComponent(location.hash.slice(1)))}catch(e){}if(!q||!h)return;d=q.getBoundingClientRect().top-h.getBoundingClientRect().height;if(Math.abs(d)>1&&Math.abs(d)<=60)W.scrollBy(0,d)}
+  al();requestAnimationFrame(function(){requestAnimationFrame(function(){al();H.removeAttribute('data-wglh')})})}
   /* 書体が間に合わないときは、あとから差し替わらないよう書体ごと外して出す（ちらつき防止） */
   if(!B||!W.__wgLiteTop){if(D.fonts&&D.fonts.ready)D.fonts.ready.then(show);else show();setTimeout(show,2500);return}
   /* 最初の画面に入る画像がそろってから出す（あとから現れるのを防ぐ） */
