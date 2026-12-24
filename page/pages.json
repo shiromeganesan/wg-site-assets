@@ -9,8 +9,7 @@
  },
  "marketing": {
   "u": "marketing/",
-  "t": "a",
-  "stop": 1
+  "t": "a"
  },
  "about": {
   "u": "about/",
@@ -18,18 +17,15 @@
  },
  "voice": {
   "u": "voice/",
-  "t": "a",
-  "stop": 1
+  "t": "a"
  },
  "case-study": {
   "u": "case-study/",
-  "t": "a",
-  "stop": 1
+  "t": "a"
  },
  "member": {
   "u": "member/",
-  "t": "a",
-  "stop": 1
+  "t": "a"
  },
  "member-nozaki": {
   "u": "member/nozaki/",
