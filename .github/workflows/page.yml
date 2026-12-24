@@ -1,0 +1,153 @@
+name: page
+# 固定ページ（/entry/ など）の「整形済み」を保存し直す（2026-12-25 白メガネ社長の承認）。考え方は top.yml と同じ。
+# 中身・共通ファイルが変わったページだけを扱い、ページごとに合否を分ける。落ちたページだけ今までの方式に戻す（page/publish.py）。
+on:
+  push:
+    branches: [main]
+    paths: ['site-font.js','page/**','forms/**','.github/workflows/page.yml']
+  schedule:
+    - cron: '7,37 * * * *'
+  workflow_dispatch:
+permissions: { contents: write, pages: write }
+concurrency: { group: page, cancel-in-progress: false }
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs: { go: '${{ steps.s.outputs.go }}', chunks: '${{ steps.s.outputs.chunks }}', sha: '${{ steps.s.outputs.sha }}' }
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - id: s
+        run: |
+          cd page; python3 page.py fetch | tee f.txt; tail -2 f.txt >> $GITHUB_OUTPUT; echo "sha=$(git rev-parse HEAD)" >> $GITHUB_OUTPUT
+          cat head.js page.py theme.css color-a.css color-b.css pages.json | md5sum | cut -c1-10 | tr -d '\n' > src/ld
+      - uses: actions/upload-artifact@v4
+        with: { name: src, path: page/src/ }
+  mac:
+    needs: fetch
+    if: needs.fetch.outputs.go == '1'
+    strategy: &mx
+      fail-fast: false
+      matrix: { c: '${{ fromJSON(needs.fetch.outputs.chunks) }}' }
+    runs-on: macos-latest
+    timeout-minutes: 60
+    env: &ch { CHUNK: '${{ matrix.c }}' }
+    steps: &bake
+      - uses: actions/checkout@v4
+        with: { ref: '${{ needs.fetch.outputs.sha }}' }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - uses: actions/download-artifact@v4
+        with: { name: src, path: page/src }
+      - run: |
+          if [ "$RUNNER_OS" = Linux ]; then sudo apt-get update -q >/dev/null; sudo apt-get install -y -q fonts-noto-cjk >/dev/null; fi
+          pip install -q playwright
+          if [ "$RUNNER_OS" = Linux ]; then playwright install --with-deps chromium >/dev/null; else playwright install chromium webkit; fi
+          cd page; if [ "$RUNNER_OS" = Linux ]; then python3 page.py bake c-sp; else python3 page.py bake c-pc,w-sp,w-pc; fi
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with: { name: 'raw-${{ runner.os }}-${{ matrix.c }}', path: page/out/, overwrite: true }
+  # 混んで取れないときは、別の種類のMacで
+  mac2:
+    needs: [fetch, mac]
+    if: ${{ !cancelled() && needs.fetch.outputs.go == '1' && needs.mac.result != 'success' }}
+    strategy: *mx
+    runs-on: macos-15-intel
+    timeout-minutes: 60
+    env: *ch
+    steps: *bake
+  linux:
+    needs: fetch
+    if: needs.fetch.outputs.go == '1'
+    strategy: *mx
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env: *ch
+    steps: *bake
+  compile:
+    needs: [fetch, mac, mac2, linux]
+    if: ${{ !cancelled() && needs.fetch.outputs.go == '1' && needs.linux.result != 'skipped' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: '${{ needs.fetch.outputs.sha }}' }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - uses: actions/setup-node@v4
+        with: { node-version: '20' }
+      - uses: actions/download-artifact@v4
+        with: { name: src, path: page/src }
+      - uses: actions/download-artifact@v4
+        with: { pattern: 'raw-*', path: page/out, merge-multiple: true }
+      - run: pip install -q fonttools brotli && cd page && npm i --no-save --prefix . @expo-google-fonts/shippori-mincho-b1 >/dev/null && python3 page.py compile && node --check dist/lite-page.js
+      - uses: actions/upload-artifact@v4
+        with: { name: dist, path: page/dist/ }
+  verify:
+    needs: [fetch, compile]
+    if: ${{ !cancelled() && needs.compile.result == 'success' }}
+    strategy: &vx
+      fail-fast: false
+      matrix: { c: '${{ fromJSON(needs.fetch.outputs.chunks) }}', e: [chromium, webkit] }
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env: *ch
+    steps: &verify
+      - uses: actions/checkout@v4
+        with: { ref: '${{ needs.fetch.outputs.sha }}' }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - uses: actions/download-artifact@v4
+        with: { name: src, path: page/src }
+      - uses: actions/download-artifact@v4
+        with: { name: dist, path: page/dist }
+      - run: |
+          if [ "$RUNNER_OS" = Linux ]; then sudo apt-get update -q >/dev/null; sudo apt-get install -y -q fonts-noto-cjk >/dev/null; D=--with-deps; S=; else S=--nospeed; fi
+          pip install -q playwright; playwright install $D ${{ matrix.e }} >/dev/null
+          cd page; python3 page.py verify ${{ matrix.e }} $S
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: 'log-${{ matrix.c }}-${{ runner.os }}-${{ runner.arch }}-${{ matrix.e }}', path: page/res/, overwrite: true }
+  vmac:
+    needs: [fetch, compile]
+    if: ${{ !cancelled() && needs.compile.result == 'success' }}
+    strategy: *vx
+    runs-on: macos-latest
+    timeout-minutes: 90
+    env: *ch
+    steps: *verify
+  # 混んで取れないときは、別の種類のMacで
+  vmac2:
+    needs: [fetch, compile, vmac]
+    if: ${{ !cancelled() && needs.compile.result == 'success' && needs.vmac.result != 'success' }}
+    strategy: *vx
+    runs-on: macos-15-intel
+    timeout-minutes: 90
+    env: *ch
+    steps: *verify
+  publish:
+    needs: [fetch, compile, verify, vmac, vmac2]
+    if: ${{ !cancelled() && needs.compile.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/download-artifact@v4
+        with: { name: src, path: page/src }
+      - uses: actions/download-artifact@v4
+        with: { name: dist, path: page/dist }
+      - continue-on-error: true
+        uses: actions/download-artifact@v4
+        with: { pattern: 'log-*', path: page/logs }
+      - env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          git config user.name bake-bot; git config user.email noreply@github.com
+          for i in 1 2 3 4 5; do
+            git fetch -q origin main; git reset -q --hard origin/main
+            python3 page/publish.py || exit 1
+            git add -A b lite-page.js page/state.json page/log; git diff --cached --quiet && exit 0
+            git commit -qF page/msg.txt; git push -q origin HEAD:main && { gh api -X POST repos/${{ github.repository }}/pages/builds || true; exit 0; }; sleep 5
+          done
+          exit 1

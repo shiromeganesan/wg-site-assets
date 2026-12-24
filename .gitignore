@@ -14,3 +14,12 @@ top/node_modules/
 top/ch.txt
 top/msg.txt
 top/__pycache__/
+page/src/
+page/out/
+page/dist/
+page/logs/
+page/res/
+page/node_modules/
+page/msg.txt
+page/f.txt
+page/__pycache__/

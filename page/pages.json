@@ -1,0 +1,94 @@
+{
+ "entry": {
+  "u": "entry/",
+  "t": "b",
+  "form": "#wgent-entry",
+  "dep": [
+   "forms/entform.js"
+  ]
+ },
+ "marketing": {
+  "u": "marketing/",
+  "t": "a",
+  "stop": 1
+ },
+ "about": {
+  "u": "about/",
+  "t": "a"
+ },
+ "voice": {
+  "u": "voice/",
+  "t": "a",
+  "stop": 1
+ },
+ "case-study": {
+  "u": "case-study/",
+  "t": "a",
+  "stop": 1
+ },
+ "member": {
+  "u": "member/",
+  "t": "a",
+  "stop": 1
+ },
+ "member-nozaki": {
+  "u": "member/nozaki/",
+  "t": "a",
+  "stop": 1
+ },
+ "member-haraguchi": {
+  "u": "member/haraguchi/",
+  "t": "a",
+  "stop": 1
+ },
+ "member-watanabe": {
+  "u": "member/watanabe/",
+  "t": "a",
+  "stop": 1
+ },
+ "member-shikami": {
+  "u": "member/shikami/",
+  "t": "a",
+  "stop": 1
+ },
+ "saas": {
+  "u": "saas/",
+  "t": "a",
+  "stop": 1
+ },
+ "faq": {
+  "u": "faq/",
+  "t": "a",
+  "stop": 1
+ },
+ "company": {
+  "u": "company/",
+  "t": "a",
+  "stop": 1
+ },
+ "business": {
+  "u": "business/",
+  "t": "a",
+  "stop": 1
+ },
+ "contact": {
+  "u": "contact/",
+  "t": "a",
+  "stop": 1
+ },
+ "recruit": {
+  "u": "recruit/",
+  "t": "a",
+  "stop": 1
+ },
+ "news": {
+  "u": "news/",
+  "t": "a",
+  "stop": 1
+ },
+ "privacy": {
+  "u": "privacy/",
+  "t": "b",
+  "stop": 1
+ }
+}
