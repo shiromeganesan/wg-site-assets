@@ -57,11 +57,11 @@ def bake(vs):
     h=g.evaluate("()=>{"+HB+"}");src=set(map(tuple,g.evaluate("[...document.querySelectorAll('style')].map(x=>[x.id,x.textContent])")));b.close()
     for v in vs:
       n,k=v.split('-');b=getattr(p,'chromium' if n=='c' else 'webkit').launch();R={}
-      for w in(((390,)*5 if k=='sp' else (1280,)*5) if n=='c' else ((390,)*3 if k=='sp' else (1280,)*3)):
+      for w in(((390,)*5 if k=='sp' else (1280,)*5) if n=='c' else ((390,)*5 if k=='sp' else (1280,)*5)):  # WebKitも5回（3回だと、/saas/ で少ないほうの整い方が保存された。2026-12-25）
         for q in range(3):
           c=b.new_context(viewport={'width':w,'height':850},is_mobile=w<600,has_touch=w<600);off(c);pin(c)
           g=c.new_page();g.route(lambda x:x==U,lambda r:r.fulfill(body=t,content_type='text/html; charset=utf-8'))
-          try:g.goto(U,timeout=60000);g.wait_for_timeout(6000);break
+          try:g.goto(U,timeout=60000);g.wait_for_timeout(8000 if n=='w' else 6000);break
           except Exception as e:
             c.close()
             if q==2:raise
@@ -79,7 +79,8 @@ def compile_():
   R={v:json.load(open(f'{OUT}{v}.json')) for v in('c-sp','c-pc','w-sp','w-pc')};assert len({x['h'] for x in R.values()})==1
   os.makedirs('dist/b',exist_ok=True)
   # 飾りの記号（メニューの×など）も書体に入れる
-  CH=set('あ0123456789%.,〜～（）「」、。？！｜・ もっと見る残り本×→＋－／›無料約分')
+  # o と O は必ず入れる。Linuxの文字描画（FreeType）は英字の太さの基準を o から測るため、無いと「S」などの幅が1pxずつ変わる（/saas/ の見出し。2026-12-25）
+  CH=set('Oo')|set('あ0123456789%.,〜～（）「」、。？！｜・ もっと見る残り本×→＋－／›無料約分')
   for v,x in R.items():
     CH|=set(x.pop('ch'));x.pop('same')
     # 画面の幅から計算された大きさは、px のまま固定せず幅に合わせて変わる形に戻す（/company/ の地図の高さ、/business/ の下の固定ボタンの幅。2026-12-25）
@@ -199,14 +200,26 @@ def wrap(A,B):
   if len(a)!=len(b) or ''.join(map(s,a))!=''.join(map(s,b)) or m.keys()!=n.keys():return False
   if any(abs(x[1]-y[1])>3 or abs(x[2]-y[2])>8 or abs(x[4]-y[4])>2 or x[5]!=y[5] or s(x)==s(y) and abs(x[3]-y[3])>3 for x,y in zip(a,b)):return False
   return sum(s(x)!=s(y) for x,y in zip(a,b))<=4 and all(abs(m[k][i]-n[k][i])<=(8 if i==1 else 3) for k in m for i in range(4)) and all(m[k][4]==n[k][4] for k in m)
+# それでも読めなかった書体は、同じファイルをページの中で読み直す（読めないまま比べると、物差しのほうが狂う）
+FIX=r"""async()=>{const bad=[...document.fonts].filter(f=>f.status=='error');if(!bad.length)return '';const o=[];const rs=[];
+for(const s of document.styleSheets){let r;try{r=[...s.cssRules]}catch(e){try{const x=new CSSStyleSheet();x.replaceSync(await(await fetch(s.href)).text());r=[...x.cssRules]}catch(e2){continue}}rs.push(...r.filter(x=>x.type==5))}
+const nq=x=>x.replace(/["'\s]/g,'').toUpperCase();
+for(const f of bad){const k=rs.find(r=>nq(r.style.getPropertyValue('font-family'))==nq(f.family)&&r.style.getPropertyValue('font-weight')==f.weight&&nq(r.style.getPropertyValue('unicode-range'))==nq(f.unicodeRange));const u=k&&(k.style.getPropertyValue('src').match(/url\(["']?([^"')]+)/)||[])[1];let m='見つからない';if(u)try{const d=await(await fetch(u)).arrayBuffer();const n=new FontFace(f.family.replace(/["']/g,''),d,{weight:f.weight,unicodeRange:f.unicodeRange});await n.load();document.fonts.add(n);m='直した'}catch(e){m=String(e).slice(0,60)}o.push(f.weight+f.unicodeRange.slice(0,24)+(u||'').slice(-14)+m)}
+return o.join(' / ')}"""
+WHY="t=>[...document.querySelectorAll('h1,h2,h3,h4,p,li,dt,dd,a')].filter(e=>e.textContent.replace(/[\\s\\u2060\\u200b]/g,'').includes(t)).slice(-1).map(e=>{const w=document.createTreeWalker(e,4),R=document.createRange(),o=[];let n;while(n=w.nextNode())for(let i=0;i<n.data.length&&o.length<40;i++){R.setStart(n,i);R.setEnd(n,i+1);const r=R.getBoundingClientRect();o.push(n.data[i]+Math.round(r.left*10)/10)}return e.outerHTML.replace(/\\u2060/g,'_').slice(0,500)+' '+o.join(' ')})[0]"
 def look1(b,e,w,op,u,B0,last):
   X=[]
   for L in((0,) if B0 else (0,1)):
     c=ctx(b,w,L);gfont(c);g=c.new_page();er=[];g.on('pageerror',lambda x:er.append(str(x)[:80]));go(g,u);g.wait_for_timeout(6000)
+    fx=g.evaluate(FIX)
+    if fx:g.wait_for_timeout(500);last and print('      書体を読み直した','保存' if L else '今',fx)
     g.add_style_tag(content='.mz-card{content-visibility:visible!important}*{animation:none!important;transition:none!important}');r=g.evaluate(OPS[op]) if OPS.get(op) else ''
     hd=g.evaluate("Math.round(document.querySelector('.p-header-fixed').getBoundingClientRect().height)") if u!=U else None  # 保存の側が、ヘッダーのすぐ下（本来の位置）に止まっていればよい。今までの方式は、縮む途中で決まって最大22pxずれることがある
     y=g.evaluate("i=>Math.round(document.getElementById(i).getBoundingClientRect().top)",u.split('#')[1]) if u!=U else 0  # ページ内リンクは、行き先の区画が画面のどこに出るかで比べる（ページの高さは今までの方式では開くたびに変わる）
-    g.evaluate("async()=>{for(let y=0;y<document.documentElement.scrollHeight;y+=700){scrollTo(0,y);await new Promise(r=>setTimeout(r,120))}scrollTo(0,0)}");g.wait_for_timeout(900);X.append((g.evaluate(JV),r,er,y,g.evaluate('window.__wgLitePage||0'),g.evaluate("[...document.fonts].filter(f=>f.status=='error'||f.status=='loading').map(f=>f.family+f.weight+f.status).slice(0,4)")));c.close()
+    # 今までの方式が落ち着いたあとに同じ行き先へ飛び直した位置＝本来の位置。開いた直後は、整う途中に飛ぶので最大10pxずれる回がある（/news/）
+    st=g.evaluate("i=>{const e=document.getElementById(i);scrollTo(0,0);e.scrollIntoView();return Math.round(e.getBoundingClientRect().top)}",u.split('#')[1]) if u!=U else None
+    if u!=U:g.wait_for_timeout(900);st=g.evaluate("i=>{const e=document.getElementById(i);e.scrollIntoView();return Math.round(e.getBoundingClientRect().top)}",u.split('#')[1])
+    g.evaluate("async()=>{for(let y=0;y<document.documentElement.scrollHeight;y+=700){scrollTo(0,y);await new Promise(r=>setTimeout(r,120))}scrollTo(0,0)}");g.wait_for_timeout(900);X.append((g.evaluate(JV),r,er,y,g.evaluate('window.__wgLitePage||0'),g.evaluate("[...document.fonts].filter(f=>f.status=='error'||f.status=='loading').map(f=>f.family+f.weight+f.status).slice(0,4)"),st));c.close()
   A,B=(X[0],B0) if B0 else X;a={x[0]:x[1:] for x in A[0][0]};q={x[0]:x[1:] for x in B[0][0]};see=lambda t:t[2]*t[3]>0
   # 日付の文字の大きさは、今までの方式では開くたびに12pxと13pxが入れ替わることがあるため、カードの日付は位置と大きさ（2pxまで）で比べる
   def dif(k):
@@ -218,10 +231,13 @@ def look1(b,e,w,op,u,B0,last):
     return x[4]!=y[4] 
   ch=[k for k in a if k in q and dif(k)];mi=[k for k in a if k not in q and see(a[k]) and not k.startswith('SPAN|||')]
   if (ch or mi) and C0.get('wrapok') and e=='webkit' and w>=1180 and sys.platform=='linux' and wrap(A[0][0],B[0][0]):print('例外（改行の位置だけの違い）',mi[:2],[k[:40] for k in ch[:3]]);ch=[];mi=[]
-  good=B[4]==1 and not ch and not mi and abs(A[0][1]-B[0][1])<=8 and B[0][2]<=0 and A[1]==B[1] and A[2]==B[2] and (abs(A[3]-B[3])<=8 or hd is not None and abs(B[3]-hd)<=2)
+  good=B[4]==1 and not ch and not mi and abs(A[0][1]-B[0][1])<=8 and B[0][2]<=0 and A[1]==B[1] and A[2]==B[2] and (abs(A[3]-B[3])<=8 or hd is not None and abs(B[3]-hd)<=2 or A[6] is not None and abs(B[3]-A[6])<=2)
   if not good and not last:return B,False
   ok(good,f'見た目 {e} {w} {op}{u[len(U):]} 高さ {A[0][1]}/{B[0][1]} はみ出し {B[0][2]} 比較 {len(a)} 違い {len(ch)} 消えた {mi[:2]} 結果 {A[1]}/{B[1]} 位置 {A[3]}/{B[3]} エラー {B[2]}')
   for k in ch[:5]:print('     ',k[:70],a[k],q[k])
+  if ch and not good and len(ch)<=4 and ch[0].startswith('字|'):  # 原因を追えるように、違った行の中身と1文字ずつの位置を残す
+    for L in(0,1):
+      c=ctx(b,w,L);gfont(c);g=c.new_page();go(g);g.wait_for_timeout(6000);print('      中身','保存' if L else '今',g.evaluate(WHY,ch[0][2:].rsplit('#',1)[0]));c.close()
   if not good:print('      書体の読み込み残り 今',A[5] if len(A)>5 else '','保存',B[5])
   return B,True
 def func1(b,e,w):
@@ -242,15 +258,17 @@ def func1(b,e,w):
     o['固定ボタンとヘッダー']=v;g.evaluate("scrollTo(0,0)")
     g.evaluate("document.addEventListener('click',e=>{if(e.target.closest('a'))e.preventDefault()})");c.route(lambda x:True,lambda r:r.fulfill(status=204,body='') if r.request.is_navigation_request() else r.fallback())
     g.evaluate("[...document.querySelectorAll('a[href*=\"/entry\"],a[href*=\"/business\"],a[href*=\"/magazine\"],a[href*=\"/case-study\"],a[href*=\"/member\"]')].forEach(a=>a.click())");g.wait_for_timeout(500);o['計測']=sorted(set(g.evaluate('__g')))
-    g.evaluate("scrollTo(0,1800)");g.wait_for_timeout(500);c.unroute_all();off(c);pin(c);c.route(lambda x:x==U,lambda r:r.fulfill(body=page() if not L else put(page()),content_type='text/html; charset=utf-8'));serve(c);a=U+'faq/';g.route(lambda x:x==a,lambda r:r.fulfill(body='<title>x</title>x',content_type='text/html'));g.goto(a);g.go_back();g.wait_for_timeout(4000);o['戻ったときの位置']=round(g.evaluate('scrollY')/40)
+    g.evaluate("scrollTo(0,1800)");g.wait_for_timeout(500);y0=round(g.evaluate('scrollY')/40);c.unroute_all();off(c);pin(c);c.route(lambda x:x==U,lambda r:r.fulfill(body=page() if not L else put(page()),content_type='text/html; charset=utf-8'));serve(c);a=U+'faq/';g.route(lambda x:x==a,lambda r:r.fulfill(body='<title>x</title>x',content_type='text/html'));g.goto(a);g.go_back();g.wait_for_timeout(4000);o['戻ったときの位置']=round(g.evaluate('scrollY')/40);o['_y0']=y0
     c.close();R.append(o)
   return R
 def func(b,e,w):
   for q in range(3):  # 固定ボタンの出し入れは、検査の機械で動きが始まらない回がある。違ったときだけ両方を測り直し、3回とも違えば不合格
     R=func1(b,e,w)
     if R[0]['固定ボタンとヘッダー']==R[1]['固定ボタンとヘッダー']:break
+  y0=R[1].pop('_y0');R[0].pop('_y0')
   for k in R[0]:
-    s=k!='戻ったときの位置' and R[0][k]==R[1][k] or k=='戻ったときの位置' and abs(R[0][k]-R[1][k])<=1
+    # 今までの方式は、短いページだと元の位置まで戻りきらない回がある（/privacy/）。離れる前にいた位置へ戻っていれば正しい
+    s=k!='戻ったときの位置' and R[0][k]==R[1][k] or k=='戻ったときの位置' and (abs(R[0][k]-R[1][k])<=1 or abs(R[1][k]-y0)<=1)
     ok(s,f'機能 {e} {w} {k} 今={str(R[0][k])[:200 if s else 900]} 保存={str(R[1][k])[:200 if s else 900]}')
 def speed(b,w,th,lim):
   R={0:[],1:[]}
