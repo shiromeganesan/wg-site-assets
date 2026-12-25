@@ -1,4 +1,4 @@
-/*lite page*/(function(){var W=window,D=document,H=D.documentElement,BASE='https://shiromeganesan.github.io/wg-site-assets/',L={"about":["about","80d8f9f4","a",0],"marketing":["marketing","53aed422","a",0],"member/nozaki":["member-nozaki","5f4feab2","a",0],"member/shikami":["member-shikami","683722b8","a",0],"member/watanabe":["member-watanabe","6f93728c","a",0],"news":["news","cb240f03","a",0]}[location.pathname.replace(/^\/|\/$/g,'')];
+/*lite page*/(function(){var W=window,D=document,H=D.documentElement,BASE='https://shiromeganesan.github.io/wg-site-assets/',L={"about":["about","dc72f0c5","a",0],"business":["business","e854a3b9","a",0],"case-study":["case-study","561eb642","a",1],"company":["company","029b7b67","a",0],"entry":["entry","2c5318a7","b",1],"faq":["faq","d1bd47ca","a",0],"marketing":["marketing","ff96726c","a",0],"member":["member","f58aa531","a",1],"member/nozaki":["member-nozaki","4b7b5f8a","a",0],"member/shikami":["member-shikami","c8424623","a",0],"member/watanabe":["member-watanabe","d958ab25","a",0],"recruit":["recruit","392ed531","a",0]}[location.pathname.replace(/^\/|\/$/g,'')];
 if(!L)return;var SL=L[0],v=L[1];
 var iw=W.innerWidth,ap=W.CSS&&CSS.supports&&CSS.supports('word-break','auto-phrase'),wk=!ap&&/AppleWebKit/.test(navigator.userAgent)&&!/Chrom(e|ium)\//.test(navigator.userAgent);
 /* 今までの方式は481px以上で余白を、320pxで改行を別に決めるため、保存した形と同じになる幅（340〜480px、1180px以上）だけで使う */var V=iw>=340&&iw<=480?'-sp':iw>=1180?'-pc':'';if(!V||!(ap||wk)||(V==='-pc'&&L[3]))return;/* L[3]：PCでは今までの方式のほうが速いページ */V=(ap?'c':'w')+V;
@@ -17,6 +17,7 @@ if(l){s=D.createElement('style');s.id='wg-themelite';s.textContent="@charset \"U
 function fa(){return Promise.all([].slice.call(Array.from(D.fonts||[])).filter(function(f){return /FontAwesome/.test(f.family)}).map(function(f){return f.load()['catch'](function(){})}))}
 /* 明朝は、一覧で使う字だけの書体を先に読む */
 var F='"Shippori Mincho B1"',ff=D.createElement('style');ff.id='wg-lf';ff.textContent=[500,700].map(function(w){var u=BASE+'b/p-'+SL+'-'+w+'.woff2?'+v,q=D.createElement('link');q.rel='preload';q.as='font';q.type='font/woff2';q.crossOrigin='';q.href=u;D.head.appendChild(q);return '@font-face{font-family:'+F+';font-weight:'+w+';font-display:block;src:url('+u+') format("woff2")}'}).join('');D.head.appendChild(ff);
+/* ヘッダーのロゴは、本文を読む前に取りに行く（あとから現れるちらつきを防ぐ） */{var lg=D.createElement('link');lg.rel='preload';lg.as='image';lg.setAttribute('fetchpriority','high');lg.href='https://cdn.peraichi.com/userData/6127196d-7288-470c-85bf-4ab80a000af9/img/29a2279b-8547-4a18-a12e-9a18db986c1b/wg_logo_official.png';D.head.appendChild(lg)}
 D.write('<script src="'+BASE+'b/p-'+SL+'-'+V+'.js?'+v+'"><\/script>');
 /* 照合は、ほかの処理が文字やボタンを書き換える前の、いちばん早い時点で行う（/business/・/recruit/ は上のボタンを書き換える処理がある） */
 W.addEventListener('DOMContentLoaded',function(){W.__h0=(function(){let h=5381;const S=[...document.body.children].filter(x=>/^section-/.test(x.id));for(const s of S){const w=document.createTreeWalker(s,5);let n;while(n=w.nextNode()){let t='';if(n.nodeType==3){if(/^(SCRIPT|STYLE)$/.test(n.parentNode.nodeName))continue;t=n.data.replace(/\s+/g,'')}else if(n.nodeName=='A')t=n.getAttribute('href')||'';else if(n.nodeName=='IMG')t=(n.getAttribute('data-src')||n.getAttribute('src')||'').slice(-60);for(let i=0;i<t.length;i++)h=(h*33+t.charCodeAt(i))>>>0}}return h.toString(36)})()},true);
@@ -41,7 +42,7 @@ D.addEventListener('DOMContentLoaded',function(){
   if(!B||!W.__wgLitePage){if(D.fonts&&D.fonts.ready)D.fonts.ready.then(show);else show();setTimeout(show,2500);return}
   /* 最初の画面に入る画像がそろってから出す（あとから現れるのを防ぐ） */
   var im=[].filter.call(D.images,function(i){if(i.closest('#mz-bar'))return false;var r=i.getBoundingClientRect();return i.src&&r.width>0&&r.top<innerHeight&&r.bottom>=0&&getComputedStyle(i).display!=='none'}).map(function(i){return i.complete?0:new Promise(function(r){i.addEventListener('load',r);i.addEventListener('error',r)})});
-  var ip=Promise.race([Promise.all(im),new Promise(function(r){setTimeout(r,1200)})]);
+  var ip=Promise.race([Promise.all(im),new Promise(function(r){setTimeout(r,2000)})]);
   Promise.all([500,700].map(function(w){return D.fonts.load(w+' 20px '+F,'\u3042')}).concat(ip,fa())).then(function(){rd=1;show()},function(){ff.remove();show()});setTimeout(function(){if(!ok&&!rd){ff.remove();show()}},2500)}/* rd：書体は届いている（あとはフォームの部品待ち）。このときは書体を外さない（2026-12-25） */
  if(!B||W.__h0!==B.h){/* 一覧が保存後に直されている：今までの方式で表示 */
   W.__wgLitePage=0;H.removeAttribute('data-wgls');if(l){l.disabled=false;s.remove()}if(l2)p2.insertBefore(l2,n2&&n2.parentNode===p2?n2:null);run(0);return}

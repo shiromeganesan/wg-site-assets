@@ -4,9 +4,9 @@ OK フォーム chromium 入力後の表示 今=['BUTTON:ファイルを選択',
 OK フォーム chromium 送信の中身 今=['{"files":[],"token":"wgtv_tSzt2a6trBaNYZzJeLbhJo9Ar2d6OezU","src":"rec","dry":true,"rc":"テスト 太郎",,"website":"","name":"テスト 太郎","kana":"テスト タロウ","birth":"2009/ 保存=['{"files":[],"token":"wgtv_tSzt2a6trBaNYZzJeLbhJo9Ar2d6OezU","src":"rec","dry":true,"rc":"テスト 太郎",,"website":"","name":"テスト 太郎","kana":"テスト タロウ","birth":"2009/
 OK フォーム chromium 送信できた 今=1 保存=1
 OK フォーム chromium エラー 今=[] 保存=[]
-OK ちらつき chromium 390   保存方式=1 コマ=371 検知=1 変化=[] エラー=[]
-OK ちらつき chromium 390 書体遅れ  保存方式=1 コマ=545 検知=1 変化=[] エラー=[]
-OK ちらつき chromium 390  初めての人 保存方式=1 コマ=377 検知=1 変化=[] エラー=[]
+OK ちらつき chromium 390   保存方式=1 コマ=367 検知=1 変化=[] エラー=[]
+OK ちらつき chromium 390 書体遅れ  保存方式=1 コマ=550 検知=1 変化=[] エラー=[]
+OK ちらつき chromium 390  初めての人 保存方式=1 コマ=356 検知=1 変化=[] エラー=[]
 OK メニューの＋ chromium 390 今 [True, False, True, False, True, False, True, False]
 OK メニューの＋ chromium 390 保存 [True, False, True, False, True, False, True, False]
 OK 機能 chromium 390 言語 今=ja 保存=ja
@@ -23,9 +23,9 @@ OK 押せるか chromium 390 部品 65 押した 20 変化あり 16 かぶり []
 OK 見た目 chromium 390 開いた直後 高さ 7319/7319 はみ出し 0 比較 612 違い 0 消えた [] 結果 / 位置 0/0 エラー []
 OK 見た目 chromium 390 メニューの中を開く 高さ 7319/7319 はみ出し 0 比較 633 違い 0 消えた [] 結果 21/21 位置 0/0 エラー []
 OK 見た目 chromium 390 #section-24 高さ 7319/7319 はみ出し 0 比較 612 違い 0 消えた [] 結果 / 位置 67/67 エラー []
-OK ちらつき chromium 1280   保存方式=1 コマ=365 検知=1 変化=[] エラー=[]
-OK ちらつき chromium 1280 書体遅れ  保存方式=1 コマ=538 検知=1 変化=[] エラー=[]
-OK ちらつき chromium 1280  初めての人 保存方式=1 コマ=365 検知=1 変化=[] エラー=[]
+OK ちらつき chromium 1280   保存方式=1 コマ=380 検知=1 変化=[] エラー=[]
+OK ちらつき chromium 1280 書体遅れ  保存方式=1 コマ=527 検知=1 変化=[] エラー=[]
+OK ちらつき chromium 1280  初めての人 保存方式=1 コマ=369 検知=1 変化=[] エラー=[]
 OK 機能 chromium 1280 言語 今=ja 保存=ja
 OK 機能 chromium 1280 下に進んだときのヘッダーの高さ 今=70 保存=70
 OK 機能 chromium 1280 リンク全部 今=40 3579771568 保存=40 3579771568
@@ -45,7 +45,7 @@ OK 見た目 chromium 430 開いた直後 高さ 7114/7114 はみ出し 0 比較
 OK 見た目 chromium 1440 開いた直後 高さ 5644/5644 はみ出し 0 比較 587 違い 0 消えた [] 結果 / 位置 0/0 エラー []
 OK 今までの方式の幅 chromium 320 保存方式=0 隠れたまま=False はみ出し 0 エラー=[]
 OK 今までの方式の幅 chromium 820 保存方式=0 隠れたまま=False はみ出し 0 エラー=[]
-OK 速さ 390 今 2484ms 保存 1793ms（上限 2500ms）
-OK 速さ 1280 今 2173ms 保存 1796ms（上限 2000ms）
+OK 速さ 390 今 2302ms 保存 1908ms（上限 2500ms）
+OK 速さ 1280 今 2255ms 保存 1717ms（上限 2000ms）
 不合格 0
 終了 0

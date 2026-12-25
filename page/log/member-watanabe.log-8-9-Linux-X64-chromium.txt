@@ -1,5 +1,5 @@
-OK ちらつき chromium 390   保存方式=1 コマ=398 検知=1 変化=[] エラー=[]
-OK ちらつき chromium 390 書体遅れ  保存方式=1 コマ=527 検知=1 変化=[] エラー=[]
+OK ちらつき chromium 390   保存方式=1 コマ=402 検知=1 変化=[] エラー=[]
+OK ちらつき chromium 390 書体遅れ  保存方式=1 コマ=528 検知=1 変化=[] エラー=[]
 OK ちらつき chromium 390  初めての人 保存方式=1 コマ=402 検知=1 変化=[] エラー=[]
 OK メニューの＋ chromium 390 今 [True, False, True, False, True, False, True, False]
 OK メニューの＋ chromium 390 保存 [True, False, True, False, True, False, True, False]
@@ -39,7 +39,7 @@ OK 見た目 chromium 430 開いた直後 高さ 10411/10411 はみ出し 0 比�
 OK 見た目 chromium 1440 開いた直後 高さ 7916/7916 はみ出し 0 比較 719 違い 0 消えた [] 結果 / 位置 0/0 エラー []
 OK 今までの方式の幅 chromium 320 保存方式=0 隠れたまま=False はみ出し 0 エラー=[]
 OK 今までの方式の幅 chromium 820 保存方式=0 隠れたまま=False はみ出し 0 エラー=[]
-OK 速さ 390 今 2436ms 保存 1281ms（上限 2500ms）
-OK 速さ 1280 今 1702ms 保存 1099ms（上限 2000ms）
+OK 速さ 390 今 3045ms 保存 1646ms（上限 2500ms）
+OK 速さ 1280 今 2168ms 保存 1539ms（上限 2000ms）
 不合格 0
 終了 0
