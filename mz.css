@@ -333,3 +333,22 @@ html body article.wgmz:not(#z0):not(#z1):not(#z2) .mz-sodan p.mz-sodann{margin-t
 html body .wgmz:not(#zz0):not(#zz1):not(#zz2) a#mz-salchk .t,html body .wgmz:not(#zz0):not(#zz1):not(#zz2) a#mz-salchk .t *{font-family:"Shippori Mincho B1","Yu Mincho",YuMincho,"Hiragino Mincho ProN","Noto Serif JP",serif!important}html body .wgmz:not(#zz0):not(#zz1):not(#zz2) a#mz-salchk .t{line-height:1.55!important}
 
 /*footer 1223*/@media(max-width:768px){html body .wg-fnav ul{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;column-gap:8px}html body .wg-fnav li{min-width:0}html body .wg-fnav a:is(#wgz,a){flex-wrap:wrap;align-content:center;height:100%;box-sizing:border-box;min-height:46px;padding:4px 6px!important;line-height:1.5!important}}
+
+/* letters card 1226：記事末の「コンサルタントからの手紙」（a.wgltr、本文に直接書く）。白メガネ社長OK 2026-12-26 */
+html body .wgmz:not(#zz0):not(#zz1):not(#zz2) .wgltr,html body .wgmz:not(#zz0):not(#zz1):not(#zz2) .wgltr *{box-sizing:border-box!important}
+html body .wgmz:not(#zz0):not(#zz1):not(#zz2) a.wgltr{position:relative!important;display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;gap:6px 14px!important;background:#fff!important;border:1px solid #d5dfe9!important;padding:18px 20px 26px!important;margin:32px 0!important;color:#1f2a37!important;text-decoration:none!important;box-shadow:0 4px 12px rgba(6,48,103,.08)!important}
+html body .wgmz:not(#zz0):not(#zz1):not(#zz2) a.wgltr::after{content:""!important;position:absolute!important;inset:auto 0 0 0!important;height:7px!important;background:repeating-linear-gradient(115deg,#063067 0 14px,#fff 14px 24px,#7fb3de 24px 38px,#fff 38px 48px)!important}
+html body .wgmz:not(#zz0):not(#zz1):not(#zz2) a.wgltr:hover{background:#f5f9fc!important}
+html body .wgmz:not(#zz0):not(#zz1):not(#zz2) a.wgltr:hover .t{text-decoration:underline!important}
+html body .wgmz:not(#zz0):not(#zz1):not(#zz2) .wgltr .k,html body .wgmz:not(#zz0):not(#zz1):not(#zz2) .wgltr .t,html body .wgmz:not(#zz0):not(#zz1):not(#zz2) .wgltr .h{grid-column:1/3!important}
+html body .wgmz:not(#zz0):not(#zz1):not(#zz2) .wgltr .k{font-size:13px!important;color:#566374!important;line-height:1.5!important}
+html body .wgmz:not(#zz0):not(#zz1):not(#zz2) .wgltr .t{font-size:19px!important;font-weight:700!important;color:#063067!important;line-height:1.5!important}
+html body .wgmz:not(#zz0):not(#zz1):not(#zz2) .wgltr .h{font-size:15px!important;line-height:1.8!important}
+html body .wgmz:not(#zz0):not(#zz1):not(#zz2) .wgltr .w{display:flex!important;align-items:center!important;gap:10px!important;margin-top:6px!important}
+html body .wgmz:not(#zz0):not(#zz1):not(#zz2) .wgltr .w img{width:48px!important;height:60px!important;object-fit:cover!important;margin:0!important;border-radius:0!important}
+html body .wgmz:not(#zz0):not(#zz1):not(#zz2) .wgltr .w b{display:block!important;font-size:15px!important;line-height:1.4!important}
+html body .wgmz:not(#zz0):not(#zz1):not(#zz2) .wgltr .w i{display:block!important;font-style:normal!important;font-size:11px!important;letter-spacing:.1em!important;color:#566374!important}
+html body .wgmz:not(#zz0):not(#zz1):not(#zz2) .wgltr .o{align-self:center!important;font-size:14px!important;font-weight:700!important;color:#063067!important;white-space:nowrap!important}
+html body .wgmz:not(#zz0):not(#zz1):not(#zz2) .wgltr .w b,html body .wgmz:not(#zz0):not(#zz1):not(#zz2) .wgltr .w i{white-space:nowrap!important;font-family:inherit!important}
+html body .wgmz:not(#zz0):not(#zz1):not(#zz2) .wgltr .w i{line-height:1.6!important}
+@media(max-width:360px){html body .wgmz:not(#zz0):not(#zz1):not(#zz2) .wgltr .w,html body .wgmz:not(#zz0):not(#zz1):not(#zz2) .wgltr .o{grid-column:1/3!important}html body .wgmz:not(#zz0):not(#zz1):not(#zz2) .wgltr .o{justify-self:end!important}}
