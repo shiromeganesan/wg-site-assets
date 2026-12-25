@@ -1,60 +1,60 @@
-OK ちらつき webkit 390   保存方式=1 コマ=335 検知=1 変化=[] エラー=[]
-OK ちらつき webkit 390 書体遅れ  保存方式=1 コマ=502 検知=1 変化=[] エラー=[]
-OK ちらつき webkit 390  初めての人 保存方式=1 コマ=388 検知=1 変化=[] エラー=[]
+OK ちらつき webkit 390   保存方式=1 コマ=179 検知=1 変化=[] エラー=[]
+OK ちらつき webkit 390 書体遅れ  保存方式=1 コマ=251 検知=1 変化=[] エラー=[]
+NG ちらつき webkit 390  初めての人 保存方式=1 コマ=175 検知=1 変化=[[966, 86, [["SPAN.mz-cl-n|0#55", "", "new"], ["SPAN.mzph|大手広告代理店へ#56", "", "new"], ["SPAN.mzph|転職するには？#57", "", "new"]]]] エラー=[]
 OK メニューの＋ webkit 390 今 [True, False, True, False, True, False, True, False]
 OK メニューの＋ webkit 390 保存 [True, False, True, False, True, False, True, False]
 OK 機能 webkit 390 言語 今=ja 保存=ja
 OK 機能 webkit 390 メニューの＋ 今=[True, False, True, False, True, False, True, False] 保存=[True, False, True, False, True, False, True, False]
-OK 機能 webkit 390 いいね前 今=[40, False, '5', 'false'] 保存=[40, False, '5', 'false']
-OK 機能 webkit 390 いいね 今=[[40, True, '17', 'true'], ['up'], 'https://whiteglasses.co.jp/magazine/'] 保存=[[40, True, '17', 'true'], ['up'], 'https://whiteglasses.co.jp/magazine/']
-OK 機能 webkit 390 いいね取消 今=[[40, False, '17', 'false'], ['up', 'down']] 保存=[[40, False, '17', 'false'], ['up', 'down']]
-OK 機能 webkit 390 カード 今=/magazine/agency-to-consulting/,/magazine/agency-sales-ai/,/magazine/retail-media-career/,/magazine/digital-marketing-career-change/,/magazine/offer-compare/,/m 保存=/magazine/agency-to-consulting/,/magazine/agency-sales-ai/,/magazine/retail-media-career/,/magazine/digital-marketing-career-change/,/magazine/offer-compare/,/m
+OK 機能 webkit 390 いいね前 今=[41, False, '5', 'false'] 保存=[41, False, '5', 'false']
+OK 機能 webkit 390 いいね 今=[[41, True, '17', 'true'], ['up'], 'https://whiteglasses.co.jp/magazine/'] 保存=[[41, True, '17', 'true'], ['up'], 'https://whiteglasses.co.jp/magazine/']
+OK 機能 webkit 390 いいね取消 今=[[41, False, '17', 'false'], ['up', 'down']] 保存=[[41, False, '17', 'false'], ['up', 'down']]
+OK 機能 webkit 390 カード 今=/magazine/agency-to-agency/,/magazine/agency-to-consulting/,/magazine/agency-sales-ai/,/magazine/retail-media-career/,/magazine/digital-marketing-career-change/ 保存=/magazine/agency-to-agency/,/magazine/agency-to-consulting/,/magazine/agency-sales-ai/,/magazine/retail-media-career/,/magazine/digital-marketing-career-change/
 OK 機能 webkit 390 順位 今=https://whiteglasses.co.jp/magazine/marketer-salary/マーケターの年収相場は？転職で決まった年収データと、提示額が決まるまで,https://whiteglasses.co.jp/magazine/digital-marketing-jobs/マーケティングの職種一覧。 保存=https://whiteglasses.co.jp/magazine/marketer-salary/マーケターの年収相場は？転職で決まった年収データと、提示額が決まるまで,https://whiteglasses.co.jp/magazine/digital-marketing-jobs/マーケティングの職種一覧。
-OK 機能 webkit 390 構造化データ 今=3699 保存=3699
-OK 機能 webkit 390 リンク全部 今=144 4189277233 保存=144 4189277233
+OK 機能 webkit 390 構造化データ 今=3771 保存=3771
+OK 機能 webkit 390 リンク全部 今=146 1539298367 保存=146 1539298367
 OK 機能 webkit 390 計測 今=['magazine_like', 'magazine_more', 'magazine_tag_filter', 'magazine_unlike', 'magazine_zukan_open'] 保存=['magazine_like', 'magazine_more', 'magazine_tag_filter', 'magazine_unlike', 'magazine_zukan_open']
 OK 機能 webkit 390 戻ったときの位置 今=44 保存=44
-OK 押せるか webkit 390 部品 214 押した 17 変化あり 16 かぶり [] 違い [] エラー []
-OK 見た目 webkit 390 開いた直後 高さ 7704/7704 はみ出し 0 比較 955 違い 0 消えた [] 結果 / 位置 0/0 エラー []
-OK 見た目 webkit 390 もっと見る 高さ 9286/9286 はみ出し 0 比較 955 違い 0 消えた [] 結果 True/True 位置 0/0 エラー []
-OK 見た目 webkit 390 メニュー 高さ 7704/7704 はみ出し 0 比較 955 違い 0 消えた [] 結果 5/5 位置 0/0 エラー []
-OK 見た目 webkit 390 テーマ1 高さ 7372/7372 はみ出し 0 比較 953 違い 0 消えた [] 結果 すべての記事/すべての記事 位置 0/0 エラー []
-OK 見た目 webkit 390 テーマ2 高さ 7607/7607 はみ出し 0 比較 953 違い 0 消えた [] 結果 職種図鑑/職種図鑑 位置 0/0 エラー []
-OK 見た目 webkit 390 テーマ3 高さ 7377/7377 はみ出し 0 比較 953 違い 0 消えた [] 結果 キャリアと年収/キャリアと年収 位置 0/0 エラー []
-OK 見た目 webkit 390 テーマ4 高さ 6321/6321 はみ出し 0 比較 955 違い 0 消えた [] 結果 書類・面接/書類・面接 位置 0/0 エラー []
-OK 見た目 webkit 390 #all 高さ 7375/7375 はみ出し 0 比較 956 違い 0 消えた [] 結果 / 位置 199/199 エラー []
-OK 見た目 webkit 390 #career 高さ 7379/7379 はみ出し 0 比較 954 違い 0 消えた [] 結果 / 位置 199/199 エラー []
-OK 見た目 webkit 390 #job-mkt 高さ 7612/7612 はみ出し 0 比較 954 違い 0 消えた [] 結果 / 位置 199/199 エラー []
-OK ちらつき webkit 1280   保存方式=1 コマ=387 検知=1 変化=[] エラー=[]
-OK ちらつき webkit 1280 書体遅れ  保存方式=1 コマ=470 検知=1 変化=[] エラー=[]
-OK ちらつき webkit 1280  初めての人 保存方式=1 コマ=352 検知=1 変化=[] エラー=[]
+OK 押せるか webkit 390 部品 217 押した 17 変化あり 16 かぶり [] 違い [] エラー []
+OK 見た目 webkit 390 開いた直後 高さ 7781/7781 はみ出し 0 比較 971 違い 0 消えた [] 結果 / 位置 0/0 エラー []
+OK 見た目 webkit 390 もっと見る 高さ 9520/9520 はみ出し 0 比較 971 違い 0 消えた [] 結果 True/True 位置 0/0 エラー []
+OK 見た目 webkit 390 メニュー 高さ 7781/7781 はみ出し 0 比較 971 違い 0 消えた [] 結果 5/5 位置 0/0 エラー []
+OK 見た目 webkit 390 テーマ1 高さ 7420/7420 はみ出し 0 比較 969 違い 0 消えた [] 結果 すべての記事/すべての記事 位置 0/0 エラー []
+OK 見た目 webkit 390 テーマ2 高さ 7655/7655 はみ出し 0 比較 971 違い 0 消えた [] 結果 職種図鑑/職種図鑑 位置 0/0 エラー []
+OK 見た目 webkit 390 テーマ3 高さ 7448/7448 はみ出し 0 比較 969 違い 0 消えた [] 結果 キャリアと年収/キャリアと年収 位置 0/0 エラー []
+OK 見た目 webkit 390 テーマ4 高さ 6369/6369 はみ出し 0 比較 971 違い 0 消えた [] 結果 書類・面接/書類・面接 位置 0/0 エラー []
+OK 見た目 webkit 390 #all 高さ 7423/7423 はみ出し 0 比較 972 違い 0 消えた [] 結果 / 位置 199/199 エラー []
+OK 見た目 webkit 390 #career 高さ 7451/7451 はみ出し 0 比較 970 違い 0 消えた [] 結果 / 位置 199/199 エラー []
+OK 見た目 webkit 390 #job-mkt 高さ 7660/7660 はみ出し 0 比較 970 違い 0 消えた [] 結果 / 位置 199/199 エラー []
+OK ちらつき webkit 1280   保存方式=1 コマ=166 検知=1 変化=[] エラー=[]
+OK ちらつき webkit 1280 書体遅れ  保存方式=1 コマ=237 検知=1 変化=[] エラー=[]
+NG ちらつき webkit 1280  初めての人 保存方式=1 コマ=173 検知=1 変化=[[486, 169, [["SPAN.mz-cl-n|0#54", "", "new"], ["SPAN.mzph|大手広告代理店へ#55", "", "new"], ["SPAN.mzph|転職するには？#56", "", "new"]]]] エラー=[]
 OK 機能 webkit 1280 言語 今=ja 保存=ja
 OK 機能 webkit 1280 下に進んだときのヘッダーの高さ 今=70 保存=70
-OK 機能 webkit 1280 いいね前 今=[40, False, '5', 'false'] 保存=[40, False, '5', 'false']
-OK 機能 webkit 1280 いいね 今=[[40, True, '17', 'true'], ['up'], 'https://whiteglasses.co.jp/magazine/'] 保存=[[40, True, '17', 'true'], ['up'], 'https://whiteglasses.co.jp/magazine/']
-OK 機能 webkit 1280 いいね取消 今=[[40, False, '17', 'false'], ['up', 'down']] 保存=[[40, False, '17', 'false'], ['up', 'down']]
-OK 機能 webkit 1280 カード 今=/magazine/agency-to-consulting/,/magazine/agency-sales-ai/,/magazine/retail-media-career/,/magazine/digital-marketing-career-change/,/magazine/offer-compare/,/m 保存=/magazine/agency-to-consulting/,/magazine/agency-sales-ai/,/magazine/retail-media-career/,/magazine/digital-marketing-career-change/,/magazine/offer-compare/,/m
+OK 機能 webkit 1280 いいね前 今=[41, False, '5', 'false'] 保存=[41, False, '5', 'false']
+OK 機能 webkit 1280 いいね 今=[[41, True, '17', 'true'], ['up'], 'https://whiteglasses.co.jp/magazine/'] 保存=[[41, True, '17', 'true'], ['up'], 'https://whiteglasses.co.jp/magazine/']
+OK 機能 webkit 1280 いいね取消 今=[[41, False, '17', 'false'], ['up', 'down']] 保存=[[41, False, '17', 'false'], ['up', 'down']]
+OK 機能 webkit 1280 カード 今=/magazine/agency-to-agency/,/magazine/agency-to-consulting/,/magazine/agency-sales-ai/,/magazine/retail-media-career/,/magazine/digital-marketing-career-change/ 保存=/magazine/agency-to-agency/,/magazine/agency-to-consulting/,/magazine/agency-sales-ai/,/magazine/retail-media-career/,/magazine/digital-marketing-career-change/
 OK 機能 webkit 1280 順位 今=https://whiteglasses.co.jp/magazine/marketer-salary/マーケターの年収相場は？転職で決まった年収データと、提示額が決まるまで,https://whiteglasses.co.jp/magazine/digital-marketing-jobs/マーケティングの職種一覧。 保存=https://whiteglasses.co.jp/magazine/marketer-salary/マーケターの年収相場は？転職で決まった年収データと、提示額が決まるまで,https://whiteglasses.co.jp/magazine/digital-marketing-jobs/マーケティングの職種一覧。
-OK 機能 webkit 1280 構造化データ 今=3699 保存=3699
-OK 機能 webkit 1280 リンク全部 今=144 4189277233 保存=144 4189277233
+OK 機能 webkit 1280 構造化データ 今=3771 保存=3771
+OK 機能 webkit 1280 リンク全部 今=146 1539298367 保存=146 1539298367
 OK 機能 webkit 1280 計測 今=['magazine_like', 'magazine_more', 'magazine_tag_filter', 'magazine_unlike', 'magazine_zukan_open', 'pr_impression'] 保存=['magazine_like', 'magazine_more', 'magazine_tag_filter', 'magazine_unlike', 'magazine_zukan_open', 'pr_impression']
 OK 機能 webkit 1280 戻ったときの位置 今=45 保存=45
-OK 押せるか webkit 1280 部品 214 押した 25 変化あり 24 かぶり [] 違い [] エラー []
-OK 見た目 webkit 1280 開いた直後 高さ 4823/4823 はみ出し 0 比較 954 違い 0 消えた [] 結果 / 位置 0/0 エラー []
-OK 見た目 webkit 1280 もっと見る 高さ 6455/6455 はみ出し 0 比較 954 違い 0 消えた [] 結果 True/True 位置 0/0 エラー []
-OK 見た目 webkit 1280 メニュー 高さ 4823/4823 はみ出し 0 比較 954 違い 0 消えた [] 結果 5/5 位置 0/0 エラー []
-OK 見た目 webkit 1280 テーマ1 高さ 4749/4749 はみ出し 0 比較 953 違い 0 消えた [] 結果 すべての記事/すべての記事 位置 0/0 エラー []
-OK 見た目 webkit 1280 テーマ2 高さ 4939/4939 はみ出し 0 比較 953 違い 0 消えた [] 結果 職種図鑑/職種図鑑 位置 0/0 エラー []
-OK 見た目 webkit 1280 テーマ3 高さ 4733/4733 はみ出し 0 比較 953 違い 0 消えた [] 結果 キャリアと年収/キャリアと年収 位置 0/0 エラー []
-OK 見た目 webkit 1280 テーマ4 高さ 4733/4733 はみ出し 0 比較 954 違い 0 消えた [] 結果 書類・面接/書類・面接 位置 0/0 エラー []
-OK 見た目 webkit 1280 #all 高さ 4750/4750 はみ出し 0 比較 956 違い 0 消えた [] 結果 / 位置 252/252 エラー []
-OK 見た目 webkit 1280 #career 高さ 4733/4733 はみ出し 0 比較 954 違い 0 消えた [] 結果 / 位置 252/252 エラー []
-OK 見た目 webkit 1280 #job-mkt 高さ 5220/5220 はみ出し 0 比較 953 違い 0 消えた [] 結果 / 位置 252/252 エラー []
-OK 見た目 webkit 320 開いた直後 高さ 8547/8547 はみ出し 0 比較 955 違い 0 消えた [] 結果 / 位置 0/0 エラー []
-OK 見た目 webkit 360 開いた直後 高さ 7950/7950 はみ出し 0 比較 955 違い 0 消えた [] 結果 / 位置 0/0 エラー []
-OK 見た目 webkit 375 開いた直後 高さ 7809/7809 はみ出し 0 比較 955 違い 0 消えた [] 結果 / 位置 0/0 エラー []
-OK 見た目 webkit 430 開いた直後 高さ 7427/7427 はみ出し 0 比較 955 違い 0 消えた [] 結果 / 位置 0/0 エラー []
-OK 見た目 webkit 560 開いた直後 高さ 7238/7238 はみ出し 0 比較 955 違い 0 消えた [] 結果 / 位置 0/0 エラー []
-OK 見た目 webkit 1180 開いた直後 高さ 4819/4819 はみ出し 0 比較 954 違い 0 消えた [] 結果 / 位置 0/0 エラー []
-OK 見た目 webkit 1440 開いた直後 高さ 4823/4823 はみ出し 0 比較 954 違い 0 消えた [] 結果 / 位置 0/0 エラー []
-不合格 0
+OK 押せるか webkit 1280 部品 217 押した 25 変化あり 24 かぶり [] 違い [] エラー []
+OK 見た目 webkit 1280 開いた直後 高さ 4820/4820 はみ出し 0 比較 970 違い 0 消えた [] 結果 / 位置 0/0 エラー []
+OK 見た目 webkit 1280 もっと見る 高さ 6677/6677 はみ出し 0 比較 970 違い 0 消えた [] 結果 True/True 位置 0/0 エラー []
+OK 見た目 webkit 1280 メニュー 高さ 4820/4820 はみ出し 0 比較 970 違い 0 消えた [] 結果 5/5 位置 0/0 エラー []
+OK 見た目 webkit 1280 テーマ1 高さ 4749/4749 はみ出し 0 比較 969 違い 0 消えた [] 結果 すべての記事/すべての記事 位置 0/0 エラー []
+OK 見た目 webkit 1280 テーマ2 高さ 4939/4939 はみ出し 0 比較 970 違い 0 消えた [] 結果 職種図鑑/職種図鑑 位置 0/0 エラー []
+OK 見た目 webkit 1280 テーマ3 高さ 4733/4733 はみ出し 0 比較 969 違い 0 消えた [] 結果 キャリアと年収/キャリアと年収 位置 0/0 エラー []
+OK 見た目 webkit 1280 テーマ4 高さ 4733/4733 はみ出し 0 比較 970 違い 0 消えた [] 結果 書類・面接/書類・面接 位置 0/0 エラー []
+OK 見た目 webkit 1280 #all 高さ 4750/4750 はみ出し 0 比較 972 違い 0 消えた [] 結果 / 位置 252/252 エラー []
+OK 見た目 webkit 1280 #career 高さ 4733/4733 はみ出し 0 比較 970 違い 0 消えた [] 結果 / 位置 252/252 エラー []
+OK 見た目 webkit 1280 #job-mkt 高さ 5220/5220 はみ出し 0 比較 969 違い 0 消えた [] 結果 / 位置 252/252 エラー []
+OK 見た目 webkit 320 開いた直後 高さ 8600/8600 はみ出し 0 比較 971 違い 0 消えた [] 結果 / 位置 0/0 エラー []
+OK 見た目 webkit 360 開いた直後 高さ 8050/8050 はみ出し 0 比較 971 違い 0 消えた [] 結果 / 位置 0/0 エラー []
+OK 見た目 webkit 375 開いた直後 高さ 7909/7909 はみ出し 0 比較 971 違い 0 消えた [] 結果 / 位置 0/0 エラー []
+OK 見た目 webkit 430 開いた直後 高さ 7502/7502 はみ出し 0 比較 971 違い 0 消えた [] 結果 / 位置 0/0 エラー []
+OK 見た目 webkit 560 開いた直後 高さ 7259/7259 はみ出し 0 比較 971 違い 0 消えた [] 結果 / 位置 0/0 エラー []
+OK 見た目 webkit 1180 開いた直後 高さ 4820/4820 はみ出し 0 比較 970 違い 0 消えた [] 結果 / 位置 0/0 エラー []
+OK 見た目 webkit 1440 開いた直後 高さ 4820/4820 はみ出し 0 比較 970 違い 0 消えた [] 結果 / 位置 0/0 エラー []
+不合格 2
