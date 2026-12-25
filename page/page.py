@@ -179,27 +179,7 @@ def look(b,e,w,op,u=U):
 def old(b,e,w):
   c=ctx(b,w,1);g=c.new_page();er=[];g.on('pageerror',lambda x:er.append(str(x)[:80]));go(g);g.wait_for_timeout(6000);l=g.evaluate('window.__wgLitePage||0');v=g.evaluate("document.documentElement.hasAttribute('data-wglh')||getComputedStyle(document.body).opacity!='1'");x=g.evaluate('document.documentElement.scrollWidth-innerWidth');c.close()
   ok(l==0 and not v and x<=0 and not er,f'今までの方式の幅 {e} {w} 保存方式={l} 隠れたまま={v} はみ出し {x} エラー={er}')
-# 見た目の比べで使う Google の書体は、取れるまで取り直して両方に同じものを渡す。検証機で「今までの方式」の側だけ書体の一部が読めず、文字の幅が3pxずれて /voice/ が不合格になっていた（2026-12-25）
-GF={}
-def gfont(c):
-  def h(r):
-    k=r.request.url
-    for i in range(4):
-      if k in GF:break
-      try:
-        x=r.fetch(timeout=20000);d=x.body()
-        if x.status==200 and d[:4]==b'wOF2':GF[k]=d
-      except Exception:time.sleep(.5)
-    if k in GF:r.fulfill(body=GF[k],headers={'access-control-allow-origin':'*','content-type':'font/woff2'})
-    else:r.continue_()
-  c.route(lambda x:x.startswith('https://fonts.gstatic.com/') and '.woff2' in x,h)
-# 例外（2026-12-25 白メガネ社長の承認。原口のページだけ。pages.json の wrapok）：LinuxのWebKit・PC幅では、改行の位置が違っても合格にする。
-# PCのSafariはMacにしか無く、Macで保存した改行がLinuxの書体と合わないことがあるため。全文・行数・行の位置・色・大きさ・ほかの部品は、今までどおり同じでなければ不合格
-def wrap(A,B):
-  f=lambda X:([x for x in X if x[0].startswith('字|')],{x[0]:x[1:] for x in X if not x[0].startswith('字|')});(a,m),(b,n)=f(A),f(B);s=lambda x:x[0][2:].rsplit('#',1)[0]
-  if len(a)!=len(b) or ''.join(map(s,a))!=''.join(map(s,b)) or m.keys()!=n.keys():return False
-  if any(abs(x[1]-y[1])>3 or abs(x[2]-y[2])>8 or abs(x[4]-y[4])>2 or x[5]!=y[5] or s(x)==s(y) and abs(x[3]-y[3])>3 for x,y in zip(a,b)):return False
-  return sum(s(x)!=s(y) for x,y in zip(a,b))<=4 and all(abs(m[k][i]-n[k][i])<=(8 if i==1 else 3) for k in m for i in range(4)) and all(m[k][4]==n[k][4] for k in m)
+# 書体を手元から一瞬で渡すと、今までの方式の整い方が変わってしまう（/saas/ の図の見出しが13pxでなく12pxになる）。書体は普通に読ませ、読めなかった分だけあとで読み直す（2026-12-25）
 # それでも読めなかった書体は、同じファイルをページの中で読み直す（読めないまま比べると、物差しのほうが狂う）
 FIX=r"""async()=>{const bad=[...document.fonts].filter(f=>f.status=='error');if(!bad.length)return '';const o=[];const rs=[];
 for(const s of document.styleSheets){let r;try{r=[...s.cssRules]}catch(e){try{const x=new CSSStyleSheet();x.replaceSync(await(await fetch(s.href)).text());r=[...x.cssRules]}catch(e2){continue}}rs.push(...r.filter(x=>x.type==5))}
@@ -210,16 +190,17 @@ WHY="t=>[...document.querySelectorAll('h1,h2,h3,h4,p,li,dt,dd,a')].filter(e=>e.t
 def look1(b,e,w,op,u,B0,last):
   X=[]
   for L in((0,) if B0 else (0,1)):
-    c=ctx(b,w,L);gfont(c);g=c.new_page();er=[];g.on('pageerror',lambda x:er.append(str(x)[:80]));go(g,u);g.wait_for_timeout(6000)
-    fx=g.evaluate(FIX)
-    if fx:g.wait_for_timeout(500);last and print('      書体を読み直した','保存' if L else '今',fx)
+    c=ctx(b,w,L);g=c.new_page();er=[];g.on('pageerror',lambda x:er.append(str(x)[:80]));go(g,u);g.wait_for_timeout(6000)
     g.add_style_tag(content='.mz-card{content-visibility:visible!important}*{animation:none!important;transition:none!important}');r=g.evaluate(OPS[op]) if OPS.get(op) else ''
     hd=g.evaluate("Math.round(document.querySelector('.p-header-fixed').getBoundingClientRect().height)") if u!=U else None  # 保存の側が、ヘッダーのすぐ下（本来の位置）に止まっていればよい。今までの方式は、縮む途中で決まって最大22pxずれることがある
     y=g.evaluate("i=>Math.round(document.getElementById(i).getBoundingClientRect().top)",u.split('#')[1]) if u!=U else 0  # ページ内リンクは、行き先の区画が画面のどこに出るかで比べる（ページの高さは今までの方式では開くたびに変わる）
     # 今までの方式が落ち着いたあとに同じ行き先へ飛び直した位置＝本来の位置。開いた直後は、整う途中に飛ぶので最大10pxずれる回がある（/news/）
     st=g.evaluate("i=>{const e=document.getElementById(i);scrollTo(0,0);e.scrollIntoView();return Math.round(e.getBoundingClientRect().top)}",u.split('#')[1]) if u!=U else None
     if u!=U:g.wait_for_timeout(900);st=g.evaluate("i=>{const e=document.getElementById(i);e.scrollIntoView();return Math.round(e.getBoundingClientRect().top)}",u.split('#')[1])
-    g.evaluate("async()=>{for(let y=0;y<document.documentElement.scrollHeight;y+=700){scrollTo(0,y);await new Promise(r=>setTimeout(r,120))}scrollTo(0,0)}");g.wait_for_timeout(900);X.append((g.evaluate(JV),r,er,y,g.evaluate('window.__wgLitePage||0'),g.evaluate("[...document.fonts].filter(f=>f.status=='error'||f.status=='loading').map(f=>f.family+f.weight+f.status).slice(0,4)"),st));c.close()
+    g.evaluate("async()=>{for(let y=0;y<document.documentElement.scrollHeight;y+=700){scrollTo(0,y);await new Promise(r=>setTimeout(r,120))}scrollTo(0,0)}");g.wait_for_timeout(900)
+    fx=g.evaluate(FIX)
+    if fx:g.wait_for_timeout(700);last and print('      書体を読み直した','保存' if L else '今',fx)
+    X.append((g.evaluate(JV),r,er,y,g.evaluate('window.__wgLitePage||0'),g.evaluate("[...document.fonts].filter(f=>f.status=='error'||f.status=='loading').map(f=>f.family+f.weight+f.status).slice(0,4)"),st));c.close()
   A,B=(X[0],B0) if B0 else X;a={x[0]:x[1:] for x in A[0][0]};q={x[0]:x[1:] for x in B[0][0]};see=lambda t:t[2]*t[3]>0
   # 日付の文字の大きさは、今までの方式では開くたびに12pxと13pxが入れ替わることがあるため、カードの日付は位置と大きさ（2pxまで）で比べる
   def dif(k):
@@ -237,7 +218,7 @@ def look1(b,e,w,op,u,B0,last):
   for k in ch[:5]:print('     ',k[:70],a[k],q[k])
   if ch and not good and len(ch)<=4 and ch[0].startswith('字|'):  # 原因を追えるように、違った行の中身と1文字ずつの位置を残す
     for L in(0,1):
-      c=ctx(b,w,L);gfont(c);g=c.new_page();go(g);g.wait_for_timeout(6000);print('      中身','保存' if L else '今',g.evaluate(WHY,ch[0][2:].rsplit('#',1)[0]));c.close()
+      c=ctx(b,w,L);g=c.new_page();go(g);g.wait_for_timeout(6000);print('      中身','保存' if L else '今',g.evaluate(WHY,ch[0][2:].rsplit('#',1)[0]));c.close()
   if not good:print('      書体の読み込み残り 今',A[5] if len(A)>5 else '','保存',B[5])
   return B,True
 def func1(b,e,w):
@@ -262,9 +243,9 @@ def func1(b,e,w):
     c.close();R.append(o)
   return R
 def func(b,e,w):
-  for q in range(3):  # 固定ボタンの出し入れは、検査の機械で動きが始まらない回がある。違ったときだけ両方を測り直し、3回とも違えば不合格
+  for q in range(3):  # 固定ボタンの出し入れやフォームの用意は、検査の機械では間に合わない回がある（/business/ の今までの方式でフォームの一部がまだ無かった）。違ったときだけ両方を測り直し、3回とも違えば不合格
     R=func1(b,e,w)
-    if R[0]['固定ボタンとヘッダー']==R[1]['固定ボタンとヘッダー']:break
+    if all(R[0][k]==R[1][k] for k in R[0] if k not in('戻ったときの位置','_y0')):break
   y0=R[1].pop('_y0');R[0].pop('_y0')
   for k in R[0]:
     # 今までの方式は、短いページだと元の位置まで戻りきらない回がある（/privacy/）。離れる前にいた位置へ戻っていれば正しい
