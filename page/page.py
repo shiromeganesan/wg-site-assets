@@ -178,10 +178,24 @@ def look(b,e,w,op,u=U):
 def old(b,e,w):
   c=ctx(b,w,1);g=c.new_page();er=[];g.on('pageerror',lambda x:er.append(str(x)[:80]));go(g);g.wait_for_timeout(6000);l=g.evaluate('window.__wgLitePage||0');v=g.evaluate("document.documentElement.hasAttribute('data-wglh')||getComputedStyle(document.body).opacity!='1'");x=g.evaluate('document.documentElement.scrollWidth-innerWidth');c.close()
   ok(l==0 and not v and x<=0 and not er,f'今までの方式の幅 {e} {w} 保存方式={l} 隠れたまま={v} はみ出し {x} エラー={er}')
+# 見た目の比べで使う Google の書体は、取れるまで取り直して両方に同じものを渡す。検証機で「今までの方式」の側だけ書体の一部が読めず、文字の幅が3pxずれて /voice/ が不合格になっていた（2026-12-25）
+GF={}
+def gfont(c):
+  def h(r):
+    k=r.request.url
+    for i in range(4):
+      if k in GF:break
+      try:
+        x=r.fetch(timeout=20000);d=x.body()
+        if x.status==200 and d[:4]==b'wOF2':GF[k]=d
+      except Exception:time.sleep(.5)
+    if k in GF:r.fulfill(body=GF[k],headers={'access-control-allow-origin':'*','content-type':'font/woff2'})
+    else:r.continue_()
+  c.route(lambda x:x.startswith('https://fonts.gstatic.com/') and '.woff2' in x,h)
 def look1(b,e,w,op,u,B0,last):
   X=[]
   for L in((0,) if B0 else (0,1)):
-    c=ctx(b,w,L);g=c.new_page();er=[];g.on('pageerror',lambda x:er.append(str(x)[:80]));go(g,u);g.wait_for_timeout(6000)
+    c=ctx(b,w,L);gfont(c);g=c.new_page();er=[];g.on('pageerror',lambda x:er.append(str(x)[:80]));go(g,u);g.wait_for_timeout(6000)
     g.add_style_tag(content='.mz-card{content-visibility:visible!important}*{animation:none!important;transition:none!important}');r=g.evaluate(OPS[op]) if OPS.get(op) else ''
     hd=g.evaluate("Math.round(document.querySelector('.p-header-fixed').getBoundingClientRect().height)") if u!=U else None  # 保存の側が、ヘッダーのすぐ下（本来の位置）に止まっていればよい。今までの方式は、縮む途中で決まって最大22pxずれることがある
     y=g.evaluate("i=>Math.round(document.getElementById(i).getBoundingClientRect().top)",u.split('#')[1]) if u!=U else 0  # ページ内リンクは、行き先の区画が画面のどこに出るかで比べる（ページの高さは今までの方式では開くたびに変わる）

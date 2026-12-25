@@ -51,8 +51,8 @@ jobs:
       - if: steps.sk.outputs.skip != '1'
         run: |
           if [ "$RUNNER_OS" = Linux ]; then sudo apt-get update -q >/dev/null; sudo apt-get install -y -q fonts-noto-cjk >/dev/null; fi
-          pip install -q playwright
-          if [ "$RUNNER_OS" = Linux ]; then playwright install --with-deps chromium >/dev/null; else playwright install chromium webkit; fi
+          pip install -q playwright || pip install -q playwright
+          for i in 1 2 3; do if [ "$RUNNER_OS" = Linux ]; then playwright install --with-deps chromium >/dev/null; else playwright install chromium webkit; fi && break; [ $i = 3 ] && exit 1; sleep 20; done
           cd page; if [ "$RUNNER_OS" = Linux ]; then python3 page.py bake c-sp; else python3 page.py bake c-pc,w-sp,w-pc; fi
       - if: steps.sk.outputs.skip != '1'
         uses: actions/upload-artifact@v4
@@ -66,6 +66,15 @@ jobs:
     timeout-minutes: 60
     env: { CHUNK: '${{ matrix.c }}', ALT: '1' }
     steps: *bake
+  # それでも取れなかった分だけ、もう一度（1台の失敗で全部やり直しになるのを防ぐ）
+  mac3:
+    needs: [fetch, mac, mac2]
+    if: ${{ !cancelled() && needs.fetch.outputs.go == '1' && needs.mac.result != 'success' && needs.mac2.result != 'success' }}
+    strategy: *mx
+    runs-on: macos-latest
+    timeout-minutes: 60
+    env: { CHUNK: '${{ matrix.c }}', ALT: '1' }
+    steps: *bake
   linux:
     needs: fetch
     if: needs.fetch.outputs.go == '1'
@@ -75,7 +84,7 @@ jobs:
     env: *ch
     steps: *bake
   compile:
-    needs: [fetch, mac, mac2, linux]
+    needs: [fetch, mac, mac2, mac3, linux]
     if: ${{ !cancelled() && needs.fetch.outputs.go == '1' && needs.linux.result != 'skipped' }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -106,7 +115,7 @@ jobs:
       - id: sk
         env: { GH_TOKEN: '${{ github.token }}' }
         run: |
-          if [ -n "$ALT" ] && gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?per_page=100" --paginate -q '.artifacts[].name' | grep -qx "log-$CHUNK-macOS-ARM64-${{ matrix.e }}"; then echo "済んでいるので飛ばす"; echo skip=1 >> $GITHUB_OUTPUT; fi
+          if [ -n "$ALT" ] && gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?per_page=100" --paginate -q '.artifacts[].name' | grep -qxE "log-$CHUNK-macOS-(ARM64|X64)-${{ matrix.e }}"; then echo "済んでいるので飛ばす"; echo skip=1 >> $GITHUB_OUTPUT; fi
       - if: steps.sk.outputs.skip != '1'
         uses: actions/checkout@v4
         with: { ref: '${{ needs.fetch.outputs.sha }}' }
@@ -122,7 +131,8 @@ jobs:
       - if: steps.sk.outputs.skip != '1'
         run: |
           if [ "$RUNNER_OS" = Linux ]; then sudo apt-get update -q >/dev/null; sudo apt-get install -y -q fonts-noto-cjk >/dev/null; D=--with-deps; S=; else S=--nospeed; fi
-          pip install -q playwright; playwright install $D ${{ matrix.e }} >/dev/null
+          pip install -q playwright || pip install -q playwright
+          for i in 1 2 3; do playwright install $D ${{ matrix.e }} >/dev/null && break; [ $i = 3 ] && exit 1; sleep 20; done
           cd page; python3 page.py verify ${{ matrix.e }} $S
       - if: ${{ !cancelled() && steps.sk.outputs.skip != '1' }}
         uses: actions/upload-artifact@v4
@@ -144,8 +154,16 @@ jobs:
     timeout-minutes: 170
     env: { CHUNK: '${{ matrix.c }}', ALT: '1' }
     steps: *verify
+  vmac3:
+    needs: [fetch, compile, vmac, vmac2]
+    if: ${{ !cancelled() && needs.compile.result == 'success' && needs.vmac.result != 'success' && needs.vmac2.result != 'success' }}
+    strategy: *vx
+    runs-on: macos-latest
+    timeout-minutes: 170
+    env: { CHUNK: '${{ matrix.c }}', ALT: '1' }
+    steps: *verify
   publish:
-    needs: [fetch, compile, verify, vmac, vmac2]
+    needs: [fetch, compile, verify, vmac, vmac2, vmac3]
     if: ${{ !cancelled() && needs.compile.result == 'success' }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
