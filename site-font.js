@@ -287,8 +287,12 @@ var N='#063067',s=document.createElement('style');s.id='wg-uiux1223';s.textConte
 +'html body .pera1-section a:not(.wg-b1):not(.wg-b2):not(.wg-ent):is([style*="6, 112, 189"],[style*="#0670bd"],[style*="#0670BD"],.mk-link),html body #mk-dest p a:not([class*=btn]),html body [data-wgnews] td a,html body #news td a,html body #section-90 td a,html body #section-90 li a:not([class*=btn]),html body #section-31 p a,html body #section-31 .pera1-editable>div>a:not([class*=btn]){color:'+N+'!important;text-decoration:underline!important;text-underline-offset:3px!important}';
 (document.head||document.documentElement).appendChild(s);
 /* /marketing/・/saas/：最初の画面の申し込みボタンが見えている間は、画面下の固定ボタンを出さない（トップと同じ） */
-if(!/^\/(marketing|saas)\/?$/.test(location.pathname)||!window.IntersectionObserver)return;
+if(!/^\/(marketing|saas|agency)\/?$/.test(location.pathname)||!window.IntersectionObserver)return;
 s.textContent+='@media(max-width:768px){html body .p-header-nav-floating-btn__top-btns{transition:transform .25s,opacity .25s}html body .p-header-nav-floating-btn__top-btns:not(.wg-fon){transform:translateY(110%);opacity:0;pointer-events:none}}';
 document.addEventListener('DOMContentLoaded',function(){var b=document.querySelector('.wgmk a[href*="/entry"]'),t=document.querySelector('.p-header-nav-floating-btn__top-btns');if(!t)return;if(!b){t.classList.add('wg-fon');return}
 new IntersectionObserver(function(en){t.classList.toggle('wg-fon',!en[en.length-1].isIntersecting)}).observe(b)});
 })();
+/* agency nav 1226：フッターと「サービス」メニューで、マーケティングの次に /agency/ を足す（白メガネ社長OK 2026-12-26） */
+(function(){if(window.__wgAgNav)return;window.__wgAgNav=1;function f(){try{[].forEach.call(document.querySelectorAll('.wg-fnav ul,li.wgdd ul.wgsub'),function(u){if(u.querySelector('a[href$="/agency/"]'))return;var m=u.querySelector('a[href$="/marketing/"]'),l=m&&m.closest('li');if(!l)return;var c=l.cloneNode(true),a=c.querySelector('a');a.setAttribute('href','https://whiteglasses.co.jp/agency/');a.removeAttribute('data-dot');a.setAttribute('data-wglab','1');a.innerHTML='<span style="white-space:nowrap">広告業界の</span><span style="white-space:nowrap">転職・キャリア相談</span>';l.parentNode.insertBefore(c,l.nextSibling)})}catch(e){}}
+function go(){f();var o=new MutationObserver(f);o.observe(document.documentElement,{childList:true,subtree:true});setTimeout(function(){o.disconnect()},12000)}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()})();

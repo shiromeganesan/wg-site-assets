@@ -640,3 +640,7 @@ gtag('event','magazine_card_click',{card:'salary_check',link_location:'rail',lin
 }catch(e){}})();
 
 ;/*ctalink flow 1221*/(function(){/* 記事末リンク（.mz-ctalink）の末尾くっつけ（nowrap）を外し、行末まで流し込む。iPhone SEで画面外にはみ出すため */function f(){[].forEach.call(document.querySelectorAll('article.wgmz .mz-cta .mz-ctalink .mz-tl'),function(s){while(s.firstChild)s.parentNode.insertBefore(s.firstChild,s);var p=s.parentNode;p.removeChild(s);p.normalize()})}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',f);else f()})();
+/* agency nav 1226：フッターと「サービス」メニューで、マーケティングの次に /agency/ を足す（白メガネ社長OK 2026-12-26） */
+(function(){if(window.__wgAgNav)return;window.__wgAgNav=1;function f(){try{[].forEach.call(document.querySelectorAll('.wg-fnav ul,li.wgdd ul.wgsub'),function(u){if(u.querySelector('a[href$="/agency/"]'))return;var m=u.querySelector('a[href$="/marketing/"]'),l=m&&m.closest('li');if(!l)return;var c=l.cloneNode(true),a=c.querySelector('a');a.setAttribute('href','https://whiteglasses.co.jp/agency/');a.removeAttribute('data-dot');a.setAttribute('data-wglab','1');a.innerHTML='<span style="white-space:nowrap">広告業界の</span><span style="white-space:nowrap">転職・キャリア相談</span>';l.parentNode.insertBefore(c,l.nextSibling)})}catch(e){}}
+function go(){f();var o=new MutationObserver(f);o.observe(document.documentElement,{childList:true,subtree:true});setTimeout(function(){o.disconnect()},12000)}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()})();
