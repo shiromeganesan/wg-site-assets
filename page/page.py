@@ -192,6 +192,13 @@ def gfont(c):
     if k in GF:r.fulfill(body=GF[k],headers={'access-control-allow-origin':'*','content-type':'font/woff2'})
     else:r.continue_()
   c.route(lambda x:x.startswith('https://fonts.gstatic.com/') and '.woff2' in x,h)
+# 例外（2026-12-25 白メガネ社長の承認。原口のページだけ。pages.json の wrapok）：LinuxのWebKit・PC幅では、改行の位置が違っても合格にする。
+# PCのSafariはMacにしか無く、Macで保存した改行がLinuxの書体と合わないことがあるため。全文・行数・行の位置・色・大きさ・ほかの部品は、今までどおり同じでなければ不合格
+def wrap(A,B):
+  f=lambda X:([x for x in X if x[0].startswith('字|')],{x[0]:x[1:] for x in X if not x[0].startswith('字|')});(a,m),(b,n)=f(A),f(B);s=lambda x:x[0][2:].rsplit('#',1)[0]
+  if len(a)!=len(b) or ''.join(map(s,a))!=''.join(map(s,b)) or m.keys()!=n.keys():return False
+  if any(abs(x[1]-y[1])>3 or abs(x[2]-y[2])>8 or abs(x[4]-y[4])>2 or x[5]!=y[5] or s(x)==s(y) and abs(x[3]-y[3])>3 for x,y in zip(a,b)):return False
+  return sum(s(x)!=s(y) for x,y in zip(a,b))<=4 and all(abs(m[k][i]-n[k][i])<=(8 if i==1 else 3) for k in m for i in range(4)) and all(m[k][4]==n[k][4] for k in m)
 def look1(b,e,w,op,u,B0,last):
   X=[]
   for L in((0,) if B0 else (0,1)):
@@ -210,6 +217,7 @@ def look1(b,e,w,op,u,B0,last):
     if any(abs(x[i]-y[i])>(m if i<3 else 2) for i in(0,2,3)) or abs(x[1]-y[1])>8:return True
     return x[4]!=y[4] 
   ch=[k for k in a if k in q and dif(k)];mi=[k for k in a if k not in q and see(a[k]) and not k.startswith('SPAN|||')]
+  if (ch or mi) and C0.get('wrapok') and e=='webkit' and w>=1180 and sys.platform=='linux' and wrap(A[0][0],B[0][0]):print('例外（改行の位置だけの違い）',mi[:2],[k[:40] for k in ch[:3]]);ch=[];mi=[]
   good=B[4]==1 and not ch and not mi and abs(A[0][1]-B[0][1])<=8 and B[0][2]<=0 and A[1]==B[1] and A[2]==B[2] and (abs(A[3]-B[3])<=8 or hd is not None and abs(B[3]-hd)<=2)
   if not good and not last:return B,False
   ok(good,f'見た目 {e} {w} {op}{u[len(U):]} 高さ {A[0][1]}/{B[0][1]} はみ出し {B[0][2]} 比較 {len(a)} 違い {len(ch)} 消えた {mi[:2]} 結果 {A[1]}/{B[1]} 位置 {A[3]}/{B[3]} エラー {B[2]}')
