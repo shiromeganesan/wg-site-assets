@@ -1,11 +1,11 @@
-OK ちらつき chromium 390   保存方式=1 コマ=403 検知=1 変化=[] エラー=[]
+OK ちらつき chromium 390   保存方式=1 コマ=402 検知=1 変化=[] エラー=[]
 OK ちらつき chromium 390 書体遅れ  保存方式=1 コマ=522 検知=1 変化=[] エラー=[]
-OK ちらつき chromium 390  初めての人 保存方式=1 コマ=402 検知=1 変化=[] エラー=[]
+OK ちらつき chromium 390  初めての人 保存方式=1 コマ=403 検知=1 変化=[] エラー=[]
 OK メニューの＋ chromium 390 今 [True, False, True, False, True, False, True, False]
 OK メニューの＋ chromium 390 保存 [True, False, True, False, True, False, True, False]
 OK 機能 chromium 390 言語 今=ja 保存=ja
 OK 機能 chromium 390 メニューの＋ 今=[True, False, True, False, True, False, True, False] 保存=[True, False, True, False, True, False, True, False]
-OK 機能 chromium 390 リンク全部 今=101 3312782630 保存=101 3312782630
+OK 機能 chromium 390 リンク全部 今=101 3352547419 保存=101 3352547419
 OK 機能 chromium 390 本文 今=3175 2765075869 保存=3175 2765075869
 OK 機能 chromium 390 見出し 今=H1可能性を広げる、キャリア設計。,H2私たちの存在意義,H2事業内容,H3広告・マーケティング・SaaS業界専門の転職エージェント,H3企業向け採用コンサルティング,H3セミナー企画運営,H3採用広報支援,H2メンバー紹介,H2転職支援事例,H2,H2お知らせ,H2キャリア設計に悩みはじめたらぜひ一度、ご相談ください。,H2デジタル人材の採用を検討中の企業様、メディア取材はこちら 保存=H1可能性を広げる、キャリア設計。,H2私たちの存在意義,H2事業内容,H3広告・マーケティング・SaaS業界専門の転職エージェント,H3企業向け採用コンサルティング,H3セミナー企画運営,H3採用広報支援,H2メンバー紹介,H2転職支援事例,H2,H2お知らせ,H2キャリア設計に悩みはじめたらぜひ一度、ご相談ください。,H2デジタル人材の採用を検討中の企業様、メディア取材はこちら
 OK 機能 chromium 390 画像 今=b-8547-4a18-a12e-9a18db986c1b/wg_logo_official.png株式会社ホワイトグラッシーズ,/s3bucket/images/default/others/im_parts_medal.png,/s3bucket/images/default/others/im_parts_medal.png,/s3bucket/images/default/others/i 保存=b-8547-4a18-a12e-9a18db986c1b/wg_logo_official.png株式会社ホワイトグラッシーズ,/s3bucket/images/default/others/im_parts_medal.png,/s3bucket/images/default/others/im_parts_medal.png,/s3bucket/images/default/others/i
@@ -19,10 +19,10 @@ OK 見た目 chromium 390 メニューの中を開く 高さ 9893/9893 はみ出
 OK 見た目 chromium 390 #section-90 高さ 9893/9893 はみ出し 0 比較 768 違い 0 消えた [] 結果 / 位置 67/67 エラー []
 OK ちらつき chromium 1280   保存方式=1 コマ=401 検知=1 変化=[] エラー=[]
 OK ちらつき chromium 1280 書体遅れ  保存方式=1 コマ=522 検知=1 変化=[] エラー=[]
-OK ちらつき chromium 1280  初めての人 保存方式=1 コマ=401 検知=1 変化=[] エラー=[]
+OK ちらつき chromium 1280  初めての人 保存方式=1 コマ=402 検知=1 変化=[] エラー=[]
 OK 機能 chromium 1280 言語 今=ja 保存=ja
 OK 機能 chromium 1280 下に進んだときのヘッダーの高さ 今=70 保存=70
-OK 機能 chromium 1280 リンク全部 今=101 3312782630 保存=101 3312782630
+OK 機能 chromium 1280 リンク全部 今=101 3352547419 保存=101 3352547419
 OK 機能 chromium 1280 本文 今=3217 223106773 保存=3217 223106773
 OK 機能 chromium 1280 見出し 今=H1可能性を広げる、キャリア設計。,H2私たちの存在意義,H2事業内容,H3広告・マーケティング・SaaS業界専門の転職エージェント,H3企業向け採用コンサルティング,H3セミナー企画運営,H3採用広報支援,H2メンバー紹介,H2転職支援事例,H2,H2お知らせ,H2キャリア設計に悩みはじめたらぜひ一度、ご相談ください。,H2デジタル人材の採用を検討中の企業様、メディア取材はこちら 保存=H1可能性を広げる、キャリア設計。,H2私たちの存在意義,H2事業内容,H3広告・マーケティング・SaaS業界専門の転職エージェント,H3企業向け採用コンサルティング,H3セミナー企画運営,H3採用広報支援,H2メンバー紹介,H2転職支援事例,H2,H2お知らせ,H2キャリア設計に悩みはじめたらぜひ一度、ご相談ください。,H2デジタル人材の採用を検討中の企業様、メディア取材はこちら
 OK 機能 chromium 1280 画像 今=b-8547-4a18-a12e-9a18db986c1b/wg_logo_official.png株式会社ホワイトグラッシーズ,/s3bucket/images/default/others/im_parts_medal.png,/s3bucket/images/default/others/im_parts_medal.png,/s3bucket/images/default/others/i 保存=b-8547-4a18-a12e-9a18db986c1b/wg_logo_official.png株式会社ホワイトグラッシーズ,/s3bucket/images/default/others/im_parts_medal.png,/s3bucket/images/default/others/im_parts_medal.png,/s3bucket/images/default/others/i
@@ -43,6 +43,6 @@ OK 見た目 chromium 1440 開いた直後 高さ 6771/6771 はみ出し 0 比�
 OK 今までの方式の幅 chromium 320 保存方式=0 隠れたまま=False はみ出し 0 エラー=[]
 OK 今までの方式の幅 chromium 560 保存方式=0 隠れたまま=False はみ出し 0 エラー=[]
 OK 今までの方式の幅 chromium 820 保存方式=0 隠れたまま=False はみ出し 0 エラー=[]
-OK 速さ 390 今 3048ms 保存 1835ms（上限 2500ms）
-OK 速さ 1280 今 2225ms 保存 1459ms（上限 2000ms）
+OK 速さ 390 今 2428ms 保存 1244ms（上限 2500ms）
+OK 速さ 1280 今 1702ms 保存 1068ms（上限 2000ms）
 不合格 0
