@@ -5,7 +5,8 @@
   "form": "#wgent-entry",
   "dep": [
    "forms/entform.js"
-  ]
+  ],
+  "sp": 1
  },
  "marketing": {
   "u": "marketing/",

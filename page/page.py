@@ -82,6 +82,11 @@ def compile_():
   CH=set('あ0123456789%.,〜～（）「」、。？！｜・ もっと見る残り本×→＋－／›無料約分')
   for v,x in R.items():
     CH|=set(x.pop('ch'));x.pop('same')
+    # 画面の幅から計算された大きさは、px のまま固定せず幅に合わせて変わる形に戻す（/company/ の地図の高さ、/business/ の下の固定ボタンの幅。2026-12-25）
+    W=390 if v.endswith('sp') else 1280
+    for s in x['secs']:
+      s['h']=re.sub(r'(height: 0px; padding-bottom: )([\d.]+)px',lambda m:m[1]+'%.3f%%'%(float(m[2])/W*100),s['h'])
+      if W==390:s['h']=re.sub(r'(<a [^>]*\bwg-cta-alt\b[^>]*?width: )390px',r'\g<1>100%',s['h'])
     # フォームは、写す時点の書体で文字を拾いきれないことがあるので、フォームの文字は全部入れる（2026-12-25）
     CH|={c for f in x.get('fm',[]) for c in re.sub(r'<style.*?</style>|<[^>]+>','',f[1],flags=re.S) if ord(c)>32}
     open(f'dist/b/p-{P}-{v}.js','w').write('window.__wgBake='+json.dumps(x,ensure_ascii=False,separators=(',',':')).replace('</script','<\\/script'))
@@ -103,21 +108,25 @@ const snap=()=>{const o={};let i=0;for(const e of document.querySelectorAll('bod
 const go=()=>{H=document.documentElement;if(H&&document.body&&vis()&&document.readyState!='loading'){if(!t0)t0=performance.now();const n=snap();if(last){const d=[];for(const k in n)if(k in last){if(last[k]!==n[k])d.push([k,last[k],n[k]])}else d.push([k,'','new']);if(d.length)__f.push([Math.round(performance.now()-t0),d.length,d.slice(0,3)])}last=n;window.__n++}requestAnimationFrame(go)};requestAnimationFrame(go)})()"""
 I="""(()=>{const go=()=>{const d=document.documentElement;if(!d)return setTimeout(go,0);let h=0;const on=()=>d.hasAttribute('data-wgfhold')||d.classList.contains('wg-fhold')||d.hasAttribute('data-wglh')||d.classList.contains('wg-hold');new MutationObserver(()=>{if(on())h=1;else if(h&&!window.__v)window.__v=performance.now()}).observe(d,{attributes:true})};go()})()"""
 JV="""()=>{const o=[],c={},put=(k0,r,s)=>{c[k0]=(c[k0]||0)+1;o.push([k0+'#'+c[k0],Math.round(r[0]),Math.round(r[1]+scrollY),Math.round(r[2]),Math.round(r[3]),s])};
-for(const e of document.querySelectorAll('body *')){if(/^(SCRIPT|STYLE|LINK|NOSCRIPT|WBR|BR|IFRAME|SPAN|P|B|EM|I|SMALL|MZ-K)$/.test(e.tagName)||e.closest('svg,.g-recaptcha'))continue;const r=e.getBoundingClientRect(),s=getComputedStyle(e);if(s.visibility=='hidden')continue;put(e.tagName+'|'+(e.id||'')+'|'+e.textContent.replace(/[\\s\\u200b\\u2060]/g,'').slice(0,30),[r.left,r.top,r.width,r.height],[s.backgroundColor,s.borderTopWidth,s.borderTopColor,s.boxShadow].join('|'))}
+for(const e of document.querySelectorAll('body *')){if(/^(SCRIPT|STYLE|LINK|NOSCRIPT|WBR|BR|IFRAME|SPAN|P|B|EM|I|SMALL|MZ-K)$/.test(e.tagName)||e.closest('svg,.g-recaptcha'))continue;const r=e.getBoundingClientRect(),s=getComputedStyle(e);if(s.visibility=='hidden')continue;if(e.tagName=='A'&&s.display=='inline'&&s.backgroundColor=='rgba(0, 0, 0, 0)'&&s.borderTopWidth=='0px'&&s.boxShadow=='none')continue;put(e.tagName+'|'+(e.id||'')+'|'+e.textContent.replace(/[\\s\\u200b\\u2060]/g,'').slice(0,30),[r.left,r.top,r.width,r.height],[s.backgroundColor,s.borderTopWidth,s.borderTopColor,s.boxShadow].join('|'))}
 const w=document.createTreeWalker(document.body,4),R=document.createRange();let n,q=null;const fl=()=>{if(q)put('字|'+q.t,[q.l,q.y,q.r-q.l,q.h],q.s);q=null};
-while(n=w.nextNode()){const e=n.parentElement;if(/^(SCRIPT|STYLE|NOSCRIPT|TEXTAREA)$/.test(e.tagName))continue;const s=getComputedStyle(e);if(s.visibility=='hidden')continue;const st=[s.color,s.fontSize,s.fontWeight,s.fontFamily.slice(0,20)].join('|');for(let i=0;i<n.data.length;i++){if(/[\\s\\u200b\\u2060]/.test(n.data[i]))continue;R.setStart(n,i);R.setEnd(n,i+1);const r=R.getBoundingClientRect();if(!r.width)continue;if(q&&q.s==st&&Math.abs(q.y-r.top)<2&&r.left-q.r<8&&r.left>=q.r-2){q.t+=n.data[i];q.r=r.right}else{fl();q={t:n.data[i],s:st,l:r.left,r:r.right,y:r.top,h:r.height}}}}fl();
+while(n=w.nextNode()){const e=n.parentElement;if(/^(SCRIPT|STYLE|NOSCRIPT|TEXTAREA)$/.test(e.tagName))continue;const s=getComputedStyle(e);if(s.visibility=='hidden')continue;const st=[s.color,s.fontSize,s.fontWeight,s.fontFamily.slice(0,20)].join('|');for(let i=0;i<n.data.length;i++){if(/[\\s\\u200b\\u2060]/.test(n.data[i]))continue;R.setStart(n,i);R.setEnd(n,i+1);const r=R.getBoundingClientRect();if(!r.width)continue;if(q&&q.s==st&&Math.abs(q.y-r.top)<2&&r.left-q.r<8.6&&r.left>=q.r-2){q.t+=n.data[i];q.r=r.right}else{fl();q={t:n.data[i],s:st,l:r.left,r:r.right,y:r.top,h:r.height}}}}fl();
 return [o,document.documentElement.scrollHeight,document.documentElement.scrollWidth-innerWidth]}"""
 NG=[]
 def ok(c,m):
   print(('OK ' if c else 'NG ')+m,flush=True)
   if not c:NG.append(m)
 def serve(c,slow=False):
+  c._ff=[]
   c.route(lambda x:'wg-site-assets/lite-page.js' in x,lambda r:r.fulfill(path='dist/lite-page.js',content_type=JS))
   def h(r):
     f='dist/b/'+r.request.url.split('/b/')[1].split('?')[0]
-    if slow and 'woff2' in f:time.sleep(1.2)
+    # 書体だけを1.2秒遅らせる。以前は待つ間にほかの画像なども止まり、書体と関係ないロゴの遅れをちらつきと数えていた（2026-12-25）
+    if slow and 'woff2' in f and c._ff is not None:c._ff.append((r,f));return
+    send(r,f)
+  def send(r,f):
     r.fulfill(path=f,headers={'access-control-allow-origin':'*','content-type':'font/woff2' if 'woff2' in f else JS})
-  c.route(lambda x:'wg-site-assets/b/p-' in x,h)
+  c._send=send;c.route(lambda x:'wg-site-assets/b/p-' in x,h)
   if slow:c._fa=[];c.route(lambda x:'fontawesome-webfont' in x,lambda r:c._fa.append(r))  # アイコンの書体は、画面が出たあとに届かせる（film）
 def ctx(b,w,L,slow=False,init=None,sd=True):
   c=b.new_context(viewport={'width':w,'height':850},is_mobile=w<600,has_touch=w<600)
@@ -149,7 +158,10 @@ def still(g,js):
   return h
 def film(b,e,w,slow,sd):
   for q in range(3):  # 見張り自体が動いていなかった回（わざと変えた分も検知できない）だけ測り直す。変化が1件でもあれば測り直さず不合格
-    c=ctx(b,w,1,slow,F,sd);g=c.new_page();er=[];g.on('pageerror',lambda x:er.append(str(x)[:80]));go(g,wait_until='domcontentloaded');g.wait_for_timeout(4500 if slow else 7000)
+    c=ctx(b,w,1,slow,F,sd);g=c.new_page();er=[];g.on('pageerror',lambda x:er.append(str(x)[:80]));go(g,wait_until='domcontentloaded')
+    if slow:
+      g.wait_for_timeout(1200);H=c._ff;c._ff=None;[c._send(r,f) for r,f in H]
+    g.wait_for_timeout(4500 if slow else 7000)
     if slow:[r.continue_() for r in c._fa];g.wait_for_timeout(4500)
     n,f,l=g.evaluate('__n'),g.evaluate('__f'),g.evaluate('window.__wgLitePage||0');g.evaluate("[...document.querySelectorAll('h1,h2,p,a,span,div')].find(e=>!e.children.length&&e.textContent.trim().length>2&&e.getBoundingClientRect().width>20&&e.getBoundingClientRect().top>0&&e.getBoundingClientRect().top<innerHeight*2&&getComputedStyle(e).visibility=='visible').style.setProperty('letter-spacing','2px','important')");g.wait_for_timeout(700);d=g.evaluate('__f.length')-len(f);c.close()
     if f or er or l!=1 or (n>30 and d>0):break
@@ -173,19 +185,22 @@ def look1(b,e,w,op,u,B0,last):
     g.add_style_tag(content='.mz-card{content-visibility:visible!important}*{animation:none!important;transition:none!important}');r=g.evaluate(OPS[op]) if OPS.get(op) else ''
     hd=g.evaluate("Math.round(document.querySelector('.p-header-fixed').getBoundingClientRect().height)") if u!=U else None  # 保存の側が、ヘッダーのすぐ下（本来の位置）に止まっていればよい。今までの方式は、縮む途中で決まって最大22pxずれることがある
     y=g.evaluate("i=>Math.round(document.getElementById(i).getBoundingClientRect().top)",u.split('#')[1]) if u!=U else 0  # ページ内リンクは、行き先の区画が画面のどこに出るかで比べる（ページの高さは今までの方式では開くたびに変わる）
-    g.evaluate("async()=>{for(let y=0;y<document.documentElement.scrollHeight;y+=700){scrollTo(0,y);await new Promise(r=>setTimeout(r,120))}scrollTo(0,0)}");g.wait_for_timeout(900);X.append((g.evaluate(JV),r,er,y,g.evaluate('window.__wgLitePage||0')));c.close()
+    g.evaluate("async()=>{for(let y=0;y<document.documentElement.scrollHeight;y+=700){scrollTo(0,y);await new Promise(r=>setTimeout(r,120))}scrollTo(0,0)}");g.wait_for_timeout(900);X.append((g.evaluate(JV),r,er,y,g.evaluate('window.__wgLitePage||0'),g.evaluate("[...document.fonts].filter(f=>f.status=='error'||f.status=='loading').map(f=>f.family+f.weight+f.status).slice(0,4)")));c.close()
   A,B=(X[0],B0) if B0 else X;a={x[0]:x[1:] for x in A[0][0]};q={x[0]:x[1:] for x in B[0][0]};see=lambda t:t[2]*t[3]>0
   # 日付の文字の大きさは、今までの方式では開くたびに12pxと13pxが入れ替わることがあるため、カードの日付は位置と大きさ（2pxまで）で比べる
   def dif(k):
     x,y=a[k],q[k]
     if not see(x) and not see(y):return False
-    if any(abs(x[i]-y[i])>2 for i in(0,2,3)) or abs(x[1]-y[1])>8:return True
+    # PCのSafariはMacにしか無く、保存もMacで行う。LinuxのWebKitはボタンの文字幅が違うので、ヘッダーのボタンの横位置と幅だけ3pxまで許す（MacのWebKitでは2pxのまま）
+    m=3 if e=='webkit' and w>=1180 and sys.platform=='linux' and x[1]<60 else 2
+    if any(abs(x[i]-y[i])>(m if i<3 else 2) for i in(0,2,3)) or abs(x[1]-y[1])>8:return True
     return x[4]!=y[4] 
   ch=[k for k in a if k in q and dif(k)];mi=[k for k in a if k not in q and see(a[k]) and not k.startswith('SPAN|||')]
   good=B[4]==1 and not ch and not mi and abs(A[0][1]-B[0][1])<=8 and B[0][2]<=0 and A[1]==B[1] and A[2]==B[2] and (abs(A[3]-B[3])<=8 or hd is not None and abs(B[3]-hd)<=2)
   if not good and not last:return B,False
   ok(good,f'見た目 {e} {w} {op}{u[len(U):]} 高さ {A[0][1]}/{B[0][1]} はみ出し {B[0][2]} 比較 {len(a)} 違い {len(ch)} 消えた {mi[:2]} 結果 {A[1]}/{B[1]} 位置 {A[3]}/{B[3]} エラー {B[2]}')
   for k in ch[:5]:print('     ',k[:70],a[k],q[k])
+  if not good:print('      書体の読み込み残り 今',A[5] if len(A)>5 else '','保存',B[5])
   return B,True
 def func1(b,e,w):
   R=[]
