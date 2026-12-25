@@ -1,6 +1,6 @@
-OK ちらつき webkit 390   保存方式=1 コマ=197 検知=1 変化=[] エラー=[]
-OK ちらつき webkit 390 書体遅れ  保存方式=1 コマ=264 検知=1 変化=[] エラー=[]
-OK ちらつき webkit 390  初めての人 保存方式=1 コマ=193 検知=1 変化=[] エラー=[]
+OK ちらつき webkit 390   保存方式=1 コマ=400 検知=1 変化=[] エラー=[]
+OK ちらつき webkit 390 書体遅れ  保存方式=1 コマ=534 検知=1 変化=[] エラー=[]
+OK ちらつき webkit 390  初めての人 保存方式=1 コマ=402 検知=1 変化=[] エラー=[]
 OK メニューの＋ webkit 390 今 [True, False, True, False, True, False, True, False]
 OK メニューの＋ webkit 390 保存 [True, False, True, False, True, False, True, False]
 OK 機能 webkit 390 言語 今=ja 保存=ja

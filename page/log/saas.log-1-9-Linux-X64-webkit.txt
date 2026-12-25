@@ -1,6 +1,6 @@
-OK ちらつき webkit 390   保存方式=1 コマ=390 検知=1 変化=[] エラー=[]
-OK ちらつき webkit 390 書体遅れ  保存方式=1 コマ=527 検知=1 変化=[] エラー=[]
-OK ちらつき webkit 390  初めての人 保存方式=1 コマ=389 検知=1 変化=[] エラー=[]
+OK ちらつき webkit 390   保存方式=1 コマ=379 検知=1 変化=[] エラー=[]
+OK ちらつき webkit 390 書体遅れ  保存方式=1 コマ=526 検知=1 変化=[] エラー=[]
+OK ちらつき webkit 390  初めての人 保存方式=1 コマ=378 検知=1 変化=[] エラー=[]
 OK メニューの＋ webkit 390 今 [True, False, True, False, True, False, True, False]
 OK メニューの＋ webkit 390 保存 [True, False, True, False, True, False, True, False]
 OK 機能 webkit 390 言語 今=ja 保存=ja
@@ -35,9 +35,9 @@ NG 見た目 webkit 390 #section-12 高さ 24339/24310 はみ出し 0 比較 133
       DIV||htmlbody.wgmk.mk-heroh1br.mk-s#1 [10, 107, 370, 22848, 'rgba(0, 0, 0, 0)|0px|rgb(0, 0, 0)|none'] [10, 107, 370, 22819, 'rgba(0, 0, 0, 0)|0px|rgb(0, 0, 0)|none']
       DIV||htmlbody.wgmk.mk-heroh1br.mk-s#2 [10, 136, 370, 22819, 'rgba(0, 0, 0, 0)|0px|rgb(31, 42, 55)|none'] [10, 136, 370, 22790, 'rgba(0, 0, 0, 0)|0px|rgb(31, 42, 55)|none']
       書体の読み込み残り 今 [] 保存 []
-OK ちらつき webkit 1280   保存方式=1 コマ=390 検知=1 変化=[] エラー=[]
-OK ちらつき webkit 1280 書体遅れ  保存方式=1 コマ=525 検知=1 変化=[] エラー=[]
-OK ちらつき webkit 1280  初めての人 保存方式=1 コマ=389 検知=1 変化=[] エラー=[]
+OK ちらつき webkit 1280   保存方式=1 コマ=374 検知=1 変化=[] エラー=[]
+OK ちらつき webkit 1280 書体遅れ  保存方式=1 コマ=518 検知=1 変化=[] エラー=[]
+OK ちらつき webkit 1280  初めての人 保存方式=1 コマ=374 検知=1 変化=[] エラー=[]
 OK 機能 webkit 1280 言語 今=ja 保存=ja
 OK 機能 webkit 1280 下に進んだときのヘッダーの高さ 今=70 保存=70
 OK 機能 webkit 1280 リンク全部 今=88 3037551790 保存=88 3037551790
@@ -61,6 +61,8 @@ NG 見た目 webkit 360 開いた直後 高さ 25575/25547 はみ出し 0 比較
       書体の読み込み残り 今 [] 保存 []
 NG 見た目 webkit 430 開いた直後 高さ 22670/22672 はみ出し 0 比較 1286 違い 1 消えた [] 結果 / 位置 0/0 エラー []
       字|SaaS企業の分業（TheModel）#1 [45, 8220, 179, 17, 'rgb(6, 48, 103)|12px|700|Hiragino Sans, Hirag'] [45, 8220, 194, 19, 'rgb(6, 48, 103)|13px|700|Hiragino Sans, Hirag']
+      中身 今 <p style="box-sizing: border-box; margin: 0px 0px 12px; font-size: 13px; font-weight: 700; color: rgb(6, 48, 103); line-height: 1.5; font-family: Hiragino Sans, Hiragino Kaku Gothic ProN, Yu Gothic Medium, Yu Gothic, YuGothic, Meiryo, Noto Sans CJK JP, sans-serif !important; letter-spacing: 0.02em !important; word-break: keep-all !important; overflow-wrap: anywhere !important;" class="mzph wg-rn" data-dot="1" data-wgt="" data-wgo="1">SaaS<wbr data-wgt="">企業の<wbr class="mzw" data-wgt="">分業<span c S45 a52 a60 S67 企75 業87 の99 分111 業124 （136 T148 h156 e164  171 M174 o184 d192 ⁠200 e200 ⁠207 l207 ⁠211 ）211
+      中身 保存 <p style="box-sizing: border-box; margin: 0px 0px 12px; font-size: 13px !important; font-weight: 700; color: rgb(6, 48, 103); line-height: 1.5; font-family: Hiragino Sans, Hiragino Kaku Gothic ProN, Yu Gothic Medium, Yu Gothic, YuGothic, Meiryo, Noto Sans CJK JP, sans-serif !important; letter-spacing: 0.02em !important; word-break: keep-all !important; overflow-wrap: anywhere !important;" class="mzph wg-rn" data-dot="1" data-wgt="" data-wgo="1" data-wgfs="1" data-wgfsg="">SaaS<wbr data-wgt="">企業 S45 a53 a61 S69 企77 業90 の104 分117 業130 （143 T157 h165 e174  181 M185 o196 d204 ⁠213 e213 ⁠221 l221 ⁠225 ）225
       書体の読み込み残り 今 [] 保存 []
 OK 見た目 webkit 1440 開いた直後 高さ 16245/16245 はみ出し 0 比較 1141 違い 0 消えた [] 結果 / 位置 0/0 エラー []
 OK 今までの方式の幅 webkit 320 保存方式=0 隠れたまま=False はみ出し 0 エラー=[]

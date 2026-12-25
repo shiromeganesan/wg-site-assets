@@ -1,66 +1,68 @@
 {
- "_ld": "b6e505276c",
+ "_ld": "5d552ae2c7",
  "about": {
-  "sig": "6567d3337489",
-  "v": "dc72f0c5"
+  "sig": "1dff78b66e38",
+  "v": "9a96bc10"
  },
  "business": {
-  "sig": "53ec3c79a5f4",
-  "v": "e854a3b9"
+  "ng": "0fe9e1cb145b"
  },
  "case-study": {
-  "sig": "7b093d8cf31d",
-  "v": "561eb642"
+  "sig": "e917e888e87b",
+  "v": "e51d3463"
  },
  "company": {
-  "sig": "a1536768845f",
-  "v": "029b7b67"
+  "sig": "bd3d2d162628",
+  "v": "349ed9cc"
  },
  "entry": {
-  "sig": "edab0bc2e102",
-  "v": "2c5318a7"
+  "sig": "352d1ec38dfc",
+  "v": "a0f3d205"
  },
  "faq": {
-  "sig": "fb7d619ef24a",
-  "v": "d1bd47ca"
+  "sig": "55a3163999fe",
+  "v": "05fbaa4f"
  },
  "marketing": {
-  "sig": "977f3db14848",
-  "v": "ff96726c"
+  "sig": "75d460b007d7",
+  "v": "206862a5"
  },
  "member": {
-  "sig": "8c51b6d85a14",
-  "v": "f58aa531"
+  "sig": "0c4e0280d4cf",
+  "v": "ae99d662"
  },
  "member-haraguchi": {
-  "ng": "c6aa35a7c89a"
+  "sig": "ed01b610b827",
+  "v": "97ddb3fb"
  },
  "member-nozaki": {
-  "sig": "982483a03aa6",
-  "v": "4b7b5f8a"
+  "sig": "0a2de579704c",
+  "v": "312f188d"
  },
  "member-shikami": {
-  "sig": "242a094b0a94",
-  "v": "c8424623"
+  "sig": "e9650207d9e2",
+  "v": "a5069dc7"
  },
  "member-watanabe": {
-  "sig": "ad7805b5b5b4",
-  "v": "d958ab25"
+  "sig": "72351a0b6ec0",
+  "v": "705a6035"
  },
  "news": {
-  "ng": "72934791350c"
+  "sig": "f237dff2acf5",
+  "v": "5bcbc1b9"
  },
  "privacy": {
-  "ng": "ea0d1413a1b4"
+  "sig": "708062680230",
+  "v": "2b9cf482"
  },
  "recruit": {
-  "sig": "14b2535823b3",
-  "v": "392ed531"
+  "sig": "6c2d6ed84331",
+  "v": "4de6ceaa"
  },
  "saas": {
-  "ng": "c5f7ed00e859"
+  "ng": "abe75d5a4d51"
  },
  "voice": {
-  "ng": "94d4e7f4ad25"
+  "ng": "5eb10538c8db"
  }
 }
