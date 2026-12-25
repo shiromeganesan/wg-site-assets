@@ -61,8 +61,7 @@
   "u": "business/",
   "t": "a",
   "form": "#wgbiz-entry",
-  "dry": "#wgdry",
-  "stop": 1
+  "dry": "#wgdry"
  },
  "contact": {
   "u": "contact/",
