@@ -19,5 +19,5 @@ elif not ng:m='top: GitHub側の都合で検査できず（公開中の表示は
 else:
   f=R+'/lite-top.js'
   if os.path.exists(f):t=open(f).read();open(f,'w').write(re.sub(r"v='[0-9a-f]*';",lambda x:"v='';",t,count=1))
-  M={'ng':s};m='top: 検査NGのため、トップは今までの方式（%s）'%'、'.join(os.path.basename(os.path.dirname(x)) for x in ng)
+  M={'ng':s,'n':M.get('n',1)+1 if M.get('ng')==s else 1};m='top: 検査NGのため、トップは今までの方式（%s）'%'、'.join(os.path.basename(os.path.dirname(x)) for x in ng)
 json.dump(M,open(P,'w'));open(H+'/msg.txt','w').write(m);print(m)

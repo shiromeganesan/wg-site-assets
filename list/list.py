@@ -24,7 +24,7 @@ def fetch():
   os.makedirs('src',exist_ok=True);h=get(U);open('src/page.html','w').write(h)
   rk=json.loads(get(EX+'rank'));lk=json.loads(get(EX+'likeall'));assert rk.get('rank') and lk.get('d')
   json.dump(rk,open('src/rank.json','w'));json.dump(lk,open('src/like.json','w'));s=sig(h,rk);M=json.load(open('state.json')) if os.path.exists('state.json') else {}
-  open('src/sig','w').write(s);print('go=%s'%(1 if '--force' in sys.argv or s not in(M.get('sig'),M.get('ng')) else 0))
+  open('src/sig','w').write(s);print('go=%s'%(1 if '--force' in sys.argv or s!=M.get('sig') and (s!=M.get('ng') or M.get('n',1)<3) else 0))  # 不合格でも3回までは自動でやり直す（検査中にページが直されると、その回だけ落ちるため。2026-12-26）
 FN=['wg-tagf','wg-featjs','wg-prclick','wg-allview','wg-rankjs','wg-railjs','wg-cardlike','wg-cv','wg-sitefont']
 def page():return re.sub(r'<script id="wg-listlite".*?</script>','',open('src/page.html').read(),flags=re.S)
 def off(c):c.route(lambda x:any(q in x for q in SK),lambda r:r.abort())
@@ -83,7 +83,7 @@ def compile_():
   # 飾りの記号（メニューの×など）も書体に入れる
   CH=set('あ0123456789%.,〜～（）「」、。？！｜・ もっと見る残り本×→＋－／›無料約分')
   for v,x in R.items():
-    CH|=set(x.pop('ch'));x.pop('same');x['rk']={'r':rj['rank'],'m':rj.get('map',{})};x['lk']={k:int(n or 0) for k,n in lk.items()}
+    CH|=set(x.pop('ch'));x.pop('same');x['rk']={'r':rj['rank'],'m':rj.get('map',{})};x['lk']={**{k:0 for k in re.findall(r'/magazine/([a-z0-9-]+)',open('src/page.html').read())},**{k:int(n or 0) for k,n in lk.items()}}  # まだ1件も押されていない新しい記事も「0」を最初から出す（あとから現れて動いていた。2026-12-26）
     open(f'dist/b/list-{v}.js','w').write('window.__wgBake='+json.dumps(x,ensure_ascii=False,separators=(',',':')).replace('</script','<\\/script'))
   open('ch.txt','w').write(''.join(sorted(CH)))
   T=os.environ.get('MINCHO','node_modules/@expo-google-fonts/shippori-mincho-b1')
@@ -103,7 +103,7 @@ def ok(c,m):
   print(('OK ' if c else 'NG ')+m,flush=True)
   if not c:NG.append(m)
 def seed():
-  r=json.load(open('src/rank.json'));return "try{localStorage.setItem('wgRank2',JSON.stringify({r:%s,m:%s,t:Date.now()}));localStorage.setItem('wgCardLike2',JSON.stringify({t:Date.now(),d:%s}))}catch(e){}"%(json.dumps(r['rank']),json.dumps(r.get('map',{})),json.dumps({k:int(v or 0) for k,v in json.load(open('src/like.json'))['d'].items()}))
+  r=json.load(open('src/rank.json'));return "try{localStorage.setItem('wgRank2',JSON.stringify({r:%s,m:%s,t:Date.now()}));localStorage.setItem('wgCardLike2',JSON.stringify({t:Date.now(),d:%s}))}catch(e){}"%(json.dumps(r['rank']),json.dumps(r.get('map',{})),json.dumps({**{k:0 for k in re.findall(r'/magazine/([a-z0-9-]+)',open('src/page.html').read())},**{k:int(v or 0) for k,v in json.load(open('src/like.json'))['d'].items()}}))
 def ctx(b,w,L,slow=False,init=None,sd=True):
   c=b.new_context(viewport={'width':w,'height':850},is_mobile=w<600,has_touch=w<600)
   if sd:c.add_init_script(seed())

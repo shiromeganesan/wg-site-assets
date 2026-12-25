@@ -25,7 +25,7 @@ def sig(h):
 def fetch():
   os.makedirs('src',exist_ok=True);h=get(U);open('src/page.html','w').write(h)
   s=sig(h);M=json.load(open('state.json')) if os.path.exists('state.json') else {}
-  open('src/sig','w').write(s);print('go=%s'%(1 if '--force' in sys.argv or s not in(M.get('sig'),M.get('ng')) else 0))
+  open('src/sig','w').write(s);print('go=%s'%(1 if '--force' in sys.argv or s!=M.get('sig') and (s!=M.get('ng') or M.get('n',1)<3) else 0))  # 不合格でも3回までは自動でやり直す（検査中にページが直されると、その回だけ落ちるため。2026-12-26）
 FN=['wg-sitefont']
 def page():return re.sub(r'<script id="wg-toplite".*?</script>','',open('src/page.html').read(),flags=re.S)
 def off(c):c.route(lambda x:any(q in x for q in SK),lambda r:r.abort())
