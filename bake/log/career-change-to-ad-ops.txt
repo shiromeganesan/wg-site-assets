@@ -37,8 +37,8 @@ c-sp 244 KB gz 46 keys 6 hc ['wg-fh0']
 500 56 KB
 700 57 KB
 lite.js 141 KB
-OK ちらつき chromium 390  保存方式=1 コマ=359 検知=1 変化=[]
-OK ちらつき chromium 390 書体遅れ 保存方式=1 コマ=539 検知=1 変化=[]
+NG ちらつき chromium 390  保存方式=0 コマ=307 検知=1 変化=[[94, 2, [["SPAN.wgob|（現Hakuhodo DY #60", "", "new"], ["SPAN.wgob|（白メガネ野崎の実感）。#72", "", "new"]]], [298, 63, [["SPAN.wg-nzk|白メガネ野崎#59", "", "new"], ["MZ-K.|も、#60", "", "new"], ["SPAN.wgob|（現Hakuhodo DY #61", "", "new"]]]]
+NG ちらつき chromium 390 書体遅れ 保存方式=0 コマ=485 検知=1 変化=[[68, 2, [["SPAN.wgob|（現Hakuhodo DY #60", "", "new"], ["SPAN.wgob|（白メガネ野崎の実感）。#72", "", "new"]]], [282, 63, [["SPAN.wg-nzk|白メガネ野崎#59", "", "new"], ["MZ-K.|も、#60", "", "new"], ["SPAN.wgob|（現Hakuhodo DY #61", "", "new"]]]]
 OK メニューの＋ chromium 390 今 [True, False, True, False, True, False, True, False]
 OK 自己診断のボタン chromium 390 今
 OK メニューの＋ chromium 390 保存 [True, False, True, False, True, False, True, False]
@@ -57,9 +57,10 @@ OK 機能 chromium 390 4択 今=[4, 'true', 'ご経験と志向をうかがい�
 OK 機能 chromium 390 計測 今=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth'] 保存=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth']
 OK 機能 chromium 390 エラー 今=[] 保存=[]
 OK 押せるか chromium 390 部品 219 押した 25 変化あり 23 かぶり [] 違い [] エラー []
-OK 見た目 chromium 390 高さ 33114/33114 はみ出し 0 比較 1122 消えた [] 違い 0
-OK ちらつき chromium 1280  保存方式=1 コマ=359 検知=1 変化=[]
-OK ちらつき chromium 1280 書体遅れ 保存方式=1 コマ=539 検知=1 変化=[]
+NG 見た目 chromium 390 高さ 33143/33143 はみ出し 0 比較 1123 消えた ['DIV|section-11|キャリア設計に悩みはじめたらぜひ一度、ご相談ください。ご紹介者がいらっしゃる方を優先してご案内しています。ご紹介がない方#1', 'DIV||キャリア設計に悩みはじめたらぜひ一度、ご相談ください。ご紹介者がいらっしゃる方を優先してご案内しています。ご紹介がない方#1', 'DIV||キャリア設計に悩みはじめたらぜひ一度、ご相談ください。ご紹介者がいらっしゃる方を優先してご案内しています。ご紹介がない方#2'] 違い 1
+      ('DIV||デジタル人材の採用を検討中の企業様、メディア取材はこちらビジネスサイドを中心に各企業の課題に合わせたHR支援を', [0, 32409, 390, 226], [0, 32409, 390, 226], [('1', '0')])
+NG ちらつき chromium 1280  保存方式=0 コマ=304 検知=1 変化=[[97, 26, [["SPAN.wgob|（現Hakuhodo DY #69", "", "new"], ["SPAN.wgob|（白メガネ野崎の実感）。#81", "", "new"], ["SPAN.wgob|（全般）#159", "", "new"]]], [178, 1, [["SPAN.mz-zk6 mzph|主な6職種#182", "", "new"]]]]
+NG ちらつき chromium 1280 書体遅れ 保存方式=0 コマ=483 検知=1 変化=[[103, 4, [["SPAN.wgob|（現Hakuhodo DY #69", "", "new"], ["SPAN.wgob|（白メガネ野崎の実感）。#81", "", "new"], ["SPAN.wgob|（全般）#159", "", "new"]]], [239, 139, [["SPAN.wg-nzk|白メガネ野崎#68", "", "new"], ["MZ-K.|も、#69", "", "new"], ["SPAN.wgob|（現Hakuhodo DY #70", "", "new"]]]]
 OK 自己診断のボタン chromium 1280 今
 OK 自己診断のボタン chromium 1280 保存
 OK 機能 chromium 1280 いいね 今=[True, ['up'], True] 保存=[True, ['up'], True]
@@ -75,13 +76,15 @@ OK 機能 chromium 1280 4択 今=[4, 'true', 'ご経験と志向をうかがい�
 OK 機能 chromium 1280 計測 今=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth'] 保存=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth']
 OK 機能 chromium 1280 エラー 今=[] 保存=[]
 OK 押せるか chromium 1280 部品 219 押した 29 変化あり 26 かぶり [] 違い [] エラー []
-OK 見た目 chromium 1280 高さ 22123/22123 はみ出し 0 比較 1122 消えた [] 違い 2
-      ('P||ホワイトグラッシーズの支援で2022年10月〜2026年11月に入社が決まった方のうち、広告・マーケティングの実務', [110, 2946, 447, 35], [110, 2946, 426, 35], [])
-      ('P||入社が決まった方のうち、27歳以下の割合#1', [124, 13006, 205, 46], [143, 13006, 168, 46], [])
-OK 速さ 390 今 2247ms 保存 1036ms（上限 2000ms）
-OK 速さ 1280 今 1509ms 保存 821ms（上限 2000ms）
-OK ちらつき webkit 390  保存方式=1 コマ=294 検知=1 変化=[]
-OK ちらつき webkit 390 書体遅れ 保存方式=1 コマ=519 検知=1 変化=[]
+NG 見た目 chromium 1280 高さ 22123/22123 はみ出し 0 比較 1123 消えた ['DIV|section-11|キャリア設計に悩みはじめたらぜひ一度、ご相談ください。ご紹介者がいらっしゃる方を優先してご案内しています。ご紹介がない方#1', 'DIV||キャリア設計に悩みはじめたらぜひ一度、ご相談ください。ご紹介者がいらっしゃる方を優先してご案内しています。ご紹介がない方#1', 'DIV||キャリア設計に悩みはじめたらぜひ一度、ご相談ください。ご紹介者がいらっしゃる方を優先してご案内しています。ご紹介がない方#2'] 違い 2
+      ('P||今月と先月の閲覧数をもとに集計しています。#1', [898, 3677, 300, 23], [898, 3677, 300, 22], [('13px', '12px'), ('23.4px', '21.6px')])
+      ('DIV||デジタル人材の採用を検討中の企業様、メディア取材はこちらビジネスサイドを中心に各企業の課題に合わせたHR支援を', [160, 21601, 960, 276], [160, 21601, 960, 276], [('1', '0')])
+  速さ 390 1回目 今 2986ms 保存 2574ms（上限 2000ms）のため、測り直す
+  速さ 390 2回目 今 3075ms 保存 2620ms（上限 2000ms）のため、測り直す
+NG 速さ 390 今 3132ms 保存 2556ms（上限 2000ms） 3回目
+OK 速さ 1280 今 1976ms 保存 1691ms（上限 2000ms）
+NG ちらつき webkit 390  保存方式=0 コマ=178 検知=1 変化=[]
+NG ちらつき webkit 390 書体遅れ 保存方式=0 コマ=427 検知=1 変化=[[236, 97, [["I.a|#38", "347,512,3,3|rgb(6, 48, 103)700Hiragino Sans, Hirag0visible0.24px12px", "328,512,3,3|rgb(6, 48, 103)700Hiragino Sans, Hirag0visible0.24px12px"], ["I.b|#39", "347,512,2,2|rgb(6, 48, 103)700Hiragino Sans, Hirag0visible0.24px12px", "328,512,2,2|rgb(6, 48, 103)700Hiragino Sans, H
 OK メニューの＋ webkit 390 今 [True, False, True, False, True, False, True, False]
 OK 自己診断のボタン webkit 390 今
 OK メニューの＋ webkit 390 保存 [True, False, True, False, True, False, True, False]
@@ -100,10 +103,9 @@ OK 機能 webkit 390 4択 今=[4, 'true', 'ご経験と志向をうかがい、�
 OK 機能 webkit 390 計測 今=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth'] 保存=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth']
 OK 機能 webkit 390 エラー 今=[] 保存=[]
 OK 押せるか webkit 390 部品 219 押した 25 変化あり 23 かぶり [] 違い [] エラー []
-OK 見た目 webkit 390 高さ 33085/33085 はみ出し 0 比較 1122 消えた [] 違い 1
-      ('P||入社が決まった方のうち、27歳以下の割合#1', [58, 19234, 100, 69], [54, 19234, 108, 69], [])
-OK ちらつき webkit 1280  保存方式=1 コマ=337 検知=1 変化=[]
-OK ちらつき webkit 1280 書体遅れ 保存方式=1 コマ=518 検知=1 変化=[]
+NG 見た目 webkit 390 高さ 33114/33114 はみ出し 0 比較 1123 消えた ['SPAN||主な6職種#1', 'DIV|section-11|キャリア設計に悩みはじめたらぜひ一度、ご相談ください。ご紹介者がいらっしゃる方を優先してご案内しています。ご紹介がない方#1', 'DIV||キャリア設計に悩みはじめたらぜひ一度、ご相談ください。ご紹介者がいらっしゃる方を優先してご案内しています。ご紹介がない方#1'] 違い 0
+NG ちらつき webkit 1280  保存方式=0 コマ=230 検知=1 変化=[]
+NG ちらつき webkit 1280 書体遅れ 保存方式=0 コマ=434 検知=1 変化=[[320, 142, [["SPAN.wg-nzk|白メガネ野崎#78", "", "new"], ["MZ-K.|も、#79", "", "new"], ["SPAN.wgob|（現Hakuhodo DY #80", "", "new"]]], [587, 163, [["SPAN.mz-lc|14#58", "", "new"], ["SPAN.mz-lt-t|解像度が上がった#59", "", "new"], ["SPAN.mz-lth|役に立ったら、押してください#60", "", "new"]]]]
 OK 自己診断のボタン webkit 1280 今
 OK 自己診断のボタン webkit 1280 保存
 OK 機能 webkit 1280 いいね 今=[True, ['up'], True] 保存=[True, ['up'], True]
@@ -119,7 +121,6 @@ OK 機能 webkit 1280 4択 今=[4, 'true', 'ご経験と志向をうかがい、
 OK 機能 webkit 1280 計測 今=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth'] 保存=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth']
 OK 機能 webkit 1280 エラー 今=[] 保存=[]
 OK 押せるか webkit 1280 部品 219 押した 29 変化あり 26 かぶり [] 違い [] エラー []
-OK 見た目 webkit 1280 高さ 22154/22154 はみ出し 0 比較 1122 消えた [] 違い 2
-      ('P||ホワイトグラッシーズの支援で2022年10月〜2026年11月に入社が決まった方のうち、広告・マーケティングの実務', [110, 2946, 449, 35], [110, 2946, 466, 35], [])
-      ('P||入社が決まった方のうち、27歳以下の割合#1', [124, 13037, 205, 46], [142, 13037, 169, 46], [])
-結果 すべてOK
+NG 見た目 webkit 1280 高さ 22154/22154 はみ出し 0 比較 1123 消えた ['SPAN||主な6職種#1', 'DIV|section-11|キャリア設計に悩みはじめたらぜひ一度、ご相談ください。ご紹介者がいらっしゃる方を優先してご案内しています。ご紹介がない方#1', 'DIV||キャリア設計に悩みはじめたらぜひ一度、ご相談ください。ご紹介者がいらっしゃる方を優先してご案内しています。ご紹介がない方#1'] 違い 1
+      ('P||今月と先月の閲覧数をもとに集計しています。#1', [898, 3676, 300, 23], [898, 3676, 300, 22], [('13px', '12px'), ('23.4px', '21.599998px')])
+結果 NG 13件
