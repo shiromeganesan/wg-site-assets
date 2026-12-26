@@ -564,8 +564,8 @@ var t=box.getAttribute('data-tool');
 var HINT={salary:'選択肢をタップすると、その場で年収の目安に切り替わります（約10秒）',jobs:'3つの質問をタップで選ぶと、合いそうな職種が出ます（約10秒）',sns:'近いものをタップで選ぶと、年収の目安と次に進める道が出ます'}[t];if(HINT&&!box.querySelector('.mzt-hint'))box.appendChild(h('p','mzt-hint',esc(HINT)));
 
 if(t==='salary'){
- var AG=[{l:'25〜27歳',m:500,lo:450,hi:560},{l:'28〜30歳',m:510,lo:480,hi:580},{l:'31〜34歳',m:610,lo:550,hi:700},{l:'35歳以上',m:650,lo:590,hi:760}];
- var JB=[{l:'事業会社のマーケター（経験者）',m:620,lo:550,hi:690},{l:'支援会社の営業・アカウントプランナー（経験者）',m:570,lo:500,hi:650},{l:'支援会社の広告運用・コンサルタント（経験者）',m:520,lo:460,hi:590},{l:'未経験から支援会社の営業・広告運用など',m:450,lo:420,hi:520}];
+ var AG=[{l:'25〜27歳',m:490,lo:450,hi:550},{l:'28〜30歳',m:510,lo:480,hi:580},{l:'31〜34歳',m:610,lo:550,hi:700},{l:'35歳以上',m:710,lo:600,hi:800}];
+ var JB=[{l:'事業会社のマーケター（経験者）',m:600,lo:550,hi:670},{l:'支援会社の営業・アカウントプランナー（経験者）',m:550,lo:480,hi:680},{l:'支援会社の広告運用・コンサルタント（経験者）',m:540,lo:490,hi:610},{l:'未経験から支援会社の営業・広告運用など',m:450,lo:400,hi:480}];
  var st={a:-1,j:-1,y:null};
  var sa=seg('① 入社するときの年齢',AG,function(i){st.a=i;first();draw()});sa.querySelector('.mzt-opts').classList.add('mzt-g2');box.appendChild(sa);
  box.appendChild(seg('② 目指す職種・経験',JB,function(i){st.j=i;first();draw()}));
@@ -580,7 +580,7 @@ if(t==='salary'){
   if(st.a>=0)s+=card(AG[st.a].l+'で入社が決まった方',AG[st.a],y);
   if(st.j>=0)s+=card(JB[st.j].l+'として入社が決まった方',JB[st.j],y);
   s+='<p class="mzt-lg"><span class="mzt-lb"></span>ボリュームゾーン　<span class="mzt-lm"></span>中央値'+(y!=null?'　<span class="mzt-ly"></span>今の年収':'')+'</p>';
-  s+='<p class="mzt-note">ホワイトグラッシーズの支援で入社が決まった方の、入社時の年収です（2022年10月〜2026年11月）。年齢と職種は別々に集計しているため、2つを掛け合わせた数字ではありません。市場全体の統計ではなく、関東圏・20代後半〜30代前半の方が中心です。</p>';
+  s+='<p class="mzt-note">ホワイトグラッシーズの支援で入社が決まった方の、入社時の年収です（2022年10月〜2026年12月）。年齢と職種は別々に集計しているため、2つを掛け合わせた数字ではありません。市場全体の統計ではなく、関東圏・20代後半〜30代前半の方が中心です。</p>';
   if(st.a>=0&&st.j>=0){s+='<p class="mzt-next">この幅のどこで決まるかは、書類と面接で「入社後に任せられる役割」をどう伝えるかで変わります。今の経歴でどこを狙えるかは、<a href="/entry/?from=magazine-'+slug+'">キャリア設計面談</a>で一緒に整理できます。</p>';if(!done){done=true;ev('result',{age:AG[st.a].l,job:JB[st.j].l,with_salary:y!=null?'yes':'no'})}}
   out.innerHTML=s}
  draw();

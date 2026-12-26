@@ -4,7 +4,7 @@
 // 使い方：f=(0,eval)(await (await fetch('https://raw.githubusercontent.com/shiromeganesan/wg-site-assets/main/salcard_1220.js?'+Date.now())).text()); f(記事のdocument)
 (function(){
 var IMG='https://cdn.peraichi.com/userData/6127196d-7288-470c-85bf-4ab80a000af9/img/f58bdf64-044e-4745-ab01-523a09de5559/card_marketer-salary_v10_w720.jpg';
-var H='<aside class="mz-salcard" data-wgsal="1" aria-label="あわせて読みたい：マーケターの年収相場"><a class="mz-salcard-a" href="https://whiteglasses.co.jp/magazine/marketer-salary/"><span class="mz-salcard-img"><img src="'+IMG+'" alt="" width="720" height="378" loading="lazy" decoding="async"></span><span class="mz-salcard-tx"><span class="mz-salcard-k">データで見る</span><span class="mz-salcard-t">マーケターの年収相場<span class="mz-nw">は中央値約540万円</span></span><span class="mz-salcard-s"><span class="mz-nw">年代別・職種別の</span><span class="mz-nw">データを見る</span></span></span></a></aside>';
+var H='<aside class="mz-salcard" data-wgsal="1" aria-label="あわせて読みたい：マーケターの年収相場"><a class="mz-salcard-a" href="https://whiteglasses.co.jp/magazine/marketer-salary/"><span class="mz-salcard-img"><img src="'+IMG+'" alt="" width="720" height="378" loading="lazy" decoding="async"></span><span class="mz-salcard-tx"><span class="mz-salcard-k">データで見る</span><span class="mz-salcard-t">マーケターの年収相場<span class="mz-nw">は中央値約520万円</span></span><span class="mz-salcard-s"><span class="mz-nw">年代別・職種別の</span><span class="mz-nw">データを見る</span></span></span></a></aside>';
 return function(d){
 var A=d.querySelector('article.wgmz');if(!A)return 'noart';
 if(/\/magazine\/marketer-salary\/?$/.test((d.querySelector('link[rel=canonical]')||{}).href||''))return 'self';
