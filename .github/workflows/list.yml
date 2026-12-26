@@ -1,12 +1,8 @@
 name: list
 # マガジン一覧の「整形済み」を保存し直す（2026-12-23 白メガネ社長の承認）。考え方は bake.yml と同じ。
 # 一覧・順位・共通ファイルが変わったときだけ動き、Mac（iPhone・Macの書体）とLinuxの両方で検査に通ったら差し替える。落ちたら今までの方式に戻す。
+# 起動は、夜中に1日1回の nightly.yml からと、手動（Run workflow）だけ。共通ファイルを直しても自動では動かない（2026-12-27 白メガネ社長）。
 on:
-  push:
-    branches: [main]
-    paths: ['site-font.js','rail.*','list/**','.github/workflows/list.yml']
-  schedule:
-    - cron: '22,52 * * * *'
   workflow_dispatch:
 permissions: { contents: write, pages: write }
 concurrency: { group: list, cancel-in-progress: false }

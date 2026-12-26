@@ -1,5 +1,5 @@
 # bake（整形済みの記事を保存して、計算なし・ちらつきなしで表示する）
-対象：slugs.json。.github/workflows/bake.yml が30分ごとと mz.js・mz.css・rail.* の更新時に、変わった記事だけを保存し直す。検査（verify.py）に全部通ったときだけ b/ と lite.js を差し替え、落ちたら今までの方式（mz.js）に戻す。結果は log/<slug>.txt。
+対象：slugs.json。.github/workflows/bake.yml が夜中に1日1回（nightly.yml から順番に起動。急ぐときは手動）、変わった記事だけを保存し直す。検査（verify.py）に全部通ったときだけ b/ と lite.js を差し替え、落ちたら今までの方式（mz.js）に戻す。結果は log/<slug>.txt。
 - 記事の head の script#wg-mzjs が lite.js を読む。文章・リンクが保存時と違う間は、自動で mz.js の方式で表示する
 - mz.js はこれまでどおり直してよい（機能の部分は extract.py が抜き出す。目印のコメントを消すと失敗し、今までの方式に戻る）
 - b/・lite.js は自動で作られるので、手で直さない

@@ -1,12 +1,8 @@
 name: bake
 # 記事の「整形済み」を保存し直す（2026-12-23 白メガネ社長の承認。軽さ優先・ちらつき絶対NG）。
 # 記事か共通ファイルが変わったときだけ動き、検査（ちらつき・機能・見た目・速さ）に全部通ったら差し替える。落ちたら今までの方式に戻す。
+# 起動は、夜中に1日1回の nightly.yml からと、手動（Run workflow）だけ。共通ファイルを直しても自動では動かない（2026-12-27 白メガネ社長）。
 on:
-  push:
-    branches: [main]
-    paths: ['mz.js','mz.css','rail.*','bake/**']
-  schedule:
-    - cron: '7,37 * * * *'
   workflow_dispatch:
 permissions: { contents: write, pages: write }
 concurrency: { group: bake, cancel-in-progress: false }
@@ -17,8 +13,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: { ref: main }
-      - if: github.event_name == 'push'
-        run: sleep 90   # GitHub Pages の反映待ち
       - id: s
         run: cd bake && L=$(python3 sig.py) && echo "$L" && echo "list=$L" >> $GITHUB_OUTPUT && echo "mac=$(echo "$L" | python3 sig.py --mac)" >> $GITHUB_OUTPUT && echo "sha=$(git rev-parse HEAD)" >> $GITHUB_OUTPUT
   mac:

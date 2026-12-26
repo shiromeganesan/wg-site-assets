@@ -1,16 +1,11 @@
 name: page
 # 固定ページ（/entry/ など）の「整形済み」を保存し直す（2026-12-25 白メガネ社長の承認）。考え方は top.yml と同じ。
 # 中身・共通ファイルが変わったページだけを扱い、ページごとに合否を分ける。落ちたページだけ今までの方式に戻す（page/publish.py）。
+# 起動は、夜中に1日1回の nightly.yml からと、手動（Run workflow）だけ。共通ファイルを直しても自動では動かない（2026-12-27 白メガネ社長）。
 on:
-  push:
-    branches: [main]
-    paths: ['site-font.js','page/**','forms/**','.github/workflows/page.yml']
-  schedule:
-    - cron: '7,37 * * * *'
   workflow_dispatch:
 permissions: { contents: write, pages: write, actions: read }
-# 人が直しを出したときは、古い版の検査を止めて最新版だけを検査する（30分ごとの自動起動では止めない）
-concurrency: { group: page, cancel-in-progress: "${{ github.event_name == 'push' }}" }
+concurrency: { group: page, cancel-in-progress: false }
 jobs:
   fetch:
     runs-on: ubuntu-latest
