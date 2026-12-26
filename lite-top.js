@@ -1,4 +1,4 @@
-/*lite top*/(function(){var W=window,D=document,H=D.documentElement,BASE='https://shiromeganesan.github.io/wg-site-assets/',v='78787fe8';
+/*lite top*/(function(){var W=window,D=document,H=D.documentElement,BASE='https://shiromeganesan.github.io/wg-site-assets/',v='';
 if(!v||location.pathname!=='/')return;
 var iw=W.innerWidth,ap=W.CSS&&CSS.supports&&CSS.supports('word-break','auto-phrase'),wk=!ap&&/AppleWebKit/.test(navigator.userAgent)&&!/Chrom(e|ium)\//.test(navigator.userAgent);
 /* 今までの方式は481px以上で余白を、320pxで改行を別に決めるため、保存した形と同じになる幅（340〜480px、1180px以上）だけで使う */var V=iw>=340&&iw<=480?'-sp':iw>=1180?'-pc':'';if(!V||!(ap||wk))return;V=(ap?'c':'w')+V;
