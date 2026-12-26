@@ -1,6 +1,6 @@
-OK ちらつき chromium 390   保存方式=1 コマ=172 検知=1 変化=[] エラー=[]
-OK ちらつき chromium 390 書体遅れ  保存方式=1 コマ=236 検知=1 変化=[] エラー=[]
-OK ちらつき chromium 390  初めての人 保存方式=1 コマ=168 検知=1 変化=[] エラー=[]
+OK ちらつき chromium 390   保存方式=1 コマ=232 検知=1 変化=[] エラー=[]
+OK ちらつき chromium 390 書体遅れ  保存方式=1 コマ=330 検知=1 変化=[] エラー=[]
+OK ちらつき chromium 390  初めての人 保存方式=1 コマ=255 検知=1 変化=[] エラー=[]
 OK メニューの＋ chromium 390 今 [True, False, True, False, True, False, True, False]
 OK メニューの＋ chromium 390 保存 [True, False, True, False, True, False, True, False]
 OK 機能 chromium 390 言語 今=ja 保存=ja

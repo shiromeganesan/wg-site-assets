@@ -1,6 +1,6 @@
-OK ちらつき webkit 390   保存方式=1 コマ=389 検知=1 変化=[] エラー=[]
-OK ちらつき webkit 390 書体遅れ  保存方式=1 コマ=528 検知=1 変化=[] エラー=[]
-OK ちらつき webkit 390  初めての人 保存方式=1 コマ=388 検知=1 変化=[] エラー=[]
+OK ちらつき webkit 390   保存方式=1 コマ=384 検知=1 変化=[] エラー=[]
+OK ちらつき webkit 390 書体遅れ  保存方式=1 コマ=526 検知=1 変化=[] エラー=[]
+OK ちらつき webkit 390  初めての人 保存方式=1 コマ=385 検知=1 変化=[] エラー=[]
 OK メニューの＋ webkit 390 今 [True, False, True, False, True, False, True, False]
 OK メニューの＋ webkit 390 保存 [True, False, True, False, True, False, True, False]
 OK 機能 webkit 390 言語 今=ja 保存=ja
@@ -29,9 +29,9 @@ NG 見た目 webkit 390 #section-11 高さ 13536/13536 はみ出し 0 比較 244
       中身 今 None
       中身 保存 None
       書体の読み込み残り 今 ['Shippori Mincho B1700error', 'Shippori Mincho B1700error', 'Shippori Mincho B1700error', 'Shippori Mincho B1700error'] 保存 []
-OK ちらつき webkit 1280   保存方式=1 コマ=380 検知=1 変化=[] エラー=[]
-OK ちらつき webkit 1280 書体遅れ  保存方式=1 コマ=524 検知=1 変化=[] エラー=[]
-OK ちらつき webkit 1280  初めての人 保存方式=1 コマ=378 検知=1 変化=[] エラー=[]
+OK ちらつき webkit 1280   保存方式=1 コマ=368 検知=1 変化=[] エラー=[]
+OK ちらつき webkit 1280 書体遅れ  保存方式=1 コマ=518 検知=1 変化=[] エラー=[]
+OK ちらつき webkit 1280  初めての人 保存方式=1 コマ=369 検知=1 変化=[] エラー=[]
 OK 機能 webkit 1280 言語 今=ja 保存=ja
 OK 機能 webkit 1280 下に進んだときのヘッダーの高さ 今=70 保存=70
 OK 機能 webkit 1280 リンク全部 今=85 20233958 保存=85 20233958
@@ -53,7 +53,7 @@ NG 見た目 webkit 1280 メニューの中を開く 高さ 10493/10493 はみ�
       中身 今 None
       中身 保存 None
       書体の読み込み残り 今 ['Shippori Mincho B1700error', 'Shippori Mincho B1700error', 'Shippori Mincho B1700error', 'Shippori Mincho B1700error'] 保存 []
-NG 見た目 webkit 1280 #section-11 高さ 10493/10493 はみ出し 0 比較 1633 違い 1 消えた [] 結果 / 位置 73/70 エラー []
+NG 見た目 webkit 1280 #section-11 高さ 10493/10493 はみ出し 0 比較 1633 違い 1 消えた [] 結果 / 位置 70/70 エラー []
       字|「デジマ中堅→デジマ大手会社の転職に成功しました」#1 [219, 4690, 397, 24, 'rgb(6, 48, 103)|16px|700|Shippori Mincho B1, '] [219, 4690, 400, 24, 'rgb(6, 48, 103)|16px|700|Shippori Mincho B1, ']
       中身 今 None
       中身 保存 None
