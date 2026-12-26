@@ -1,40 +1,43 @@
-OK ちらつき webkit 390   保存方式=1 コマ=393 検知=1 変化=[] エラー=[]
+OK ちらつき webkit 390   保存方式=1 コマ=389 検知=1 変化=[] エラー=[]
 OK ちらつき webkit 390 書体遅れ  保存方式=1 コマ=531 検知=1 変化=[] エラー=[]
-OK ちらつき webkit 390  初めての人 保存方式=1 コマ=389 検知=1 変化=[] エラー=[]
+OK ちらつき webkit 390  初めての人 保存方式=1 コマ=383 検知=1 変化=[] エラー=[]
 OK メニューの＋ webkit 390 今 [True, False, True, False, True, False, True, False]
 OK メニューの＋ webkit 390 保存 [True, False, True, False, True, False, True, False]
-Traceback (most recent call last):
-  File "/home/runner/work/wg-site-assets/wg-site-assets/page/page.py", line 335, in <module>
-    verify(sys.argv[2].split(','),'--nospeed' not in sys.argv)
-  File "/home/runner/work/wg-site-assets/wg-site-assets/page/page.py", line 301, in verify
-    func(b,e,w)
-  File "/home/runner/work/wg-site-assets/wg-site-assets/page/page.py", line 247, in func
-    R=func1(b,e,w)
-      ^^^^^^^^^^^^
-  File "/home/runner/work/wg-site-assets/wg-site-assets/page/page.py", line 242, in func1
-    g.evaluate("scrollTo(0,1800)");g.wait_for_timeout(500);y0=round(g.evaluate('scrollY')/40);c.unroute_all();off(c);pin(c);c.route(lambda x:x==U,lambda r:r.fulfill(body=page() if not L else put(page()),content_type='text/html; charset=utf-8'));serve(c);a=U+'faq/';g.route(lambda x:x==a,lambda r:r.fulfill(body='<title>x</title>x',content_type='text/html'));g.goto(a);g.go_back();g.wait_for_timeout(4000);o['戻ったときの位置']=round(g.evaluate('scrollY')/40);o['_y0']=y0
-                                                                                                                                                                                                                                                                                                                                                                                ^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/sync_api/_generated.py", line 18675, in go_back
-    self._sync(
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/_sync_base.py", line 125, in _sync
-    return task.result()
-           ^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/page.py", line 835, in go_back
-    await self._channel.goBack(
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py", line 410, in _mapped
-    return mapper(await awaitable)
-                  ^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py", line 394, in finish
-    raise e from None
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py", line 353, in finish
-    result = await zone.run_async(lambda: awaitable)
-             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/utils/zones.py", line 58, in run_async
-    return await func()
-           ^^^^^^^^^^^^
-playwright._impl._errors.TimeoutError: Page.go_back: Timeout 30000ms exceeded.
-Call log:
-  - waiting for navigation until "load"
-    - navigated to "https://whiteglasses.co.jp/about/"
-
-終了 1
+OK 機能 webkit 390 言語 今=ja 保存=ja
+OK 機能 webkit 390 メニューの＋ 今=[True, False, True, False, True, False, True, False] 保存=[True, False, True, False, True, False, True, False]
+OK 機能 webkit 390 リンク全部 今=80 1396961732 保存=80 1396961732
+OK 機能 webkit 390 本文 今=5523 1761600983 保存=5523 1761600983
+OK 機能 webkit 390 見出し 今=H1転職支援について,H2転職を前提としないキャリア設計支援,H2ホワイトグラッシーズの進め方,H2ご相談から入社までの流れ,H2デジタル業界出身コンサルタントが担当,H2ご提案可能企業ジャンル,H2支援が得意な職種・仕事内容,H3マーケティング・広告運用,H3営業・プランニング,H3SaaSのセールス・カスタマーサクセス,H3事業開発・プロジェクトマネジメント,H2転職支援事例,H2利用者の声, 保存=H1転職支援について,H2転職を前提としないキャリア設計支援,H2ホワイトグラッシーズの進め方,H2ご相談から入社までの流れ,H2デジタル業界出身コンサルタントが担当,H2ご提案可能企業ジャンル,H2支援が得意な職種・仕事内容,H3マーケティング・広告運用,H3営業・プランニング,H3SaaSのセールス・カスタマーサクセス,H3事業開発・プロジェクトマネジメント,H2転職支援事例,H2利用者の声,
+OK 機能 webkit 390 画像 今=b-8547-4a18-a12e-9a18db986c1b/wg_logo_official.png株式会社ホワイトグラッシーズ,25-be1d-0cc8b588a008/wg_light_about_consultant.jpgホワイトグラッシーズのコンサルタントメンバー,/s3bucket/images/default/others/im_parts_medal.png,/s3bucket/i 保存=b-8547-4a18-a12e-9a18db986c1b/wg_logo_official.png株式会社ホワイトグラッシーズ,25-be1d-0cc8b588a008/wg_light_about_consultant.jpgホワイトグラッシーズのコンサルタントメンバー,/s3bucket/images/default/others/im_parts_medal.png,/s3bucket/i
+OK 機能 webkit 390 構造化データ 今=1316 保存=1316
+OK 機能 webkit 390 固定ボタンとヘッダー 今=['-,-,793,15,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-', '-,-,793,15,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-', '-,-,793,15,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-', '-,-,793,15,-,-,-,- 保存=['-,-,793,15,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-', '-,-,793,15,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-', '-,-,793,15,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-', '-,-,793,15,-,-,-,-
+OK 機能 webkit 390 計測 今=[] 保存=[]
+OK 機能 webkit 390 戻ったときの位置 今=45 保存=45
+OK 押せるか webkit 390 部品 85 押した 12 変化あり 12 かぶり [] 違い [] エラー []
+OK 見た目 webkit 390 開いた直後 高さ 15318/15318 はみ出し 0 比較 1037 違い 0 消えた [] 結果 / 位置 0/0 エラー []
+OK 見た目 webkit 390 メニューの中を開く 高さ 15318/15318 はみ出し 0 比較 1060 違い 0 消えた [] 結果 23/23 位置 0/0 エラー []
+OK 見た目 webkit 390 #section-6 高さ 15318/15318 はみ出し 0 比較 1037 違い 0 消えた [] 結果 / 位置 68/68 エラー []
+OK ちらつき webkit 1280   保存方式=1 コマ=384 検知=1 変化=[] エラー=[]
+OK ちらつき webkit 1280 書体遅れ  保存方式=1 コマ=528 検知=1 変化=[] エラー=[]
+OK ちらつき webkit 1280  初めての人 保存方式=1 コマ=384 検知=1 変化=[] エラー=[]
+OK 機能 webkit 1280 言語 今=ja 保存=ja
+OK 機能 webkit 1280 下に進んだときのヘッダーの高さ 今=70 保存=70
+OK 機能 webkit 1280 リンク全部 今=80 1396961732 保存=80 1396961732
+OK 機能 webkit 1280 本文 今=5565 231091432 保存=5565 231091432
+OK 機能 webkit 1280 見出し 今=H1転職支援について,H2転職を前提としないキャリア設計支援,H2ホワイトグラッシーズの進め方,H2ご相談から入社までの流れ,H2デジタル業界出身コンサルタントが担当,H2ご提案可能企業ジャンル,H2支援が得意な職種・仕事内容,H3マーケティング・広告運用,H3営業・プランニング,H3SaaSのセールス・カスタマーサクセス,H3事業開発・プロジェクトマネジメント,H2転職支援事例,H2利用者の声, 保存=H1転職支援について,H2転職を前提としないキャリア設計支援,H2ホワイトグラッシーズの進め方,H2ご相談から入社までの流れ,H2デジタル業界出身コンサルタントが担当,H2ご提案可能企業ジャンル,H2支援が得意な職種・仕事内容,H3マーケティング・広告運用,H3営業・プランニング,H3SaaSのセールス・カスタマーサクセス,H3事業開発・プロジェクトマネジメント,H2転職支援事例,H2利用者の声,
+OK 機能 webkit 1280 画像 今=b-8547-4a18-a12e-9a18db986c1b/wg_logo_official.png株式会社ホワイトグラッシーズ,25-be1d-0cc8b588a008/wg_light_about_consultant.jpgホワイトグラッシーズのコンサルタントメンバー,/s3bucket/images/default/others/im_parts_medal.png,/s3bucket/i 保存=b-8547-4a18-a12e-9a18db986c1b/wg_logo_official.png株式会社ホワイトグラッシーズ,25-be1d-0cc8b588a008/wg_light_about_consultant.jpgホワイトグラッシーズのコンサルタントメンバー,/s3bucket/images/default/others/im_parts_medal.png,/s3bucket/i
+OK 機能 webkit 1280 構造化データ 今=1316 保存=1316
+OK 機能 webkit 1280 固定ボタンとヘッダー 今=['0,11,11,10,78,-,-,-,-,-,-,78,-,-,-,-,-,-,78,-,-,78,78,-,-,-,-', '0,-,11,10,19,-,-,-,-,-,-,19,-,-,-,-,-,-,19,-,-,19,19,-,-,-,-', '0,-,11,10,19,-,-,-,-,-,-,19,-,-,-,-,-,-,19,-,-,19,19,-,-,-,-', '0,-,1 保存=['0,11,11,10,78,-,-,-,-,-,-,78,-,-,-,-,-,-,78,-,-,78,78,-,-,-,-', '0,-,11,10,19,-,-,-,-,-,-,19,-,-,-,-,-,-,19,-,-,19,19,-,-,-,-', '0,-,11,10,19,-,-,-,-,-,-,19,-,-,-,-,-,-,19,-,-,19,19,-,-,-,-', '0,-,1
+OK 機能 webkit 1280 計測 今=[] 保存=[]
+OK 機能 webkit 1280 戻ったときの位置 今=45 保存=45
+OK 押せるか webkit 1280 部品 85 押した 15 変化あり 15 かぶり [] 違い [] エラー []
+OK 見た目 webkit 1280 開いた直後 高さ 11020/11020 はみ出し 0 比較 963 違い 0 消えた [] 結果 / 位置 0/0 エラー []
+OK 見た目 webkit 1280 メニューの中を開く 高さ 11020/11020 はみ出し 0 比較 963 違い 0 消えた [] 結果 5/5 位置 0/0 エラー []
+OK 見た目 webkit 1280 #section-6 高さ 11020/11020 はみ出し 0 比較 963 違い 0 消えた [] 結果 / 位置 75/70 エラー []
+OK 見た目 webkit 360 開いた直後 高さ 16024/16024 はみ出し 0 比較 1062 違い 0 消えた [] 結果 / 位置 0/0 エラー []
+OK 見た目 webkit 430 開いた直後 高さ 14642/14642 はみ出し 0 比較 1007 違い 0 消えた [] 結果 / 位置 0/0 エラー []
+OK 見た目 webkit 1440 開いた直後 高さ 11020/11020 はみ出し 0 比較 963 違い 0 消えた [] 結果 / 位置 0/0 エラー []
+OK 今までの方式の幅 webkit 320 保存方式=0 隠れたまま=False はみ出し 0 エラー=[]
+OK 今までの方式の幅 webkit 820 保存方式=0 隠れたまま=False はみ出し 0 エラー=[]
+不合格 0
+終了 0

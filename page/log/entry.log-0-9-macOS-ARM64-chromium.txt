@@ -4,9 +4,9 @@ OK フォーム chromium 入力後の表示 今=['BUTTON:ファイルを選択',
 OK フォーム chromium 送信の中身 今=['{"token":"wgtv_tSzt2a6trBaNYZzJeLbhJo9Ar2d6OezU","src":"ent","dry":false,"rc":"テスト 太郎",,"website":"","ref":"テスト 太郎","name":"テスト 太郎","kana":"テスト タロウ","birth":" 保存=['{"token":"wgtv_tSzt2a6trBaNYZzJeLbhJo9Ar2d6OezU","src":"ent","dry":false,"rc":"テスト 太郎",,"website":"","ref":"テスト 太郎","name":"テスト 太郎","kana":"テスト タロウ","birth":"
 OK フォーム chromium 送信できた 今=1 保存=1
 OK フォーム chromium エラー 今=[] 保存=[]
-OK ちらつき chromium 390   保存方式=1 コマ=171 検知=1 変化=[] エラー=[]
-OK ちらつき chromium 390 書体遅れ  保存方式=1 コマ=326 検知=1 変化=[] エラー=[]
-OK ちらつき chromium 390  初めての人 保存方式=1 コマ=235 検知=1 変化=[] エラー=[]
+OK ちらつき chromium 390   保存方式=1 コマ=175 検知=1 変化=[] エラー=[]
+OK ちらつき chromium 390 書体遅れ  保存方式=1 コマ=233 検知=1 変化=[] エラー=[]
+OK ちらつき chromium 390  初めての人 保存方式=1 コマ=180 検知=1 変化=[] エラー=[]
 OK メニューの＋ chromium 390 今 [True, False, True, False, True, False, True, False]
 OK メニューの＋ chromium 390 保存 [True, False, True, False, True, False, True, False]
 OK 機能 chromium 390 言語 今=ja 保存=ja
