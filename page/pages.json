@@ -90,5 +90,17 @@
  "privacy": {
   "u": "privacy/",
   "t": "b"
+ },
+ "agency": {
+  "u": "agency/",
+  "t": "a"
+ },
+ "letters": {
+  "u": "letters/",
+  "t": "a"
+ },
+ "scout": {
+  "u": "scout/",
+  "t": "a"
  }
 }
