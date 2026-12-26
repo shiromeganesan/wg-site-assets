@@ -1,5 +1,8 @@
 sudo: preserving the entire environment is not supported, '-E' is ignored
 sudo: preserving the entire environment is not supported, '-E' is ignored
+準備をやり直し 1
+sudo: preserving the entire environment is not supported, '-E' is ignored
+sudo: preserving the entire environment is not supported, '-E' is ignored
 
 Running kernel seems to be up-to-date.
 
@@ -13,113 +16,48 @@ No containers need to be restarted.
 No user sessions are running outdated binaries.
 
 No VM guests are running outdated hypervisor (qemu) binaries on this host.
-
-Running kernel seems to be up-to-date.
-
-Restarting services...
- systemctl restart packagekit.service
-
-Service restarts being deferred:
- systemctl restart hosted-compute-agent.service
-
-No containers need to be restarted.
-
-No user sessions are running outdated binaries.
-
-No VM guests are running outdated hypervisor (qemu) binaries on this host.
-func 63 KB / mz.js 222 KB
+準備をやり直し 2
+sudo: preserving the entire environment is not supported, '-E' is ignored
+sudo: preserving the entire environment is not supported, '-E' is ignored
+E: Could not get lock /var/lib/dpkg/lock-frontend. It is held by process 3223 (apt-get)
+E: Unable to acquire the dpkg frontend lock (/var/lib/dpkg/lock-frontend), is another process using it?
+E: Could not get lock /var/lib/dpkg/lock-frontend. It is held by process 3223 (apt-get)
+E: Unable to acquire the dpkg frontend lock (/var/lib/dpkg/lock-frontend), is another process using it?
+準備をやり直し 3
+func 63 KB / mz.js 224 KB
 いいね 10
-c-pc 215 KB gz 39 keys 2 hc ['wg-fh0']
-w-sp 224 KB gz 40 keys 6 hc ['wg-fh0', 'wgjbr']
-w-pc 223 KB gz 40 keys 2 hc ['wg-fh0', 'wgjbr']
-c-sp 216 KB gz 39 keys 6 hc ['wg-fh0']
-明朝の文字数 207
-500 53 KB
-700 54 KB
-lite.js 141 KB
-NG ちらつき chromium 390  保存方式=0 コマ=322 検知=1 変化=[[67, 3, [["SPAN.mz-kt|も高い）#110", "", "new"], ["MZ-K.|い）#111", "", "new"], ["SPAN.mz-gq|必須条件を確認できた求人の#112", "", "new"]]], [978, 83, [["I.a|#31", "347,532,3,3|rgb(6, 48, 103)700\"Hiragino Sans\", \"Hi0visible0.24px12px", "328,532,3,3|rgb(6, 48, 103)700\"Hiragino Sans\", \"Hi0visible0.24px12px"], ["I.
-NG ちらつき chromium 390 書体遅れ 保存方式=0 コマ=501 検知=1 変化=[[682, 83, [["I.a|#31", "347,532,3,3|rgb(6, 48, 103)700\"Hiragino Sans\", \"Hi0visible0.24px12px", "328,532,3,3|rgb(6, 48, 103)700\"Hiragino Sans\", \"Hi0visible0.24px12px"], ["I.b|#32", "347,532,2,2|rgb(6, 48, 103)700\"Hiragino Sans\", \"Hi0visible0.24px12px", "328,532,2,2|rgb(6, 48, 103)700\"Hirag
-OK メニューの＋ chromium 390 今 [True, False, True, False, True, False, True, False]
-OK 自己診断のボタン chromium 390 今
-OK メニューの＋ chromium 390 保存 [True, False, True, False, True, False, True, False]
-OK 自己診断のボタン chromium 390 保存
-OK 機能 chromium 390 いいね 今=[True, ['up'], True] 保存=[True, ['up'], True]
-OK 機能 chromium 390 言語 今=ja 保存=ja
-OK 機能 chromium 390 シェア 今=[2, 12] 保存=[2, 12]
-OK 機能 chromium 390 メニュー 今=5 保存=5
-OK 機能 chromium 390 メニューの＋ 今=[True, False, True, False, True, False, True, False] 保存=[True, False, True, False, True, False, True, False]
-OK 機能 chromium 390 目次 今=11 保存=11
-OK 機能 chromium 390 上部の帯 今=[True, True] 保存=[True, True]
-OK 機能 chromium 390 下に進んだときの帯とヘッダーの高さ 今=[True, 67] 保存=[True, 67]
-OK 機能 chromium 390 自己診断 今=[] 保存=[]
-OK 機能 chromium 390 自己診断を押す 今=[] 保存=[]
-OK 機能 chromium 390 4択 今=[4, 'true', 'ご経験と年収をうかがい、業界の相場で見た今の立ち位置と、次に狙える選択肢を一緒に整理します。'] 保存=[4, 'true', 'ご経験と年収をうかがい、業界の相場で見た今の立ち位置と、次に狙える選択肢を一緒に整理します。']
-OK 機能 chromium 390 計測 今=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth'] 保存=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth']
-OK 機能 chromium 390 エラー 今=[] 保存=[]
-OK 押せるか chromium 390 部品 195 押した 22 変化あり 20 かぶり [] 違い [] エラー []
-NG 見た目 chromium 390 高さ 24753/24753 はみ出し 0 比較 1148 消えた ['DIV|section-11|キャリア設計に悩みはじめたらぜひ一度、ご相談ください。ご紹介者がいらっしゃる方を優先してご案内しています。ご紹介がない方#1', 'DIV||キャリア設計に悩みはじめたらぜひ一度、ご相談ください。ご紹介者がいらっしゃる方を優先してご案内しています。ご紹介がない方#1', 'DIV||キャリア設計に悩みはじめたらぜひ一度、ご相談ください。ご紹介者がいらっしゃる方を優先してご案内しています。ご紹介がない方#2'] 違い 0
-NG ちらつき chromium 1280  保存方式=0 コマ=322 検知=1 変化=[[76, 71, [["SPAN.mz-gb mz-ghost|#118", "125,2526,202,6|rgb(31, 42, 55)400\"Hiragino Sans\", \"Hi1hiddennormal16px", "125,2530,202,6|rgb(31, 42, 55)400\"Hiragino Sans\", \"Hi1hiddennormal16px"], ["P.mz-kpil wg-rn mzbody|求人の年収（下限の中央値は1#119", "125,2544,202,40|rgb(255, 255, 255)400\"Hiragino Sans\", \"
-NG ちらつき chromium 1280 書体遅れ 保存方式=0 コマ=500 検知=1 変化=[[79, 1, [["SPAN.mz-zk6 mzph|主な6職種#179", "", "new"]]], [815, 152, [["SPAN.mz-lc|10#51", "", "new"], ["SPAN.mz-lt-t|解像度が上がった#52", "", "new"], ["SPAN.mz-lth|役に立ったら、押してください#53", "", "new"]]]]
-OK 自己診断のボタン chromium 1280 今
-OK 自己診断のボタン chromium 1280 保存
-OK 機能 chromium 1280 いいね 今=[True, ['up'], True] 保存=[True, ['up'], True]
-OK 機能 chromium 1280 言語 今=ja 保存=ja
-OK 機能 chromium 1280 シェア 今=[2, 12] 保存=[2, 12]
-OK 機能 chromium 1280 メニュー 今=5 保存=5
-OK 機能 chromium 1280 目次 今=23 保存=23
-OK 機能 chromium 1280 上部の帯 今=[True, True] 保存=[True, True]
-OK 機能 chromium 1280 下に進んだときの帯とヘッダーの高さ 今=[True, 70] 保存=[True, 70]
-OK 機能 chromium 1280 自己診断 今=[] 保存=[]
-OK 機能 chromium 1280 自己診断を押す 今=[] 保存=[]
-OK 機能 chromium 1280 4択 今=[4, 'true', 'ご経験と年収をうかがい、業界の相場で見た今の立ち位置と、次に狙える選択肢を一緒に整理します。'] 保存=[4, 'true', 'ご経験と年収をうかがい、業界の相場で見た今の立ち位置と、次に狙える選択肢を一緒に整理します。']
-OK 機能 chromium 1280 計測 今=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth'] 保存=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth']
-OK 機能 chromium 1280 エラー 今=[] 保存=[]
-OK 押せるか chromium 1280 部品 195 押した 26 変化あり 23 かぶり [] 違い [] エラー []
-NG 見た目 chromium 1280 高さ 17285/17285 はみ出し 0 比較 1148 消えた ['DIV|section-11|キャリア設計に悩みはじめたらぜひ一度、ご相談ください。ご紹介者がいらっしゃる方を優先してご案内しています。ご紹介がない方#1', 'DIV||キャリア設計に悩みはじめたらぜひ一度、ご相談ください。ご紹介者がいらっしゃる方を優先してご案内しています。ご紹介がない方#1', 'DIV||キャリア設計に悩みはじめたらぜひ一度、ご相談ください。ご紹介者がいらっしゃる方を優先してご案内しています。ご紹介がない方#2'] 違い 2
-      ('P||今月と先月の閲覧数をもとに集計しています。#1', [898, 3677, 300, 23], [898, 3677, 300, 22], [('13px', '12px'), ('23.4px', '21.6px')])
-      ('DIV||デジタル人材の採用を検討中の企業様、メディア取材はこちらビジネスサイドを中心に各企業の課題に合わせたHR支援を', [160, 16790, 960, 276], [160, 16790, 960, 276], [('1', '0')])
-  速さ 390 1回目 今 2560ms 保存 2014ms（上限 2000ms）のため、測り直す
-  速さ 390 2回目 今 2502ms 保存 2015ms（上限 2000ms）のため、測り直す
-OK 速さ 390 今 2570ms 保存 1995ms（上限 2000ms） 3回目
-OK 速さ 1280 今 1546ms 保存 1355ms（上限 2000ms）
-NG ちらつき webkit 390  保存方式=0 コマ=173 検知=1 変化=[]
-NG ちらつき webkit 390 書体遅れ 保存方式=0 コマ=474 検知=1 変化=[[522, 87, [["I.a|#39", "347,554,3,3|rgb(6, 48, 103)700Hiragino Sans, Hirag0visible0.24px12px", "328,554,3,3|rgb(6, 48, 103)700Hiragino Sans, Hirag0visible0.24px12px"], ["I.b|#40", "347,554,2,2|rgb(6, 48, 103)700Hiragino Sans, Hirag0visible0.24px12px", "328,554,2,2|rgb(6, 48, 103)700Hiragino Sans, H
-OK メニューの＋ webkit 390 今 [True, False, True, False, True, False, True, False]
-OK 自己診断のボタン webkit 390 今
-OK メニューの＋ webkit 390 保存 [True, False, True, False, True, False, True, False]
-OK 自己診断のボタン webkit 390 保存
-OK 機能 webkit 390 いいね 今=[True, ['up'], True] 保存=[True, ['up'], True]
-OK 機能 webkit 390 言語 今=ja 保存=ja
-OK 機能 webkit 390 シェア 今=[2, 12] 保存=[2, 12]
-OK 機能 webkit 390 メニュー 今=5 保存=5
-OK 機能 webkit 390 メニューの＋ 今=[True, False, True, False, True, False, True, False] 保存=[True, False, True, False, True, False, True, False]
-OK 機能 webkit 390 目次 今=11 保存=11
-OK 機能 webkit 390 上部の帯 今=[True, True] 保存=[True, True]
-OK 機能 webkit 390 下に進んだときの帯とヘッダーの高さ 今=[True, 67] 保存=[True, 67]
-OK 機能 webkit 390 自己診断 今=[] 保存=[]
-OK 機能 webkit 390 自己診断を押す 今=[] 保存=[]
-OK 機能 webkit 390 4択 今=[4, 'true', 'ご経験と年収をうかがい、業界の相場で見た今の立ち位置と、次に狙える選択肢を一緒に整理します。'] 保存=[4, 'true', 'ご経験と年収をうかがい、業界の相場で見た今の立ち位置と、次に狙える選択肢を一緒に整理します。']
-OK 機能 webkit 390 計測 今=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth'] 保存=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth']
-OK 機能 webkit 390 エラー 今=[] 保存=[]
-OK 押せるか webkit 390 部品 195 押した 22 変化あり 20 かぶり [] 違い [] エラー []
-NG 見た目 webkit 390 高さ 24748/24748 はみ出し 0 比較 1148 消えた ['SPAN||主な6職種#1', 'DIV|section-11|キャリア設計に悩みはじめたらぜひ一度、ご相談ください。ご紹介者がいらっしゃる方を優先してご案内しています。ご紹介がない方#1', 'DIV||キャリア設計に悩みはじめたらぜひ一度、ご相談ください。ご紹介者がいらっしゃる方を優先してご案内しています。ご紹介がない方#1'] 違い 0
-NG ちらつき webkit 1280  保存方式=0 コマ=266 検知=1 変化=[]
-NG ちらつき webkit 1280 書体遅れ 保存方式=0 コマ=468 検知=1 変化=[[725, 158, [["SPAN.mz-lc|10#59", "", "new"], ["SPAN.mz-lt-t|解像度が上がった#60", "", "new"], ["SPAN.mz-lth|役に立ったら、押してください#61", "", "new"]]]]
-OK 自己診断のボタン webkit 1280 今
-OK 自己診断のボタン webkit 1280 保存
-OK 機能 webkit 1280 いいね 今=[True, ['up'], True] 保存=[True, ['up'], True]
-OK 機能 webkit 1280 言語 今=ja 保存=ja
-OK 機能 webkit 1280 シェア 今=[2, 12] 保存=[2, 12]
-OK 機能 webkit 1280 メニュー 今=5 保存=5
-OK 機能 webkit 1280 目次 今=23 保存=23
-OK 機能 webkit 1280 上部の帯 今=[True, True] 保存=[True, True]
-OK 機能 webkit 1280 下に進んだときの帯とヘッダーの高さ 今=[True, 70] 保存=[True, 70]
-OK 機能 webkit 1280 自己診断 今=[] 保存=[]
-OK 機能 webkit 1280 自己診断を押す 今=[] 保存=[]
-OK 機能 webkit 1280 4択 今=[4, 'true', 'ご経験と年収をうかがい、業界の相場で見た今の立ち位置と、次に狙える選択肢を一緒に整理します。'] 保存=[4, 'true', 'ご経験と年収をうかがい、業界の相場で見た今の立ち位置と、次に狙える選択肢を一緒に整理します。']
-OK 機能 webkit 1280 計測 今=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth'] 保存=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth']
-OK 機能 webkit 1280 エラー 今=[] 保存=[]
-OK 押せるか webkit 1280 部品 195 押した 26 変化あり 23 かぶり [] 違い [] エラー []
-NG 見た目 webkit 1280 高さ 17317/17317 はみ出し 0 比較 1148 消えた ['SPAN||主な6職種#1', 'DIV|section-11|キャリア設計に悩みはじめたらぜひ一度、ご相談ください。ご紹介者がいらっしゃる方を優先してご案内しています。ご紹介がない方#1', 'DIV||キャリア設計に悩みはじめたらぜひ一度、ご相談ください。ご紹介者がいらっしゃる方を優先してご案内しています。ご紹介がない方#1'] 違い 1
-      ('P||今月と先月の閲覧数をもとに集計しています。#1', [898, 3676, 300, 23], [898, 3676, 300, 22], [('13px', '12px'), ('23.4px', '21.599998px')])
-結果 NG 12件
+c-pc 217 KB gz 40 keys 2 hc ['wg-fh0']
+w-sp 227 KB gz 40 keys 6 hc ['wg-fh0', 'wgjbr']
+w-pc 225 KB gz 40 keys 2 hc ['wg-fh0', 'wgjbr']
+c-sp 218 KB gz 39 keys 6 hc ['wg-fh0']
+Traceback (most recent call last):
+  File "/home/runner/work/wg-site-assets/wg-site-assets/bake/compile.py", line 43, in <module>
+    b=p.chromium.launch();c=b.new_context();rt(c,False);g=c.new_page();g.goto(SITE+slug+'/',timeout=90000);g.wait_for_timeout(5000)
+      ^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/sync_api/_generated.py", line 4193, in launch
+    self._sync(
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/_sync_base.py", line 125, in _sync
+    return task.result()
+           ^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py", line 394, in finish
+    raise e from None
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py", line 353, in finish
+    result = await zone.run_async(lambda: awaitable)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/utils/zones.py", line 58, in run_async
+    return await func()
+           ^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/browser_type.py", line 166, in launch
+    await self._channel.launch(
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py", line 410, in _mapped
+    return mapper(await awaitable)
+                  ^^^^^^^^^^^^^^^
+playwright._impl._errors.Error: BrowserType.launch: Executable doesn't exist at /home/runner/.cache/ms-playwright/chromium_headless_shell-1260/chrome-headless-shell-linux64/chrome-headless-shell
+╔════════════════════════════════════════════════════════════╗
+║ Looks like Playwright was just installed or updated.       ║
+║ Please run the following command to download new browsers: ║
+║                                                            ║
+║     playwright install                                     ║
+║                                                            ║
+║ <3 Playwright Team                                         ║
+╚════════════════════════════════════════════════════════════╝

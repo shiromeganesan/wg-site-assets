@@ -27,18 +27,18 @@ No containers need to be restarted.
 No user sessions are running outdated binaries.
 
 No VM guests are running outdated hypervisor (qemu) binaries on this host.
-func 63 KB / mz.js 222 KB
+func 63 KB / mz.js 224 KB
 いいね 14
-c-pc 208 KB gz 40 keys 0 hc ['wg-fh0']
-w-sp 216 KB gz 41 keys 2 hc ['wg-fh0', 'wgjbr']
-w-pc 215 KB gz 41 keys 0 hc ['wg-fh0', 'wgjbr']
-c-sp 210 KB gz 40 keys 2 hc ['wg-fh0']
+c-pc 212 KB gz 41 keys 0 hc ['wg-fh0']
+w-sp 218 KB gz 42 keys 2 hc ['wg-fh0', 'wgjbr']
+w-pc 217 KB gz 42 keys 0 hc ['wg-fh0', 'wgjbr']
+c-sp 212 KB gz 41 keys 2 hc ['wg-fh0']
 明朝の文字数 219
 500 56 KB
 700 57 KB
 lite.js 141 KB
-NG ちらつき chromium 390  保存方式=0 コマ=335 検知=1 変化=[[42, 2, [["MZ-K.|る？#24", "72,297,46,25|rgb(6, 48, 103)700\"Shippori Mincho B1\"1visible0.3px22px", "71,293,45,32|rgb(6, 48, 103)700\"Shippori Mincho B1\"1visible0.3px22px"], ["MZ-K.|と、#25", "243,330,46,25|rgb(6, 48, 103)700\"Shippori Mincho B1\"1visible0.3px22px", "238,326,45,32|rgb(6, 48, 103)700\
-NG ちらつき chromium 390 書体遅れ 保存方式=0 コマ=514 検知=1 変化=[[53, 4, [["I.fa|#15", "360,24,9,11|rgb(5, 22, 26)400FontAwesome1visiblenormal11px", "360,25,9,11|rgb(5, 22, 26)400FontAwesome1visiblenormal11px"], ["DIV.c-bg-img c-bg-img--cover|[data-wgmp] .w#19", "0,126,390,27501|rgb(0, 0, 0)400\"Shippori Mincho B1\"1visiblenormal14px", "0,126,390,27499|rgb(0, 0,
+OK ちらつき chromium 390  保存方式=1 コマ=360 検知=1 変化=[]
+OK ちらつき chromium 390 書体遅れ 保存方式=1 コマ=539 検知=1 変化=[]
 OK メニューの＋ chromium 390 今 [True, False, True, False, True, False, True, False]
 OK 自己診断のボタン chromium 390 今
 OK メニューの＋ chromium 390 保存 [True, False, True, False, True, False, True, False]
@@ -56,17 +56,16 @@ OK 機能 chromium 390 自己診断を押す 今=[] 保存=[]
 OK 機能 chromium 390 4択 今=[4, 'true', '転職は前提にしません。いまの会社で続ける道も含めて、次の一手を一緒に考えます。'] 保存=[4, 'true', '転職は前提にしません。いまの会社で続ける道も含めて、次の一手を一緒に考えます。']
 OK 機能 chromium 390 計測 今=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth'] 保存=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth']
 OK 機能 chromium 390 エラー 今=[] 保存=[]
-OK 押せるか chromium 390 部品 199 押した 20 変化あり 18 かぶり [] 違い [] エラー []
-NG 見た目 chromium 390 高さ 27786/27786 はみ出し 0 比較 1031 消えた ['DIV|section-11|キャリア設計に悩みはじめたらぜひ一度、ご相談ください。ご紹介者がいらっしゃる方を優先してご案内しています。ご紹介がない方#1', 'DIV||キャリア設計に悩みはじめたらぜひ一度、ご相談ください。ご紹介者がいらっしゃる方を優先してご案内しています。ご紹介がない方#1', 'DIV||キャリア設計に悩みはじめたらぜひ一度、ご相談ください。ご紹介者がいらっしゃる方を優先してご案内しています。ご紹介がない方#2'] 違い 1
-      ('DIV||デジタル人材の採用を検討中の企業様、メディア取材はこちらビジネスサイドを中心に各企業の課題に合わせたHR支援を', [0, 27147, 390, 226], [0, 27147, 390, 226], [('1', '0')])
-NG ちらつき chromium 1280  保存方式=0 コマ=335 検知=1 変化=[[39, 23, [["SPAN.mz-zk6|主な6職種#178", "", "new"], ["MZ-K.|す。#179", "", "new"], ["A.mz-zk-btn mzph|6職種の一覧を見る#180", "", "new"]]], [96, 5, [["MZ-K.|る？#29", "542,311,58,31|rgb(6, 48, 103)700\"Shippori Mincho B1\"1visible0.32px28px", "535,307,57,40|rgb(6, 48, 103)700\"Shippori Mincho B1\"1visible0.32px28p
-NG ちらつき chromium 1280 書体遅れ 保存方式=0 コマ=512 検知=1 変化=[[43, 4, [["MZ-K.|る？#29", "542,311,58,31|rgb(6, 48, 103)700\"Shippori Mincho B1\"1visible0.32px28px", "535,307,57,40|rgb(6, 48, 103)700\"Shippori Mincho B1\"1visible0.32px28px"], ["MZ-K.|と、#30", "384,353,58,31|rgb(6, 48, 103)700\"Shippori Mincho B1\"1visible0.32px28px", "379,349,57,40|rgb(6, 48, 103
+OK 押せるか chromium 390 部品 204 押した 20 変化あり 18 かぶり [] 違い [] エラー []
+OK 見た目 chromium 390 高さ 28040/28040 はみ出し 0 比較 1041 消えた [] 違い 0
+OK ちらつき chromium 1280  保存方式=1 コマ=359 検知=1 変化=[]
+OK ちらつき chromium 1280 書体遅れ 保存方式=1 コマ=539 検知=1 変化=[]
 OK 自己診断のボタン chromium 1280 今
 OK 自己診断のボタン chromium 1280 保存
 OK 機能 chromium 1280 いいね 今=[True, ['up'], True] 保存=[True, ['up'], True]
 OK 機能 chromium 1280 言語 今=ja 保存=ja
 OK 機能 chromium 1280 シェア 今=[2, 12] 保存=[2, 12]
-OK 機能 chromium 1280 メニュー 今=5 保存=5
+OK 機能 chromium 1280 メニュー 今=6 保存=6
 OK 機能 chromium 1280 目次 今=23 保存=23
 OK 機能 chromium 1280 上部の帯 今=[True, True] 保存=[True, True]
 OK 機能 chromium 1280 下に進んだときの帯とヘッダーの高さ 今=[True, 70] 保存=[True, 70]
@@ -75,14 +74,12 @@ OK 機能 chromium 1280 自己診断を押す 今=[] 保存=[]
 OK 機能 chromium 1280 4択 今=[4, 'true', '転職は前提にしません。いまの会社で続ける道も含めて、次の一手を一緒に考えます。'] 保存=[4, 'true', '転職は前提にしません。いまの会社で続ける道も含めて、次の一手を一緒に考えます。']
 OK 機能 chromium 1280 計測 今=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth'] 保存=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth']
 OK 機能 chromium 1280 エラー 今=[] 保存=[]
-OK 押せるか chromium 1280 部品 199 押した 24 変化あり 21 かぶり [] 違い [] エラー []
-NG 見た目 chromium 1280 高さ 18099/18099 はみ出し 0 比較 1031 消えた ['DIV|section-11|キャリア設計に悩みはじめたらぜひ一度、ご相談ください。ご紹介者がいらっしゃる方を優先してご案内しています。ご紹介がない方#1', 'DIV||キャリア設計に悩みはじめたらぜひ一度、ご相談ください。ご紹介者がいらっしゃる方を優先してご案内しています。ご紹介がない方#1', 'DIV||キャリア設計に悩みはじめたらぜひ一度、ご相談ください。ご紹介者がいらっしゃる方を優先してご案内しています。ご紹介がない方#2'] 違い 2
-      ('P||今月と先月の閲覧数をもとに集計しています。#1', [898, 3677, 300, 23], [898, 3677, 300, 22], [('13px', '12px'), ('23.4px', '21.6px')])
-      ('DIV||デジタル人材の採用を検討中の企業様、メディア取材はこちらビジネスサイドを中心に各企業の課題に合わせたHR支援を', [160, 17605, 960, 276], [160, 17605, 960, 276], [('1', '0')])
-OK 速さ 390 今 2419ms 保存 1950ms（上限 2000ms）
-OK 速さ 1280 今 1754ms 保存 1322ms（上限 2000ms）
-NG ちらつき webkit 390  保存方式=0 コマ=223 検知=1 変化=[]
-NG ちらつき webkit 390 書体遅れ 保存方式=0 コマ=484 検知=1 変化=[[584, 92, [["I.a|#37", "347,516,3,3|rgb(6, 48, 103)700Hiragino Sans, Hirag0visible0.24px12px", "328,516,3,3|rgb(6, 48, 103)700Hiragino Sans, Hirag0visible0.24px12px"], ["I.b|#38", "347,516,2,2|rgb(6, 48, 103)700Hiragino Sans, Hirag0visible0.24px12px", "328,516,2,2|rgb(6, 48, 103)700Hiragino Sans, H
+OK 押せるか chromium 1280 部品 204 押した 24 変化あり 21 かぶり [] 違い [] エラー []
+OK 見た目 chromium 1280 高さ 18252/18252 はみ出し 0 比較 1041 消えた [] 違い 0
+OK 速さ 390 今 2935ms 保存 1432ms（上限 2000ms）
+OK 速さ 1280 今 1958ms 保存 1074ms（上限 2000ms）
+OK ちらつき webkit 390  保存方式=1 コマ=263 検知=1 変化=[]
+OK ちらつき webkit 390 書体遅れ 保存方式=1 コマ=505 検知=1 変化=[]
 OK メニューの＋ webkit 390 今 [True, False, True, False, True, False, True, False]
 OK 自己診断のボタン webkit 390 今
 OK メニューの＋ webkit 390 保存 [True, False, True, False, True, False, True, False]
@@ -100,16 +97,16 @@ OK 機能 webkit 390 自己診断を押す 今=[] 保存=[]
 OK 機能 webkit 390 4択 今=[4, 'true', '転職は前提にしません。いまの会社で続ける道も含めて、次の一手を一緒に考えます。'] 保存=[4, 'true', '転職は前提にしません。いまの会社で続ける道も含めて、次の一手を一緒に考えます。']
 OK 機能 webkit 390 計測 今=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth'] 保存=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth']
 OK 機能 webkit 390 エラー 今=[] 保存=[]
-OK 押せるか webkit 390 部品 199 押した 20 変化あり 18 かぶり [] 違い [] エラー []
-NG 見た目 webkit 390 高さ 27188/27188 はみ出し 0 比較 1031 消えた ['SPAN||主な6職種#1', 'DIV|section-11|キャリア設計に悩みはじめたらぜひ一度、ご相談ください。ご紹介者がいらっしゃる方を優先してご案内しています。ご紹介がない方#1', 'DIV||キャリア設計に悩みはじめたらぜひ一度、ご相談ください。ご紹介者がいらっしゃる方を優先してご案内しています。ご紹介がない方#1'] 違い 0
-NG ちらつき webkit 1280  保存方式=0 コマ=281 検知=1 変化=[[184, 155, [["SPAN.mz-lc|14#57", "", "new"], ["SPAN.mz-lt-t|解像度が上がった#58", "", "new"], ["SPAN.mz-lth|役に立ったら、押してください#59", "", "new"]]]]
-NG ちらつき webkit 1280 書体遅れ 保存方式=0 コマ=476 検知=1 変化=[[445, 154, [["SPAN.mz-lc|14#59", "", "new"], ["SPAN.mz-lt-t|解像度が上がった#60", "", "new"], ["SPAN.mz-lth|役に立ったら、押してください#61", "", "new"]]]]
+OK 押せるか webkit 390 部品 204 押した 20 変化あり 18 かぶり [] 違い [] エラー []
+OK 見た目 webkit 390 高さ 27442/27442 はみ出し 0 比較 1041 消えた [] 違い 0
+OK ちらつき webkit 1280  保存方式=1 コマ=318 検知=1 変化=[]
+OK ちらつき webkit 1280 書体遅れ 保存方式=1 コマ=510 検知=1 変化=[]
 OK 自己診断のボタン webkit 1280 今
 OK 自己診断のボタン webkit 1280 保存
 OK 機能 webkit 1280 いいね 今=[True, ['up'], True] 保存=[True, ['up'], True]
 OK 機能 webkit 1280 言語 今=ja 保存=ja
 OK 機能 webkit 1280 シェア 今=[2, 12] 保存=[2, 12]
-OK 機能 webkit 1280 メニュー 今=5 保存=5
+OK 機能 webkit 1280 メニュー 今=6 保存=6
 OK 機能 webkit 1280 目次 今=23 保存=23
 OK 機能 webkit 1280 上部の帯 今=[True, True] 保存=[True, True]
 OK 機能 webkit 1280 下に進んだときの帯とヘッダーの高さ 今=[True, 70] 保存=[True, 70]
@@ -118,7 +115,6 @@ OK 機能 webkit 1280 自己診断を押す 今=[] 保存=[]
 OK 機能 webkit 1280 4択 今=[4, 'true', '転職は前提にしません。いまの会社で続ける道も含めて、次の一手を一緒に考えます。'] 保存=[4, 'true', '転職は前提にしません。いまの会社で続ける道も含めて、次の一手を一緒に考えます。']
 OK 機能 webkit 1280 計測 今=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth'] 保存=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth']
 OK 機能 webkit 1280 エラー 今=[] 保存=[]
-OK 押せるか webkit 1280 部品 199 押した 24 変化あり 21 かぶり [] 違い [] エラー []
-NG 見た目 webkit 1280 高さ 18124/18124 はみ出し 0 比較 1031 消えた ['SPAN||主な6職種#1', 'DIV|section-11|キャリア設計に悩みはじめたらぜひ一度、ご相談ください。ご紹介者がいらっしゃる方を優先してご案内しています。ご紹介がない方#1', 'DIV||キャリア設計に悩みはじめたらぜひ一度、ご相談ください。ご紹介者がいらっしゃる方を優先してご案内しています。ご紹介がない方#1'] 違い 1
-      ('P||今月と先月の閲覧数をもとに集計しています。#1', [898, 3676, 300, 23], [898, 3676, 300, 22], [('13px', '12px'), ('23.4px', '21.599998px')])
-結果 NG 12件
+OK 押せるか webkit 1280 部品 204 押した 24 変化あり 21 かぶり [] 違い [] エラー []
+OK 見た目 webkit 1280 高さ 18277/18277 はみ出し 0 比較 1041 消えた [] 違い 0
+結果 すべてOK

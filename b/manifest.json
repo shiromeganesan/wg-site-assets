@@ -1,63 +1,63 @@
 {
  "marketer-salary": {
-  "v": "52650551",
-  "sig": "2053d915e1db",
-  "hash": "1355073382-18805"
+  "v": "779d92b4",
+  "sig": "316a7dfe5bb8",
+  "hash": "1211434884-18999"
  },
  "ad-ops": {
-  "v": "832f2542",
-  "sig": "8328e1534b43",
-  "hash": "3001434580-16411"
+  "v": "f24754be",
+  "sig": "0bb4fd35e12e",
+  "hash": "649986948-16717"
  },
  "digital-marketing-jobs": {
-  "v": "cbc8b16e",
-  "sig": "71b950744532",
-  "hash": "3992970399-27535"
+  "v": "4025735b",
+  "sig": "80f827c2cc6d",
+  "hash": "1967794535-27736"
  },
  "interview-pass-reasons": {
-  "v": "239b3645",
-  "sig": "729096c8dd77",
-  "hash": "3754846660-17998"
+  "v": "2c443d0b",
+  "sig": "48a2a901600f",
+  "hash": "3769307962-18147"
  },
  "agency-sales-ai": {
-  "v": "efb73046",
-  "sig": "b6acff636b16",
-  "hash": "2984554748-12559"
+  "v": "a66bc3fa",
+  "sig": "382d78c74e8c",
+  "hash": "363086652-12756"
  },
  "account-planner": {
-  "v": "1a420924",
-  "sig": "f2f7cd04cf6d",
-  "hash": "3288095281-16454"
+  "v": "be0f5310",
+  "sig": "06b21920f4dd",
+  "hash": "1739508310-16762"
  },
  "ad-ops-ai-future": {
-  "v": "65f751ea",
-  "sig": "c546b8c3ac41",
-  "hash": "1151434291-13283"
+  "v": "68314c07",
+  "sig": "1d8758596588",
+  "hash": "2830171158-13496"
  },
  "ad-ops-next-career": {
-  "v": "6610c60a",
-  "sig": "a155f3dbf122",
-  "hash": "1104770658-16990"
+  "v": "cbb1b348",
+  "sig": "c618e483ee36",
+  "hash": "600722481-17385"
  },
  "agency-stay-or-leave": {
-  "v": "ef7c5e90",
-  "sig": "5aed7fe803d3",
-  "hash": "3094653006-17988"
+  "v": "0816d58b",
+  "sig": "8671ffc99754",
+  "hash": "3397872531-18294"
  },
  "agency-to-consulting": {
-  "v": "ec680d64",
-  "sig": "a8cddd3f883a",
-  "hash": "3369292468-13493"
+  "v": "df11f1cc",
+  "sig": "1fc846e7d22c",
+  "hash": "4207356017-13706"
  },
  "agency-to-inhouse": {
-  "v": "1c35a750",
-  "sig": "ce2a5745b15e",
-  "hash": "2717829698-20330"
+  "v": "d972077b",
+  "sig": "ebbf683d4849",
+  "hash": "616121234-20723"
  },
  "brand-manager": {
-  "v": "8e048506",
-  "sig": "990977e7b717",
-  "hash": "1202567511-17210"
+  "v": "fee5e8ea",
+  "sig": "973d331ea2d7",
+  "hash": "3717354137-17420"
  },
  "business-planning": {
   "v": "74cf29d1",
@@ -65,39 +65,39 @@
   "hash": "2802640622-18338"
  },
  "career-change-to-ad-ops": {
-  "v": "cb3f44a7",
-  "sig": "993e57044c57",
-  "hash": "2034595119-20881"
+  "v": "3cb3a8e1",
+  "sig": "0f97751e61df",
+  "hash": "3429892215-21082"
  },
  "corporate-planning": {
-  "v": "5c762ef2",
-  "sig": "98f94152740f",
-  "hash": "3070229077-18501"
+  "v": "a7e9461f",
+  "sig": "24e825ec2af3",
+  "hash": "3813988878-18695"
  },
  "crm-ma": {
-  "v": "b328b2c2",
-  "sig": "691ad78343a4",
-  "hash": "1220377491-17224"
+  "v": "1d07d66b",
+  "sig": "0015b7e7624a",
+  "hash": "4091227261-17452"
  },
  "customer-success": {
-  "v": "2f3ce855",
-  "sig": "4e73f98b1f7a",
-  "hash": "2649546034-21719"
+  "v": "2a09946f",
+  "sig": "235efa50f3c2",
+  "hash": "3427920297-21913"
  },
  "data-research": {
-  "v": "073fc53e",
-  "sig": "1131aa8d7af4",
-  "hash": "3053383917-17436"
+  "v": "ea3d996e",
+  "sig": "18e529b01a1b",
+  "hash": "3915917128-17649"
  },
  "digital-marketing-career-change": {
-  "v": "88e355a3",
-  "sig": "b261a26d9dc4",
-  "hash": "1692353306-14871"
+  "v": "ea8b867a",
+  "sig": "e1024335406b",
+  "hash": "3400866210-15072"
  },
  "field-sales": {
-  "v": "2771f8c8",
-  "sig": "f0fbd5c103b7",
-  "hash": "1669600483-20977"
+  "v": "b5a4912b",
+  "sig": "729ee89936ba",
+  "hash": "3239735800-21171"
  },
  "growth-marketing": {
   "v": "b1381484",
@@ -105,98 +105,98 @@
   "hash": "2924223302-16218"
  },
  "inhouse-marketer": {
-  "v": "dbef2c17",
-  "sig": "56baca3c1f55",
-  "hash": "2002466169-17414"
+  "v": "110d2014",
+  "sig": "76697a27f725",
+  "hash": "397719671-17625"
  },
  "inhouse-to-agency": {
-  "v": "545459ef",
-  "sig": "97adb5add7b4",
-  "hash": "552681526-16148"
+  "v": "050b7c95",
+  "sig": "138f2bd2a20b",
+  "hash": "3631119586-16507"
  },
  "inside-sales": {
-  "v": "f84e3b70",
-  "sig": "b756f2edcd31",
-  "hash": "2802351878-20756"
+  "v": "34c62c1b",
+  "sig": "cf635e5463d9",
+  "hash": "3071014941-20950"
  },
  "interview-rejection-reasons": {
-  "v": "9bffe6f7",
-  "sig": "907cb024d7a5",
-  "hash": "1513312039-17760"
+  "v": "842d3679",
+  "sig": "f75583444d06",
+  "hash": "468037808-18094"
  },
  "marketer-career-path": {
-  "v": "64cd8fb9",
-  "sig": "84934defc564",
-  "hash": "2483911595-14809"
+  "v": "d601c5d5",
+  "sig": "68cd2bb929be",
+  "hash": "469179420-15124"
  },
  "marketer-generalist": {
-  "v": "2c5533e8",
-  "sig": "1b3cc54ddcec",
-  "hash": "34963273-16437"
+  "v": "cae0744d",
+  "sig": "a163d80c802e",
+  "hash": "1025304423-16648"
  },
  "marketer-interview": {
-  "v": "40a67d12",
-  "sig": "b5a36917eeca",
-  "hash": "1397837663-16767"
+  "v": "82a5b157",
+  "sig": "1d2c43ec7f6c",
+  "hash": "2115798849-16940"
  },
  "marketer-market-value": {
-  "v": "bdab0843",
-  "sig": "4577d6264961",
-  "hash": "2241593313-16478"
+  "v": "08e2c465",
+  "sig": "95b2f91dd903",
+  "hash": "1539696250-16654"
  },
  "marketer-resume": {
-  "v": "79aece29",
-  "sig": "53b22a371a8f",
-  "hash": "2129684053-19788"
+  "v": "2267724c",
+  "sig": "747ccb736c46",
+  "hash": "2800911314-20124"
  },
  "marketing-consultant": {
-  "v": "0db109ab",
-  "sig": "839ff1c158fb",
-  "hash": "2635593254-17872"
+  "v": "86034795",
+  "sig": "69b4ee4ff19c",
+  "hash": "3524602172-18079"
  },
  "offer-compare": {
-  "v": "15d329da",
-  "sig": "2863e945a3ed",
-  "hash": "2171666584-13982"
+  "v": "20a24237",
+  "sig": "307e53ef1fc5",
+  "hash": "3045169289-14349"
  },
  "product-manager": {
-  "v": "c24bd7b6",
-  "sig": "2315b4696430",
-  "hash": "2893466673-20282"
+  "v": "d241073b",
+  "sig": "7a4adb239f0e",
+  "hash": "1529941706-20476"
  },
  "public-relations": {
-  "v": "e0330beb",
-  "sig": "f2f33cbed6e0",
-  "hash": "3043997276-16501"
+  "v": "709264b5",
+  "sig": "7581df6a03df",
+  "hash": "2239740946-16711"
  },
  "retail-media-career": {
-  "v": "3b178c16",
-  "sig": "c645febd4641",
-  "hash": "630662465-14201"
+  "v": "ce750cba",
+  "sig": "1c40d28f7755",
+  "hash": "1221380961-14323"
  },
  "saas-company-choice": {
-  "v": "5131c4ef",
-  "sig": "684cfae2e3a7",
-  "hash": "3815158278-12907"
+  "v": "33a8ead1",
+  "sig": "0d0d6fd95ec7",
+  "hash": "2558536186-13021"
  },
  "saas-jobs": {
-  "v": "8e34b1ba",
-  "sig": "87d73e2d4de7",
-  "hash": "2786946029-14052"
+  "v": "561d091f",
+  "sig": "4f8ddd22368d",
+  "hash": "2521182998-14246"
  },
  "sales-promotion": {
-  "v": "0d32667f",
-  "sig": "1aeefc6f8bc3",
-  "hash": "1687659998-17170"
+  "v": "98344e97",
+  "sig": "4fbda9bad3b9",
+  "hash": "266182837-17363"
  },
  "seo-content": {
-  "v": "851cc057",
-  "sig": "7a4cb5917b0f",
-  "hash": "69695354-17703"
+  "v": "b36204dd",
+  "sig": "c411ef90690f",
+  "hash": "3803272442-17895"
  },
  "sns-marketing": {
-  "v": "3204fc01",
-  "sig": "2e8c7d82f17c",
-  "hash": "3404133252-17185"
+  "v": "73d9005e",
+  "sig": "e54f8f474ef9",
+  "hash": "608654666-17395"
  }
 }

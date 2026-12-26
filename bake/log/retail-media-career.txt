@@ -27,18 +27,18 @@ No containers need to be restarted.
 No user sessions are running outdated binaries.
 
 No VM guests are running outdated hypervisor (qemu) binaries on this host.
-func 63 KB / mz.js 222 KB
+func 63 KB / mz.js 224 KB
 いいね 7
-c-pc 198 KB gz 38 keys 0 hc ['wg-fh0']
-w-sp 210 KB gz 39 keys 6 hc ['wg-fh0', 'wgjbr']
-w-pc 206 KB gz 39 keys 0 hc ['wg-fh0', 'wgjbr']
-c-sp 203 KB gz 38 keys 6 hc ['wg-fh0']
+c-pc 200 KB gz 38 keys 0 hc ['wg-fh0']
+w-sp 212 KB gz 40 keys 6 hc ['wg-fh0', 'wgjbr']
+w-pc 208 KB gz 40 keys 0 hc ['wg-fh0', 'wgjbr']
+c-sp 205 KB gz 39 keys 6 hc ['wg-fh0']
 明朝の文字数 207
 500 53 KB
 700 54 KB
 lite.js 141 KB
-NG ちらつき chromium 390  保存方式=0 コマ=324 検知=1 変化=[[49, 2, [["DIV.c-bg-img c-bg-img--cover|[data-wgmp] .w#19", "0,126,390,20386|rgb(0, 0, 0)400\"Shippori Mincho B1\"1visiblenormal14px", "0,126,390,20416|rgb(0, 0, 0)400\"Shippori Mincho B1\"1visiblenormal14px"], ["MZ-K.|は。#111", "204,2428,40,21|rgb(6, 48, 103)700\"Shippori Mincho B1\"1visible0.76px1
-NG ちらつき chromium 390 書体遅れ 保存方式=0 コマ=503 検知=1 変化=[[54, 2, [["I.fa|#15", "360,24,9,11|rgb(5, 22, 26)400FontAwesome1visiblenormal11px", "360,25,9,11|rgb(5, 22, 26)400FontAwesome1visiblenormal11px"], ["DIV.c-bg-img c-bg-img--cover|[data-wgmp] .w#19", "0,126,390,20416|rgb(0, 0, 0)400\"Shippori Mincho B1\"1visiblenormal14px", "0,126,390,20412|rgb(0, 0,
+OK ちらつき chromium 390  保存方式=1 コマ=360 検知=1 変化=[]
+OK ちらつき chromium 390 書体遅れ 保存方式=1 コマ=541 検知=1 変化=[]
 OK メニューの＋ chromium 390 今 [True, False, True, False, True, False, True, False]
 OK 自己診断のボタン chromium 390 今
 OK メニューの＋ chromium 390 保存 [True, False, True, False, True, False, True, False]
@@ -56,10 +56,10 @@ OK 機能 chromium 390 自己診断を押す 今=[] 保存=[]
 OK 機能 chromium 390 4択 今=[4, 'true', 'ご経験と年収をうかがい、業界の相場で見た今の立ち位置と、次に狙える選択肢を一緒に整理します。'] 保存=[4, 'true', 'ご経験と年収をうかがい、業界の相場で見た今の立ち位置と、次に狙える選択肢を一緒に整理します。']
 OK 機能 chromium 390 計測 今=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth'] 保存=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth']
 OK 機能 chromium 390 エラー 今=[] 保存=[]
-OK 押せるか chromium 390 部品 184 押した 18 変化あり 16 かぶり [] 違い [] エラー []
-NG 見た目 chromium 390 高さ 21175/21175 はみ出し 0 比較 909 消えた ['DIV|section-11|キャリア設計に悩みはじめたらぜひ一度、ご相談ください。ご紹介者がいらっしゃる方を優先してご案内しています。ご紹介がない方#1', 'DIV||キャリア設計に悩みはじめたらぜひ一度、ご相談ください。ご紹介者がいらっしゃる方を優先してご案内しています。ご紹介がない方#1', 'DIV||キャリア設計に悩みはじめたらぜひ一度、ご相談ください。ご紹介者がいらっしゃる方を優先してご案内しています。ご紹介がない方#2'] 違い 0
-NG ちらつき chromium 1280  保存方式=0 コマ=324 検知=1 変化=[[62, 53, [["MZ-K.|は。#120", "324,2446,47,25|rgb(6, 48, 103)700\"Shippori Mincho B1\"1visible0.88px22px", "324,2443,47,32|rgb(6, 48, 103)700\"Shippori Mincho B1\"1visible0.88px22px"], ["MZ-K.|収、#129", "1014,243,39,21|rgb(6, 48, 103)700\"Shippori Mincho B1\"1visible0.32px19px", "1014,240,39,27|rgb(6, 
-NG ちらつき chromium 1280 書体遅れ 保存方式=0 コマ=502 検知=1 変化=[[107, 6, [["SPAN.wgob|（前年比）#87", "", "new"], ["SPAN.wgob|（予測）#92", "", "new"], ["SPAN.wgob|「つなぐ・説明する」#112", "", "new"]]], [183, 49, [["P.mz-zk-p mzbody|求人データの集計に、業界出身#141", "", "new"], ["A.mz-zk-btn mzph|12職種の一覧を見る#142", "", "new"], ["P.mz-zk-lh mzph|職種別の記事#143", "", "new"]]]]
+OK 押せるか chromium 390 部品 188 押した 18 変化あり 16 かぶり [] 違い [] エラー []
+OK 見た目 chromium 390 高さ 21403/21403 はみ出し 0 比較 917 消えた [] 違い 0
+OK ちらつき chromium 1280  保存方式=1 コマ=360 検知=1 変化=[]
+OK ちらつき chromium 1280 書体遅れ 保存方式=1 コマ=540 検知=1 変化=[]
 OK 自己診断のボタン chromium 1280 今
 OK 自己診断のボタン chromium 1280 保存
 OK 機能 chromium 1280 いいね 今=[True, ['up'], True] 保存=[True, ['up'], True]
@@ -74,16 +74,13 @@ OK 機能 chromium 1280 自己診断を押す 今=[] 保存=[]
 OK 機能 chromium 1280 4択 今=[4, 'true', 'ご経験と年収をうかがい、業界の相場で見た今の立ち位置と、次に狙える選択肢を一緒に整理します。'] 保存=[4, 'true', 'ご経験と年収をうかがい、業界の相場で見た今の立ち位置と、次に狙える選択肢を一緒に整理します。']
 OK 機能 chromium 1280 計測 今=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth'] 保存=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth']
 OK 機能 chromium 1280 エラー 今=[] 保存=[]
-OK 押せるか chromium 1280 部品 184 押した 22 変化あり 19 かぶり [] 違い [] エラー []
-NG 見た目 chromium 1280 高さ 15469/15469 はみ出し 0 比較 909 消えた ['DIV|section-11|キャリア設計に悩みはじめたらぜひ一度、ご相談ください。ご紹介者がいらっしゃる方を優先してご案内しています。ご紹介がない方#1', 'DIV||キャリア設計に悩みはじめたらぜひ一度、ご相談ください。ご紹介者がいらっしゃる方を優先してご案内しています。ご紹介がない方#1', 'DIV||キャリア設計に悩みはじめたらぜひ一度、ご相談ください。ご紹介者がいらっしゃる方を優先してご案内しています。ご紹介がない方#2'] 違い 2
-      ('P||今月と先月の閲覧数をもとに集計しています。#1', [898, 3677, 300, 23], [898, 3677, 300, 22], [('13px', '12px'), ('23.4px', '21.6px')])
-      ('DIV||デジタル人材の採用を検討中の企業様、メディア取材はこちらビジネスサイドを中心に各企業の課題に合わせたHR支援を', [160, 14974, 960, 276], [160, 14974, 960, 276], [('1', '0')])
-  速さ 390 1回目 今 2564ms 保存 2036ms（上限 2000ms）のため、測り直す
-  速さ 390 2回目 今 2534ms 保存 2050ms（上限 2000ms）のため、測り直す
-NG 速さ 390 今 2633ms 保存 2117ms（上限 2000ms） 3回目
-OK 速さ 1280 今 1808ms 保存 1303ms（上限 2000ms）
-NG ちらつき webkit 390  保存方式=0 コマ=194 検知=1 変化=[]
-NG ちらつき webkit 390 書体遅れ 保存方式=0 コマ=451 検知=1 変化=[[276, 97, [["I.a|#33", "347,446,3,3|rgb(6, 48, 103)700Hiragino Sans, Hirag0visible0.24px12px", "335,446,3,3|rgb(6, 48, 103)700Hiragino Sans, Hirag0visible0.24px12px"], ["I.b|#34", "347,446,2,2|rgb(6, 48, 103)700Hiragino Sans, Hirag0visible0.24px12px", "335,446,2,2|rgb(6, 48, 103)700Hiragino Sans, H
+OK 押せるか chromium 1280 部品 188 押した 22 変化あり 19 かぶり [] 違い [] エラー []
+OK 見た目 chromium 1280 高さ 15622/15622 はみ出し 0 比較 917 消えた [] 違い 1
+      ('P||2029年までの伸び（予測）#1', [333, 1953, 92, 46], [307, 1953, 145, 46], [])
+OK 速さ 390 今 2049ms 保存 1149ms（上限 2000ms）
+OK 速さ 1280 今 1538ms 保存 847ms（上限 2000ms）
+OK ちらつき webkit 390  保存方式=1 コマ=297 検知=1 変化=[]
+OK ちらつき webkit 390 書体遅れ 保存方式=1 コマ=515 検知=1 変化=[]
 OK メニューの＋ webkit 390 今 [True, False, True, False, True, False, True, False]
 OK 自己診断のボタン webkit 390 今
 OK メニューの＋ webkit 390 保存 [True, False, True, False, True, False, True, False]
@@ -101,10 +98,15 @@ OK 機能 webkit 390 自己診断を押す 今=[] 保存=[]
 OK 機能 webkit 390 4択 今=[4, 'true', 'ご経験と年収をうかがい、業界の相場で見た今の立ち位置と、次に狙える選択肢を一緒に整理します。'] 保存=[4, 'true', 'ご経験と年収をうかがい、業界の相場で見た今の立ち位置と、次に狙える選択肢を一緒に整理します。']
 OK 機能 webkit 390 計測 今=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth'] 保存=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth']
 OK 機能 webkit 390 エラー 今=[] 保存=[]
-OK 押せるか webkit 390 部品 184 押した 18 変化あり 16 かぶり [] 違い [] エラー []
-NG 見た目 webkit 390 高さ 21146/21146 はみ出し 0 比較 909 消えた ['SPAN||主な6職種#1', 'DIV|section-11|キャリア設計に悩みはじめたらぜひ一度、ご相談ください。ご紹介者がいらっしゃる方を優先してご案内しています。ご紹介がない方#1', 'DIV||キャリア設計に悩みはじめたらぜひ一度、ご相談ください。ご紹介者がいらっしゃる方を優先してご案内しています。ご紹介がない方#1'] 違い 0
-NG ちらつき webkit 1280  保存方式=0 コマ=254 検知=1 変化=[[250, 3, [["SPAN.wgnw|2029#99", "308,1954,31,20|rgb(58, 70, 86)400Hiragino Sans, Hirag1visible0.27px13.5px", "336,1954,31,20|rgb(58, 70, 86)400Hiragino Sans, Hirag1visible0.27px13.5px"], ["SPAN.wgob|（予測）#100", "365,1954,84,43|rgb(58, 70, 86)400Hiragino Sans, Hirag1visible0.27px13.5px", "365,1977,55
-NG ちらつき webkit 1280 書体遅れ 保存方式=0 コマ=461 検知=1 変化=[[155, 1, [["SPAN.wgob|（全般）#159", "", "new"]]], [298, 3, [["SPAN.wgnw|2029#102", "308,1954,31,20|rgb(58, 70, 86)400Hiragino Sans, Hirag1visible0.27px13.5px", "336,1954,31,20|rgb(58, 70, 86)400Hiragino Sans, Hirag1visible0.27px13.5px"], ["SPAN.wgob|（予測）#103", "365,1954,84,43|rgb(58, 70, 86)400Hiragin
+OK 押せるか webkit 390 部品 188 押した 18 変化あり 16 かぶり [] 違い [] エラー []
+OK 見た目 webkit 390 高さ 21373/21495 はみ出し 0 比較 917 消えた [] 違い 5
+      ('DIV||2025年を100とした、2029年までの伸び100150200217リテールメディア146デジタル広告202', [26, 4791, 338, 381], [26, 4791, 338, 411], [])
+      ('DIV||100150200217リテールメディア146デジタル広告2025年2029年・予測#1', [26, 4826, 338, 243], [26, 4826, 338, 272], [])
+      ('DIV||インターネット広告費は、18年で約6.7倍に6,003億円2007年1兆1,594億円2015年4兆459億円', [26, 6014, 338, 315], [26, 6043, 338, 407], [])
+      ('DIV||6,003億円2007年1兆1,594億円2015年4兆459億円2025年今のリテールと同じ規模18年で約6', [26, 6049, 338, 253], [26, 6078, 338, 346], [])
+      ('P||マーケティングの転職エージェントとして、担当メンバーと転職先を見る#1', [52, 19757, 287, 52], [49, 19878, 292, 52], [])
+OK ちらつき webkit 1280  保存方式=1 コマ=336 検知=1 変化=[]
+OK ちらつき webkit 1280 書体遅れ 保存方式=1 コマ=512 検知=1 変化=[]
 OK 自己診断のボタン webkit 1280 今
 OK 自己診断のボタン webkit 1280 保存
 OK 機能 webkit 1280 いいね 今=[True, ['up'], True] 保存=[True, ['up'], True]
@@ -119,7 +121,12 @@ OK 機能 webkit 1280 自己診断を押す 今=[] 保存=[]
 OK 機能 webkit 1280 4択 今=[4, 'true', 'ご経験と年収をうかがい、業界の相場で見た今の立ち位置と、次に狙える選択肢を一緒に整理します。'] 保存=[4, 'true', 'ご経験と年収をうかがい、業界の相場で見た今の立ち位置と、次に狙える選択肢を一緒に整理します。']
 OK 機能 webkit 1280 計測 今=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth'] 保存=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth']
 OK 機能 webkit 1280 エラー 今=[] 保存=[]
-OK 押せるか webkit 1280 部品 184 押した 22 変化あり 19 かぶり [] 違い [] エラー []
-NG 見た目 webkit 1280 高さ 15470/15470 はみ出し 0 比較 909 消えた ['SPAN||主な6職種#1', 'DIV|section-11|キャリア設計に悩みはじめたらぜひ一度、ご相談ください。ご紹介者がいらっしゃる方を優先してご案内しています。ご紹介がない方#1', 'DIV||キャリア設計に悩みはじめたらぜひ一度、ご相談ください。ご紹介者がいらっしゃる方を優先してご案内しています。ご紹介がない方#1'] 違い 1
-      ('P||今月と先月の閲覧数をもとに集計しています。#1', [898, 3676, 300, 23], [898, 3676, 300, 22], [('13px', '12px'), ('23.4px', '21.599998px')])
-結果 NG 13件
+OK 押せるか webkit 1280 部品 188 押した 22 変化あり 19 かぶり [] 違い [] エラー []
+OK 見た目 webkit 1280 高さ 15623/15720 はみ出し 0 比較 917 消えた [] 違い 6
+      ('P||2029年までの伸び（予測）#1', [334, 1952, 90, 46], [307, 1952, 145, 46], [])
+      ('DIV||2025年を100とした、2029年までの伸び100150200217リテールメディア146デジタル広告202', [110, 3992, 720, 492], [110, 3992, 720, 523], [])
+      ('DIV||100150200217リテールメディア146デジタル広告2025年2029年・予測#1', [110, 4026, 720, 411], [110, 4026, 720, 442], [])
+      ('DIV||インターネット広告費は、18年で約6.7倍に6,003億円2007年1兆1,594億円2015年4兆459億円', [110, 5100, 720, 491], [110, 5131, 720, 557], [])
+      ('DIV||6,003億円2007年1兆1,594億円2015年4兆459億円2025年今のリテールと同じ規模18年で約6', [110, 5134, 720, 430], [110, 5165, 720, 495], [])
+      ('ASIDE||htmlbodyasidea#mz-salchk{display:block!important;text', [898, 180, 300, 14896], [898, 180, 300, 14993], [])
+結果 すべてOK
