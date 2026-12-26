@@ -47,3 +47,4 @@ window.wgNum={slugOf:function(d){return null},run:async function(slug,id){var d=
  save:function(){document.querySelector('.saveBtn_txt').closest('a').click();return 'saved'},
  left:function(pt){var d=doc(),t=Array.from(d.querySelectorAll('.pera1-section')).map(function(s){return s.innerHTML}).join('').replace(/\u2060|<wbr[^>]*>/g,'');var o=[];pt.split('|').forEach(function(p){var k=t.split(p).length-1;if(k)o.push(p+':'+k)});return o.join(' ')||'なし'}};
 })();
+window.wgNum.auto=async function(){var a=document.querySelector('a[href*="whiteglasses.co.jp"]');if(!a)return 'NG:URL不明';var g=a.href.replace(/\/$/,'').split('/').pop(),id=location.pathname.split('/').pop();var r;try{r=await wgNum.run(g,id)}catch(e){r='NG:'+g+' '+e.message}return r+(/0件:なし/.test(r)?' '+wgNum.save():' 保存しない')};
