@@ -187,8 +187,8 @@ const nq=x=>x.replace(/["'\s]/g,'').toUpperCase();
 for(const f of bad){const k=rs.find(r=>nq(r.style.getPropertyValue('font-family'))==nq(f.family)&&r.style.getPropertyValue('font-weight')==f.weight&&nq(r.style.getPropertyValue('unicode-range'))==nq(f.unicodeRange));const u=k&&(k.style.getPropertyValue('src').match(/url\(["']?([^"')]+)/)||[])[1];let m='見つからない';if(u)try{const d=await(await fetch(u)).arrayBuffer();const n=new FontFace(f.family.replace(/["']/g,''),d,{weight:f.weight,unicodeRange:f.unicodeRange});await n.load();document.fonts.add(n);m='直した'}catch(e){m=String(e).slice(0,60)}o.push(f.weight+f.unicodeRange.slice(0,24)+(u||'').slice(-14)+m)}
 return o.join(' / ')}"""
 WHY="t=>[...document.querySelectorAll('h1,h2,h3,h4,p,li,dt,dd,a')].filter(e=>e.textContent.replace(/[\\s\\u2060\\u200b]/g,'').includes(t)).slice(-1).map(e=>{const w=document.createTreeWalker(e,4),R=document.createRange(),o=[];let n;while(n=w.nextNode())for(let i=0;i<n.data.length&&o.length<40;i++){R.setStart(n,i);R.setEnd(n,i+1);const r=R.getBoundingClientRect();o.push(n.data[i]+Math.round(r.left*10)/10)}return e.outerHTML.replace(/\\u2060/g,'_').slice(0,500)+' '+o.join(' ')})[0]"
-# 例外（2026-12-25 白メガネ社長の承認。原口のページだけ。pages.json の wrapok）：LinuxのWebKit・PC幅では、改行の位置が違っても合格にする。
-# PCのSafariはMacにしか無く、Macで保存した改行がLinuxの書体と合わないことがあるため。全文・行数・行の位置・色・大きさ・ほかの部品は、今までどおり同じでなければ不合格
+# 例外（2026-12-25 白メガネ社長の承認。原口のページだけ。pages.json の wrapok）：LinuxのWebKitでは、改行の位置が違っても合格にする（12/26 20:55 の承認でスマホ幅にも広げた）。
+# SafariはApple製品にしか無く、同じ検査をMacのWebKitでもしている。Macで保存した改行がLinuxの書体と合わないことがあるため。全文・行数・行の位置・色・大きさ・ほかの部品は、今までどおり同じでなければ不合格
 def wrap(A,B):
   f=lambda X:([x for x in X if x[0].startswith('字|')],{x[0]:x[1:] for x in X if not x[0].startswith('字|')});(a,m),(b,n)=f(A),f(B);s=lambda x:x[0][2:].rsplit('#',1)[0]
   if len(a)!=len(b) or ''.join(map(s,a))!=''.join(map(s,b)) or m.keys()!=n.keys():return False
@@ -223,7 +223,7 @@ def look1(b,e,w,op,u,B0,last):
     if any(abs(x[i]-y[i])>(m if i<3 else 2) for i in(0,2,3)) or abs(x[1]-y[1])>8:return True
     return x[4]!=y[4] 
   ch=[k for k in a if k in q and dif(k)];mi=[k for k in a if k not in q and see(a[k]) and not k.startswith('SPAN|||')]
-  if (ch or mi) and C0.get('wrapok') and e=='webkit' and w>=1180 and sys.platform=='linux' and wrap(A[0][0],B[0][0]):print('例外（改行の位置だけの違い）',mi[:2],[k[:40] for k in ch[:3]]);ch=[];mi=[]
+  if (ch or mi) and C0.get('wrapok') and e=='webkit' and sys.platform=='linux' and wrap(A[0][0],B[0][0]):print('例外（改行の位置だけの違い）',mi[:2],[k[:40] for k in ch[:3]]);ch=[];mi=[]
   hs=8
   if (ch or mi or abs(A[0][1]-B[0][1])>8) and C0.get('wkshift') and e=='webkit' and sys.platform=='linux' and shift(A[0][0],B[0][0]):print('例外（LinuxのWebKitだけの位置・折り返しのずれ）',mi[:2],[k[:40] for k in ch[:2]],A[0][1],B[0][1]);ch=[];mi=[];hs=120
   good=B[4]==1 and not ch and not mi and abs(A[0][1]-B[0][1])<=hs and B[0][2]<=0 and A[1]==B[1] and A[2]==B[2] and (abs(A[3]-B[3])<=8 or hd is not None and abs(B[3]-hd)<=2 or A[6] is not None and hd is not None and hd-2<=B[3]<=max(hd,A[6])+2)  # ヘッダーに隠れず、決められた余白の内側に止まっていれば正しい位置。今までの方式は、検査機が遅いと96〜119pxの間で毎回変わる（/news/。2026-12-26）
