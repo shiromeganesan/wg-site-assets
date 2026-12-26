@@ -29,15 +29,15 @@ No user sessions are running outdated binaries.
 No VM guests are running outdated hypervisor (qemu) binaries on this host.
 func 63 KB / mz.js 224 KB
 いいね 10
-c-pc 196 KB gz 35 keys 9 hc ['wg-fh0']
-w-sp 201 KB gz 36 keys 8 hc ['wg-fh0', 'wgjbr']
+c-pc 197 KB gz 35 keys 9 hc ['wg-fh0']
+w-sp 200 KB gz 36 keys 8 hc ['wg-fh0', 'wgjbr']
 w-pc 202 KB gz 36 keys 9 hc ['wg-fh0', 'wgjbr']
 c-sp 194 KB gz 35 keys 8 hc ['wg-fh0']
 明朝の文字数 197
 500 49 KB
 700 50 KB
 lite.js 141 KB
-OK ちらつき chromium 390  保存方式=1 コマ=360 検知=1 変化=[]
+OK ちらつき chromium 390  保存方式=1 コマ=361 検知=1 変化=[]
 OK ちらつき chromium 390 書体遅れ 保存方式=1 コマ=541 検知=1 変化=[]
 OK メニューの＋ chromium 390 今 [True, False, True, False, True, False, True, False]
 OK 自己診断のボタン chromium 390 今
@@ -82,10 +82,10 @@ OK 見た目 chromium 1280 高さ 14785/14816 はみ出し 0 比較 992 消え�
       ('DIV||インサイドセールス商談をつくる#1', [306, 3769, 152, 152], [306, 3769, 152, 182], [])
       ('P||インサイドセールス#1', [340, 3782, 82, 61], [337, 3782, 89, 61], [])
       ('DIV||フィールドセールス提案して受注する#1', [483, 3769, 152, 152], [483, 3769, 152, 182], [])
-OK 速さ 390 今 1641ms 保存 969ms（上限 2000ms）
-OK 速さ 1280 今 1410ms 保存 790ms（上限 2000ms）
-OK ちらつき webkit 390  保存方式=1 コマ=297 検知=1 変化=[]
-OK ちらつき webkit 390 書体遅れ 保存方式=1 コマ=520 検知=1 変化=[]
+OK 速さ 390 今 2169ms 保存 1184ms（上限 2000ms）
+OK 速さ 1280 今 1711ms 保存 992ms（上限 2000ms）
+OK ちらつき webkit 390  保存方式=1 コマ=305 検知=1 変化=[]
+OK ちらつき webkit 390 書体遅れ 保存方式=1 コマ=514 検知=1 変化=[]
 OK メニューの＋ webkit 390 今 [True, False, True, False, True, False, True, False]
 OK 自己診断のボタン webkit 390 今
 OK メニューの＋ webkit 390 保存 [True, False, True, False, True, False, True, False]
@@ -109,7 +109,7 @@ OK 見た目 webkit 390 高さ 21124/21153 はみ出し 0 比較 992 消えた [
       ('DIV||SaaSの職種の全体像マーケティング見込み客を集める›インサイドセールス商談をつくる›フィールドセールス提案し', [26, 4293, 338, 959], [26, 4293, 338, 989], [])
       ('P||↑顧客と向き合う「TheModel」の分業#1', [44, 4836, 302, 30], [109, 4836, 172, 59], [])
 OK ちらつき webkit 1280  保存方式=1 コマ=335 検知=1 変化=[]
-OK ちらつき webkit 1280 書体遅れ 保存方式=1 コマ=520 検知=1 変化=[]
+OK ちらつき webkit 1280 書体遅れ 保存方式=1 コマ=512 検知=1 変化=[]
 OK 自己診断のボタン webkit 1280 今
 OK 自己診断のボタン webkit 1280 保存
 OK 機能 webkit 1280 いいね 今=[True, ['up'], True] 保存=[True, ['up'], True]

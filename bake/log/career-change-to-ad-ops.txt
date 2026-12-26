@@ -29,10 +29,10 @@ No user sessions are running outdated binaries.
 No VM guests are running outdated hypervisor (qemu) binaries on this host.
 func 63 KB / mz.js 224 KB
 いいね 14
-c-pc 241 KB gz 46 keys 3 hc ['wg-fh0']
-w-sp 256 KB gz 48 keys 5 hc ['wg-fh0', 'wgjbr']
+c-pc 242 KB gz 46 keys 3 hc ['wg-fh0']
+w-sp 255 KB gz 48 keys 5 hc ['wg-fh0', 'wgjbr']
 w-pc 254 KB gz 49 keys 3 hc ['wg-fh0', 'wgjbr']
-c-sp 245 KB gz 46 keys 6 hc ['wg-fh0']
+c-sp 244 KB gz 46 keys 6 hc ['wg-fh0']
 明朝の文字数 219
 500 56 KB
 700 57 KB
@@ -59,7 +59,7 @@ OK 機能 chromium 390 エラー 今=[] 保存=[]
 OK 押せるか chromium 390 部品 219 押した 25 変化あり 23 かぶり [] 違い [] エラー []
 OK 見た目 chromium 390 高さ 33114/33114 はみ出し 0 比較 1122 消えた [] 違い 0
 OK ちらつき chromium 1280  保存方式=1 コマ=359 検知=1 変化=[]
-OK ちらつき chromium 1280 書体遅れ 保存方式=1 コマ=540 検知=1 変化=[]
+OK ちらつき chromium 1280 書体遅れ 保存方式=1 コマ=539 検知=1 変化=[]
 OK 自己診断のボタン chromium 1280 今
 OK 自己診断のボタン chromium 1280 保存
 OK 機能 chromium 1280 いいね 今=[True, ['up'], True] 保存=[True, ['up'], True]
@@ -78,10 +78,10 @@ OK 押せるか chromium 1280 部品 219 押した 29 変化あり 26 かぶり 
 OK 見た目 chromium 1280 高さ 22123/22123 はみ出し 0 比較 1122 消えた [] 違い 2
       ('P||ホワイトグラッシーズの支援で2022年10月〜2026年11月に入社が決まった方のうち、広告・マーケティングの実務', [110, 2946, 447, 35], [110, 2946, 426, 35], [])
       ('P||入社が決まった方のうち、27歳以下の割合#1', [124, 13006, 205, 46], [143, 13006, 168, 46], [])
-OK 速さ 390 今 2819ms 保存 1217ms（上限 2000ms）
-OK 速さ 1280 今 1703ms 保存 868ms（上限 2000ms）
-OK ちらつき webkit 390  保存方式=1 コマ=279 検知=1 変化=[]
-OK ちらつき webkit 390 書体遅れ 保存方式=1 コマ=521 検知=1 変化=[]
+OK 速さ 390 今 2247ms 保存 1036ms（上限 2000ms）
+OK 速さ 1280 今 1509ms 保存 821ms（上限 2000ms）
+OK ちらつき webkit 390  保存方式=1 コマ=294 検知=1 変化=[]
+OK ちらつき webkit 390 書体遅れ 保存方式=1 コマ=519 検知=1 変化=[]
 OK メニューの＋ webkit 390 今 [True, False, True, False, True, False, True, False]
 OK 自己診断のボタン webkit 390 今
 OK メニューの＋ webkit 390 保存 [True, False, True, False, True, False, True, False]
@@ -102,8 +102,8 @@ OK 機能 webkit 390 エラー 今=[] 保存=[]
 OK 押せるか webkit 390 部品 219 押した 25 変化あり 23 かぶり [] 違い [] エラー []
 OK 見た目 webkit 390 高さ 33085/33085 はみ出し 0 比較 1122 消えた [] 違い 1
       ('P||入社が決まった方のうち、27歳以下の割合#1', [58, 19234, 100, 69], [54, 19234, 108, 69], [])
-OK ちらつき webkit 1280  保存方式=1 コマ=332 検知=1 変化=[]
-OK ちらつき webkit 1280 書体遅れ 保存方式=1 コマ=512 検知=1 変化=[]
+OK ちらつき webkit 1280  保存方式=1 コマ=337 検知=1 変化=[]
+OK ちらつき webkit 1280 書体遅れ 保存方式=1 コマ=518 検知=1 変化=[]
 OK 自己診断のボタン webkit 1280 今
 OK 自己診断のボタン webkit 1280 保存
 OK 機能 webkit 1280 いいね 今=[True, ['up'], True] 保存=[True, ['up'], True]

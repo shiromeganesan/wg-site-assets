@@ -31,14 +31,14 @@ func 63 KB / mz.js 224 KB
 いいね 10
 c-pc 224 KB gz 42 keys 1 hc ['wg-fh0']
 w-sp 234 KB gz 43 keys 5 hc ['wg-fh0', 'wgjbr']
-w-pc 233 KB gz 43 keys 1 hc ['wg-fh0', 'wgjbr']
+w-pc 232 KB gz 43 keys 1 hc ['wg-fh0', 'wgjbr']
 c-sp 225 KB gz 42 keys 5 hc ['wg-fh0']
 明朝の文字数 205
 500 52 KB
 700 54 KB
 lite.js 141 KB
 OK ちらつき chromium 390  保存方式=1 コマ=360 検知=1 変化=[]
-OK ちらつき chromium 390 書体遅れ 保存方式=1 コマ=540 検知=1 変化=[]
+OK ちらつき chromium 390 書体遅れ 保存方式=1 コマ=539 検知=1 変化=[]
 OK メニューの＋ chromium 390 今 [True, False, True, False, True, False, True, False]
 OK 自己診断のボタン chromium 390 今
 OK メニューの＋ chromium 390 保存 [True, False, True, False, True, False, True, False]
@@ -82,10 +82,10 @@ OK 見た目 chromium 1280 高さ 18458/18458 はみ出し 0 比較 1208 消え�
       ('SMALL||万#1', [179, 2654, 15, 21], [174, 2651, 15, 21], [])
       ('SPAN||810万円#1', [225, 2636, 85, 44], [217, 2637, 80, 39], [('30px', '27px'), ('34.5px', '31.05px')])
       ('SPAN||810万円#2', [225, 2636, 85, 44], [217, 2637, 80, 39], [('30px', '27px'), ('34.5px', '31.05px')])
-OK 速さ 390 今 2580ms 保存 1211ms（上限 2000ms）
-OK 速さ 1280 今 1774ms 保存 958ms（上限 2000ms）
-OK ちらつき webkit 390  保存方式=1 コマ=288 検知=1 変化=[]
-OK ちらつき webkit 390 書体遅れ 保存方式=1 コマ=516 検知=1 変化=[]
+OK 速さ 390 今 2177ms 保存 954ms（上限 2000ms）
+OK 速さ 1280 今 1486ms 保存 809ms（上限 2000ms）
+OK ちらつき webkit 390  保存方式=1 コマ=293 検知=1 変化=[]
+OK ちらつき webkit 390 書体遅れ 保存方式=1 コマ=519 検知=1 変化=[]
 OK メニューの＋ webkit 390 今 [True, False, True, False, True, False, True, False]
 OK 自己診断のボタン webkit 390 今
 OK メニューの＋ webkit 390 保存 [True, False, True, False, True, False, True, False]
@@ -106,8 +106,8 @@ OK 機能 webkit 390 エラー 今=[] 保存=[]
 OK 押せるか webkit 390 部品 201 押した 23 変化あり 21 かぶり [] 違い [] エラー []
 OK 見た目 webkit 390 高さ 27614/27614 はみ出し 0 比較 1208 消えた [] 違い 1
       ('P||2026年12月、ホワイトグラッシーズが紹介できる求人を編集部が集計#1', [26, 2882, 200, 35], [26, 2882, 210, 35], [])
-OK ちらつき webkit 1280  保存方式=1 コマ=332 検知=1 変化=[]
-OK ちらつき webkit 1280 書体遅れ 保存方式=1 コマ=525 検知=1 変化=[]
+OK ちらつき webkit 1280  保存方式=1 コマ=333 検知=1 変化=[]
+OK ちらつき webkit 1280 書体遅れ 保存方式=1 コマ=518 検知=1 変化=[]
 OK 自己診断のボタン webkit 1280 今
 OK 自己診断のボタン webkit 1280 保存
 OK 機能 webkit 1280 いいね 今=[True, ['up'], True] 保存=[True, ['up'], True]

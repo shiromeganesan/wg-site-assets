@@ -30,15 +30,15 @@ No VM guests are running outdated hypervisor (qemu) binaries on this host.
 func 63 KB / mz.js 224 KB
 いいね 9
 c-pc 229 KB gz 42 keys 1 hc ['wg-fh0']
-w-sp 239 KB gz 43 keys 4 hc ['wg-fh0', 'wgjbr']
+w-sp 238 KB gz 43 keys 4 hc ['wg-fh0', 'wgjbr']
 w-pc 238 KB gz 43 keys 1 hc ['wg-fh0', 'wgjbr']
 c-sp 230 KB gz 42 keys 4 hc ['wg-fh0']
 明朝の文字数 206
 500 53 KB
 700 54 KB
 lite.js 141 KB
-OK ちらつき chromium 390  保存方式=1 コマ=360 検知=1 変化=[]
-OK ちらつき chromium 390 書体遅れ 保存方式=1 コマ=540 検知=1 変化=[]
+OK ちらつき chromium 390  保存方式=1 コマ=359 検知=1 変化=[]
+OK ちらつき chromium 390 書体遅れ 保存方式=1 コマ=539 検知=1 変化=[]
 OK メニューの＋ chromium 390 今 [True, False, True, False, True, False, True, False]
 OK 自己診断のボタン chromium 390 今
 OK メニューの＋ chromium 390 保存 [True, False, True, False, True, False, True, False]
@@ -59,7 +59,7 @@ OK 機能 chromium 390 エラー 今=[] 保存=[]
 OK 押せるか chromium 390 部品 215 押した 23 変化あり 21 かぶり [] 違い [] エラー []
 OK 見た目 chromium 390 高さ 27307/27307 はみ出し 0 比較 1247 消えた [] 違い 0
 OK ちらつき chromium 1280  保存方式=1 コマ=359 検知=1 変化=[]
-OK ちらつき chromium 1280 書体遅れ 保存方式=1 コマ=540 検知=1 変化=[]
+OK ちらつき chromium 1280 書体遅れ 保存方式=1 コマ=539 検知=1 変化=[]
 OK 自己診断のボタン chromium 1280 今
 OK 自己診断のボタン chromium 1280 保存
 OK 機能 chromium 1280 いいね 今=[True, ['up'], True] 保存=[True, ['up'], True]
@@ -82,10 +82,10 @@ OK 見た目 chromium 1280 高さ 18614/18614 はみ出し 0 比較 1247 消え�
       ('SMALL||万#1', [179, 2612, 15, 21], [174, 2609, 15, 21], [])
       ('SPAN||850万円#1', [225, 2594, 85, 44], [217, 2595, 80, 39], [('30px', '27px'), ('34.5px', '31.05px')])
       ('SPAN||850万円#2', [225, 2594, 85, 44], [217, 2595, 80, 39], [('30px', '27px'), ('34.5px', '31.05px')])
-OK 速さ 390 今 2187ms 保存 1019ms（上限 2000ms）
-OK 速さ 1280 今 1471ms 保存 812ms（上限 2000ms）
-OK ちらつき webkit 390  保存方式=1 コマ=295 検知=1 変化=[]
-OK ちらつき webkit 390 書体遅れ 保存方式=1 コマ=524 検知=1 変化=[]
+OK 速さ 390 今 2413ms 保存 1139ms（上限 2000ms）
+OK 速さ 1280 今 2016ms 保存 1005ms（上限 2000ms）
+OK ちらつき webkit 390  保存方式=1 コマ=282 検知=1 変化=[]
+OK ちらつき webkit 390 書体遅れ 保存方式=1 コマ=507 検知=1 変化=[]
 OK メニューの＋ webkit 390 今 [True, False, True, False, True, False, True, False]
 OK 自己診断のボタン webkit 390 今
 OK メニューの＋ webkit 390 保存 [True, False, True, False, True, False, True, False]
@@ -108,8 +108,8 @@ OK 見た目 webkit 390 高さ 27365/27365 はみ出し 0 比較 1247 消えた 
       ('P||2026年12月、ホワイトグラッシーズが紹介できる求人を編集部が集計#1', [26, 2932, 200, 35], [26, 2932, 210, 35], [])
       ('P||支援会社への転職に強い、マーケティングの転職エージェントを見る#1', [50, 25046, 291, 52], [44, 25046, 302, 52], [])
       ('A||支援会社への転職に強い、マーケティングの転職エージェントを見る#1', [51, 25049, 288, 46], [44, 25049, 302, 46], [])
-OK ちらつき webkit 1280  保存方式=1 コマ=333 検知=1 変化=[]
-OK ちらつき webkit 1280 書体遅れ 保存方式=1 コマ=517 検知=1 変化=[]
+OK ちらつき webkit 1280  保存方式=1 コマ=332 検知=1 変化=[]
+OK ちらつき webkit 1280 書体遅れ 保存方式=1 コマ=507 検知=1 変化=[]
 OK 自己診断のボタン webkit 1280 今
 OK 自己診断のボタン webkit 1280 保存
 OK 機能 webkit 1280 いいね 今=[True, ['up'], True] 保存=[True, ['up'], True]

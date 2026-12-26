@@ -29,7 +29,7 @@ No user sessions are running outdated binaries.
 No VM guests are running outdated hypervisor (qemu) binaries on this host.
 func 63 KB / mz.js 224 KB
 いいね 15
-c-pc 212 KB gz 41 keys 0 hc ['wg-fh0']
+c-pc 211 KB gz 41 keys 0 hc ['wg-fh0']
 w-sp 220 KB gz 43 keys 2 hc ['wg-fh0', 'wgjbr']
 w-pc 218 KB gz 43 keys 0 hc ['wg-fh0', 'wgjbr']
 c-sp 214 KB gz 41 keys 2 hc ['wg-fh0']
@@ -38,7 +38,7 @@ c-sp 214 KB gz 41 keys 2 hc ['wg-fh0']
 700 49 KB
 lite.js 141 KB
 OK ちらつき chromium 390  保存方式=1 コマ=360 検知=1 変化=[]
-OK ちらつき chromium 390 書体遅れ 保存方式=1 コマ=539 検知=1 変化=[]
+OK ちらつき chromium 390 書体遅れ 保存方式=1 コマ=540 検知=1 変化=[]
 OK メニューの＋ chromium 390 今 [True, False, True, False, True, False, True, False]
 OK 自己診断のボタン chromium 390 今
 OK メニューの＋ chromium 390 保存 [True, False, True, False, True, False, True, False]
@@ -76,10 +76,10 @@ OK 機能 chromium 1280 計測 今=['magazine_like', 'magazine_mid_choice', 'mag
 OK 機能 chromium 1280 エラー 今=[] 保存=[]
 OK 押せるか chromium 1280 部品 208 押した 23 変化あり 20 かぶり [] 違い [] エラー []
 OK 見た目 chromium 1280 高さ 20280/20280 はみ出し 0 比較 1027 消えた [] 違い 0
-OK 速さ 390 今 2872ms 保存 1197ms（上限 2000ms）
-OK 速さ 1280 今 1884ms 保存 1026ms（上限 2000ms）
-OK ちらつき webkit 390  保存方式=1 コマ=277 検知=1 変化=[]
-OK ちらつき webkit 390 書体遅れ 保存方式=1 コマ=506 検知=1 変化=[]
+OK 速さ 390 今 2608ms 保存 1151ms（上限 2000ms）
+OK 速さ 1280 今 1698ms 保存 857ms（上限 2000ms）
+OK ちらつき webkit 390  保存方式=1 コマ=279 検知=1 変化=[]
+OK ちらつき webkit 390 書体遅れ 保存方式=1 コマ=511 検知=1 変化=[]
 OK メニューの＋ webkit 390 今 [True, False, True, False, True, False, True, False]
 OK 自己診断のボタン webkit 390 今
 OK メニューの＋ webkit 390 保存 [True, False, True, False, True, False, True, False]
@@ -99,8 +99,8 @@ OK 機能 webkit 390 計測 今=['magazine_like', 'magazine_mid_choice', 'magazi
 OK 機能 webkit 390 エラー 今=[] 保存=[]
 OK 押せるか webkit 390 部品 208 押した 19 変化あり 17 かぶり [] 違い [] エラー []
 OK 見た目 webkit 390 高さ 29400/29400 はみ出し 0 比較 1027 消えた [] 違い 0
-OK ちらつき webkit 1280  保存方式=1 コマ=326 検知=1 変化=[]
-OK ちらつき webkit 1280 書体遅れ 保存方式=1 コマ=508 検知=1 変化=[]
+OK ちらつき webkit 1280  保存方式=1 コマ=334 検知=1 変化=[]
+OK ちらつき webkit 1280 書体遅れ 保存方式=1 コマ=518 検知=1 変化=[]
 OK 自己診断のボタン webkit 1280 今
 OK 自己診断のボタン webkit 1280 保存
 OK 機能 webkit 1280 いいね 今=[True, ['up'], True] 保存=[True, ['up'], True]

@@ -32,7 +32,7 @@ func 63 KB / mz.js 224 KB
 c-pc 235 KB gz 41 keys 0 hc ['wg-fh0']
 w-sp 244 KB gz 43 keys 2 hc ['wg-fh0', 'wgjbr']
 w-pc 243 KB gz 43 keys 0 hc ['wg-fh0', 'wgjbr']
-c-sp 236 KB gz 41 keys 2 hc ['wg-fh0']
+c-sp 237 KB gz 41 keys 2 hc ['wg-fh0']
 明朝の文字数 213
 500 56 KB
 700 57 KB
@@ -76,10 +76,10 @@ OK 機能 chromium 1280 計測 今=['magazine_like', 'magazine_mid_choice', 'mag
 OK 機能 chromium 1280 エラー 今=[] 保存=[]
 OK 押せるか chromium 1280 部品 201 押した 25 変化あり 22 かぶり [] 違い [] エラー []
 OK 見た目 chromium 1280 高さ 20431/20431 はみ出し 0 比較 1203 消えた [] 違い 0
-OK 速さ 390 今 2853ms 保存 1420ms（上限 2000ms）
-OK 速さ 1280 今 1931ms 保存 1154ms（上限 2000ms）
-OK ちらつき webkit 390  保存方式=1 コマ=288 検知=1 変化=[]
-OK ちらつき webkit 390 書体遅れ 保存方式=1 コマ=503 検知=1 変化=[]
+OK 速さ 390 今 2612ms 保存 1174ms（上限 2000ms）
+OK 速さ 1280 今 1624ms 保存 813ms（上限 2000ms）
+OK ちらつき webkit 390  保存方式=1 コマ=291 検知=1 変化=[]
+OK ちらつき webkit 390 書体遅れ 保存方式=1 コマ=523 検知=1 変化=[]
 OK メニューの＋ webkit 390 今 [True, False, True, False, True, False, True, False]
 OK 自己診断のボタン webkit 390 今
 OK メニューの＋ webkit 390 保存 [True, False, True, False, True, False, True, False]
@@ -100,7 +100,7 @@ OK 機能 webkit 390 エラー 今=[] 保存=[]
 OK 押せるか webkit 390 部品 201 押した 21 変化あり 19 かぶり [] 違い [] エラー []
 OK 見た目 webkit 390 高さ 29394/29394 はみ出し 0 比較 1203 消えた [] 違い 0
 OK ちらつき webkit 1280  保存方式=1 コマ=331 検知=1 変化=[]
-OK ちらつき webkit 1280 書体遅れ 保存方式=1 コマ=508 検知=1 変化=[]
+OK ちらつき webkit 1280 書体遅れ 保存方式=1 コマ=511 検知=1 変化=[]
 OK 自己診断のボタン webkit 1280 今
 OK 自己診断のボタン webkit 1280 保存
 OK 機能 webkit 1280 いいね 今=[True, ['up'], True] 保存=[True, ['up'], True]

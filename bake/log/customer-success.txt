@@ -30,7 +30,7 @@ No VM guests are running outdated hypervisor (qemu) binaries on this host.
 func 63 KB / mz.js 224 KB
 いいね 10
 c-pc 273 KB gz 45 keys 4 hc ['wg-fh0']
-w-sp 286 KB gz 47 keys 8 hc ['wg-fh0', 'wgjbr']
+w-sp 287 KB gz 47 keys 8 hc ['wg-fh0', 'wgjbr']
 w-pc 285 KB gz 47 keys 5 hc ['wg-fh0', 'wgjbr']
 c-sp 275 KB gz 45 keys 6 hc ['wg-fh0']
 明朝の文字数 228
@@ -38,7 +38,7 @@ c-sp 275 KB gz 45 keys 6 hc ['wg-fh0']
 700 57 KB
 lite.js 141 KB
 OK ちらつき chromium 390  保存方式=1 コマ=359 検知=1 変化=[]
-OK ちらつき chromium 390 書体遅れ 保存方式=1 コマ=540 検知=1 変化=[]
+OK ちらつき chromium 390 書体遅れ 保存方式=1 コマ=539 検知=1 変化=[]
 OK メニューの＋ chromium 390 今 [True, False, True, False, True, False, True, False]
 OK 自己診断のボタン chromium 390 今
 OK メニューの＋ chromium 390 保存 [True, False, True, False, True, False, True, False]
@@ -77,10 +77,10 @@ OK 機能 chromium 1280 エラー 今=[] 保存=[]
 OK 押せるか chromium 1280 部品 225 押した 33 変化あり 30 かぶり [] 違い [] エラー []
 OK 見た目 chromium 1280 高さ 21407/21407 はみ出し 0 比較 1642 消えた [] 違い 1
       ('DIV||売上・ARR（年間の継続収益）への責任#1', [129, 4600, 126, 41], [129, 4600, 135, 41], [])
-OK 速さ 390 今 2602ms 保存 1098ms（上限 2000ms）
-OK 速さ 1280 今 1599ms 保存 701ms（上限 2000ms）
-OK ちらつき webkit 390  保存方式=1 コマ=293 検知=1 変化=[]
-OK ちらつき webkit 390 書体遅れ 保存方式=1 コマ=510 検知=1 変化=[]
+OK 速さ 390 今 3126ms 保存 1447ms（上限 2000ms）
+OK 速さ 1280 今 2060ms 保存 1158ms（上限 2000ms）
+OK ちらつき webkit 390  保存方式=1 コマ=285 検知=1 変化=[]
+OK ちらつき webkit 390 書体遅れ 保存方式=1 コマ=502 検知=1 変化=[]
 OK メニューの＋ webkit 390 今 [True, False, True, False, True, False, True, False]
 OK 自己診断のボタン webkit 390 今
 OK メニューの＋ webkit 390 保存 [True, False, True, False, True, False, True, False]
@@ -102,8 +102,8 @@ OK 押せるか webkit 390 部品 225 押した 29 変化あり 27 かぶり [] 
 OK 見た目 webkit 390 高さ 33367/33367 はみ出し 0 比較 1642 消えた [] 違い 2
       ('P||2026年11月、ホワイトグラッシーズが紹介できるSaaS企業の求人を編集部が集計#1', [26, 2971, 263, 35], [26, 2971, 267, 35], [])
       ('P||カスタマーサクセスの転職に強い、SaaSの転職エージェントを見る#1', [79, 31247, 233, 52], [77, 31247, 236, 52], [])
-OK ちらつき webkit 1280  保存方式=1 コマ=332 検知=1 変化=[]
-OK ちらつき webkit 1280 書体遅れ 保存方式=1 コマ=513 検知=1 変化=[]
+OK ちらつき webkit 1280  保存方式=1 コマ=328 検知=1 変化=[]
+OK ちらつき webkit 1280 書体遅れ 保存方式=1 コマ=502 検知=1 変化=[]
 OK 自己診断のボタン webkit 1280 今
 OK 自己診断のボタン webkit 1280 保存
 OK 機能 webkit 1280 いいね 今=[True, ['up'], True] 保存=[True, ['up'], True]
