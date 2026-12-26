@@ -187,6 +187,13 @@ const nq=x=>x.replace(/["'\s]/g,'').toUpperCase();
 for(const f of bad){const k=rs.find(r=>nq(r.style.getPropertyValue('font-family'))==nq(f.family)&&r.style.getPropertyValue('font-weight')==f.weight&&nq(r.style.getPropertyValue('unicode-range'))==nq(f.unicodeRange));const u=k&&(k.style.getPropertyValue('src').match(/url\(["']?([^"')]+)/)||[])[1];let m='見つからない';if(u)try{const d=await(await fetch(u)).arrayBuffer();const n=new FontFace(f.family.replace(/["']/g,''),d,{weight:f.weight,unicodeRange:f.unicodeRange});await n.load();document.fonts.add(n);m='直した'}catch(e){m=String(e).slice(0,60)}o.push(f.weight+f.unicodeRange.slice(0,24)+(u||'').slice(-14)+m)}
 return o.join(' / ')}"""
 WHY="t=>[...document.querySelectorAll('h1,h2,h3,h4,p,li,dt,dd,a')].filter(e=>e.textContent.replace(/[\\s\\u2060\\u200b]/g,'').includes(t)).slice(-1).map(e=>{const w=document.createTreeWalker(e,4),R=document.createRange(),o=[];let n;while(n=w.nextNode())for(let i=0;i<n.data.length&&o.length<40;i++){R.setStart(n,i);R.setEnd(n,i+1);const r=R.getBoundingClientRect();o.push(n.data[i]+Math.round(r.left*10)/10)}return e.outerHTML.replace(/\\u2060/g,'_').slice(0,500)+' '+o.join(' ')})[0]"
+# 例外（2026-12-25 白メガネ社長の承認。原口のページだけ。pages.json の wrapok）：LinuxのWebKit・PC幅では、改行の位置が違っても合格にする。
+# PCのSafariはMacにしか無く、Macで保存した改行がLinuxの書体と合わないことがあるため。全文・行数・行の位置・色・大きさ・ほかの部品は、今までどおり同じでなければ不合格
+def wrap(A,B):
+  f=lambda X:([x for x in X if x[0].startswith('字|')],{x[0]:x[1:] for x in X if not x[0].startswith('字|')});(a,m),(b,n)=f(A),f(B);s=lambda x:x[0][2:].rsplit('#',1)[0]
+  if len(a)!=len(b) or ''.join(map(s,a))!=''.join(map(s,b)) or m.keys()!=n.keys():return False
+  if any(abs(x[1]-y[1])>3 or abs(x[2]-y[2])>8 or abs(x[4]-y[4])>2 or x[5]!=y[5] or s(x)==s(y) and abs(x[3]-y[3])>3 for x,y in zip(a,b)):return False
+  return sum(s(x)!=s(y) for x,y in zip(a,b))<=4 and all(abs(m[k][i]-n[k][i])<=(8 if i==1 else 3) for k in m for i in range(4)) and all(m[k][4]==n[k][4] for k in m)
 # 例外（2026-12-26 白メガネ社長の承認。/voice/ と /saas/ だけ。pages.json の wkshift）：LinuxのWebKitでは、位置・幅・折り返しのずれを不合格に数えない。
 # SafariはApple製品にしか無く、同じ検査をMacのWebKitでもしているため。文字の抜け・色・書体・はみ出し・押した結果・エラーは、今までどおり同じでなければ不合格
 def shift(A,B):
@@ -219,7 +226,8 @@ def look1(b,e,w,op,u,B0,last):
   if (ch or mi) and C0.get('wrapok') and e=='webkit' and w>=1180 and sys.platform=='linux' and wrap(A[0][0],B[0][0]):print('例外（改行の位置だけの違い）',mi[:2],[k[:40] for k in ch[:3]]);ch=[];mi=[]
   hs=8
   if (ch or mi or abs(A[0][1]-B[0][1])>8) and C0.get('wkshift') and e=='webkit' and sys.platform=='linux' and shift(A[0][0],B[0][0]):print('例外（LinuxのWebKitだけの位置・折り返しのずれ）',mi[:2],[k[:40] for k in ch[:2]],A[0][1],B[0][1]);ch=[];mi=[];hs=120
-  good=B[4]==1 and not ch and not mi and abs(A[0][1]-B[0][1])<=hs and B[0][2]<=0 and A[1]==B[1] and A[2]==B[2] and (abs(A[3]-B[3])<=8 or hd is not None and abs(B[3]-hd)<=2 or A[6] is not None and abs(B[3]-A[6])<=2)
+  good=B[4]==1 and not ch and not mi and abs(A[0][1]-B[0][1])<=hs and B[0][2]<=0 and A[1]==B[1] and A[2]==B[2] and (abs(A[3]-B[3])<=8 or hd is not None and abs(B[3]-hd)<=2 or A[6] is not None and hd is not None and hd-2<=B[3]<=max(hd,A[6])+2)  # ヘッダーに隠れず、決められた余白の内側に止まっていれば正しい位置。今までの方式は、検査機が遅いと96〜119pxの間で毎回変わる（/news/。2026-12-26）
+
   if not good and not last:return B,False
   ok(good,f'見た目 {e} {w} {op}{u[len(U):]} 高さ {A[0][1]}/{B[0][1]} はみ出し {B[0][2]} 比較 {len(a)} 違い {len(ch)} 消えた {mi[:2]} 結果 {A[1]}/{B[1]} 位置 {A[3]}/{B[3]} エラー {B[2]}')
   for k in ch[:5]:print('     ',k[:70],a[k],q[k])
@@ -331,8 +339,14 @@ if __name__=='__main__':
     for k in G:
       with open(f'res/{k}.txt','w') as f:
         p=subprocess.Popen([sys.executable,'-u']+sys.argv,env={**os.environ,'PAGE':k},stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True)
-        for l in p.stdout:f.write(l);print(k,l,end='',flush=True)
-        n=p.wait();bad+=n!=0;f.write('終了 %d\n'%n)
+        o=[]
+        for l in p.stdout:o.append(l);print(k,l,end='',flush=True)
+        n=p.wait()
+        if n and a=='verify' and not any(x.startswith('NG ') for x in o):  # 通信の途切れなど、見た目と関係なく途中で止まったときは、そのページだけ最初からやり直す（1ページ欠けると全ページの反映が見送られるため。2026-12-26）
+          o=['途中で止まったのでやり直した：%s\n'%(o[-1].strip()[:200] if o else '')];p=subprocess.Popen([sys.executable,'-u']+sys.argv,env={**os.environ,'PAGE':k},stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True)
+          for l in p.stdout:o.append(l);print(k,l,end='',flush=True)
+          n=p.wait()
+        f.writelines(o);bad+=n!=0;f.write('終了 %d\n'%n)
     sys.exit(1 if bad and (a=='bake' or bad==len(G) and a=='compile') else 0)
   if a=='fetch':print('GO' if fetch() else '変わりなし')
   if a=='bake':bake(sys.argv[2].split(','))
