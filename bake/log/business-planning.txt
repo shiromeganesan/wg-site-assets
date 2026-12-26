@@ -1,8 +1,5 @@
 sudo: preserving the entire environment is not supported, '-E' is ignored
 sudo: preserving the entire environment is not supported, '-E' is ignored
-準備をやり直し 1
-sudo: preserving the entire environment is not supported, '-E' is ignored
-sudo: preserving the entire environment is not supported, '-E' is ignored
 
 Running kernel seems to be up-to-date.
 
@@ -16,48 +13,112 @@ No containers need to be restarted.
 No user sessions are running outdated binaries.
 
 No VM guests are running outdated hypervisor (qemu) binaries on this host.
-準備をやり直し 2
-sudo: preserving the entire environment is not supported, '-E' is ignored
-sudo: preserving the entire environment is not supported, '-E' is ignored
-E: Could not get lock /var/lib/dpkg/lock-frontend. It is held by process 3228 (apt-get)
-E: Unable to acquire the dpkg frontend lock (/var/lib/dpkg/lock-frontend), is another process using it?
-E: Could not get lock /var/lib/dpkg/lock-frontend. It is held by process 3228 (apt-get)
-E: Unable to acquire the dpkg frontend lock (/var/lib/dpkg/lock-frontend), is another process using it?
-準備をやり直し 3
+
+Running kernel seems to be up-to-date.
+
+Restarting services...
+ systemctl restart packagekit.service
+
+Service restarts being deferred:
+ systemctl restart hosted-compute-agent.service
+
+No containers need to be restarted.
+
+No user sessions are running outdated binaries.
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
 func 63 KB / mz.js 224 KB
 いいね 11
-c-pc 244 KB gz 41 keys 3 hc ['wg-fh0']
+c-pc 243 KB gz 41 keys 3 hc ['wg-fh0']
 w-sp 255 KB gz 42 keys 7 hc ['wg-fh0', 'wgjbr']
 w-pc 253 KB gz 42 keys 3 hc ['wg-fh0', 'wgjbr']
-c-sp 245 KB gz 41 keys 7 hc ['wg-fh0']
-Traceback (most recent call last):
-  File "/home/runner/work/wg-site-assets/wg-site-assets/bake/compile.py", line 43, in <module>
-    b=p.chromium.launch();c=b.new_context();rt(c,False);g=c.new_page();g.goto(SITE+slug+'/',timeout=90000);g.wait_for_timeout(5000)
-      ^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/sync_api/_generated.py", line 4193, in launch
-    self._sync(
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/_sync_base.py", line 125, in _sync
-    return task.result()
-           ^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py", line 394, in finish
-    raise e from None
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py", line 353, in finish
-    result = await zone.run_async(lambda: awaitable)
-             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/utils/zones.py", line 58, in run_async
-    return await func()
-           ^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/browser_type.py", line 166, in launch
-    await self._channel.launch(
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py", line 410, in _mapped
-    return mapper(await awaitable)
-                  ^^^^^^^^^^^^^^^
-playwright._impl._errors.Error: BrowserType.launch: Executable doesn't exist at /home/runner/.cache/ms-playwright/chromium_headless_shell-1260/chrome-headless-shell-linux64/chrome-headless-shell
-╔════════════════════════════════════════════════════════════╗
-║ Looks like Playwright was just installed or updated.       ║
-║ Please run the following command to download new browsers: ║
-║                                                            ║
-║     playwright install                                     ║
-║                                                            ║
-║ <3 Playwright Team                                         ║
-╚════════════════════════════════════════════════════════════╝
+c-sp 244 KB gz 41 keys 7 hc ['wg-fh0']
+明朝の文字数 213
+500 54 KB
+700 56 KB
+lite.js 141 KB
+OK ちらつき chromium 390  保存方式=1 コマ=359 検知=1 変化=[]
+OK ちらつき chromium 390 書体遅れ 保存方式=1 コマ=539 検知=1 変化=[]
+OK メニューの＋ chromium 390 今 [True, False, True, False, True, False, True, False]
+OK 自己診断のボタン chromium 390 今
+OK メニューの＋ chromium 390 保存 [True, False, True, False, True, False, True, False]
+OK 自己診断のボタン chromium 390 保存
+OK 機能 chromium 390 いいね 今=[True, ['up'], True] 保存=[True, ['up'], True]
+OK 機能 chromium 390 言語 今=ja 保存=ja
+OK 機能 chromium 390 シェア 今=[2, 12] 保存=[2, 12]
+OK 機能 chromium 390 メニュー 今=5 保存=5
+OK 機能 chromium 390 メニューの＋ 今=[True, False, True, False, True, False, True, False] 保存=[True, False, True, False, True, False, True, False]
+OK 機能 chromium 390 目次 今=11 保存=11
+OK 機能 chromium 390 上部の帯 今=[True, True] 保存=[True, True]
+OK 機能 chromium 390 下に進んだときの帯とヘッダーの高さ 今=[True, 67] 保存=[True, 67]
+OK 機能 chromium 390 自己診断 今=[] 保存=[]
+OK 機能 chromium 390 自己診断を押す 今=[] 保存=[]
+OK 機能 chromium 390 4択 今=[4, 'true', 'ご経験と年収をうかがい、業界の相場で見た今の立ち位置と、次に狙える選択肢を一緒に整理します。'] 保存=[4, 'true', 'ご経験と年収をうかがい、業界の相場で見た今の立ち位置と、次に狙える選択肢を一緒に整理します。']
+OK 機能 chromium 390 計測 今=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth'] 保存=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth']
+OK 機能 chromium 390 エラー 今=[] 保存=[]
+OK 押せるか chromium 390 部品 205 押した 26 変化あり 24 かぶり [] 違い [] エラー []
+OK 見た目 chromium 390 高さ 27816/27816 はみ出し 0 比較 1340 消えた [] 違い 0
+OK ちらつき chromium 1280  保存方式=1 コマ=360 検知=1 変化=[]
+OK ちらつき chromium 1280 書体遅れ 保存方式=1 コマ=539 検知=1 変化=[]
+OK 自己診断のボタン chromium 1280 今
+OK 自己診断のボタン chromium 1280 保存
+OK 機能 chromium 1280 いいね 今=[True, ['up'], True] 保存=[True, ['up'], True]
+OK 機能 chromium 1280 言語 今=ja 保存=ja
+OK 機能 chromium 1280 シェア 今=[2, 12] 保存=[2, 12]
+OK 機能 chromium 1280 メニュー 今=6 保存=6
+OK 機能 chromium 1280 目次 今=23 保存=23
+OK 機能 chromium 1280 上部の帯 今=[True, True] 保存=[True, True]
+OK 機能 chromium 1280 下に進んだときの帯とヘッダーの高さ 今=[True, 70] 保存=[True, 70]
+OK 機能 chromium 1280 自己診断 今=[] 保存=[]
+OK 機能 chromium 1280 自己診断を押す 今=[] 保存=[]
+OK 機能 chromium 1280 4択 今=[4, 'true', 'ご経験と年収をうかがい、業界の相場で見た今の立ち位置と、次に狙える選択肢を一緒に整理します。'] 保存=[4, 'true', 'ご経験と年収をうかがい、業界の相場で見た今の立ち位置と、次に狙える選択肢を一緒に整理します。']
+OK 機能 chromium 1280 計測 今=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth'] 保存=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth']
+OK 機能 chromium 1280 エラー 今=[] 保存=[]
+OK 押せるか chromium 1280 部品 205 押した 30 変化あり 27 かぶり [] 違い [] エラー []
+OK 見た目 chromium 1280 高さ 18901/18901 はみ出し 0 比較 1340 消えた [] 違い 3
+      ('P||仕事内容・条件・人物像のどこかでAIに触れていた求人#1', [137, 9259, 179, 46], [124, 9259, 205, 46], [])
+      ('P||AIの知識や活用を歓迎条件に入れている求人#1', [401, 9259, 138, 46], [398, 9259, 145, 46], [])
+      ('P||求人のタイトルにAIが入っている求人#1', [645, 9259, 137, 46], [651, 9259, 124, 46], [])
+OK 速さ 390 今 2893ms 保存 1443ms（上限 2000ms）
+OK 速さ 1280 今 1902ms 保存 1155ms（上限 2000ms）
+OK ちらつき webkit 390  保存方式=1 コマ=287 検知=1 変化=[]
+OK ちらつき webkit 390 書体遅れ 保存方式=1 コマ=508 検知=1 変化=[]
+OK メニューの＋ webkit 390 今 [True, False, True, False, True, False, True, False]
+OK 自己診断のボタン webkit 390 今
+OK メニューの＋ webkit 390 保存 [True, False, True, False, True, False, True, False]
+OK 自己診断のボタン webkit 390 保存
+OK 機能 webkit 390 いいね 今=[True, ['up'], True] 保存=[True, ['up'], True]
+OK 機能 webkit 390 言語 今=ja 保存=ja
+OK 機能 webkit 390 シェア 今=[2, 12] 保存=[2, 12]
+OK 機能 webkit 390 メニュー 今=5 保存=5
+OK 機能 webkit 390 メニューの＋ 今=[True, False, True, False, True, False, True, False] 保存=[True, False, True, False, True, False, True, False]
+OK 機能 webkit 390 目次 今=11 保存=11
+OK 機能 webkit 390 上部の帯 今=[True, True] 保存=[True, True]
+OK 機能 webkit 390 下に進んだときの帯とヘッダーの高さ 今=[True, 67] 保存=[True, 67]
+OK 機能 webkit 390 自己診断 今=[] 保存=[]
+OK 機能 webkit 390 自己診断を押す 今=[] 保存=[]
+OK 機能 webkit 390 4択 今=[4, 'true', 'ご経験と年収をうかがい、業界の相場で見た今の立ち位置と、次に狙える選択肢を一緒に整理します。'] 保存=[4, 'true', 'ご経験と年収をうかがい、業界の相場で見た今の立ち位置と、次に狙える選択肢を一緒に整理します。']
+OK 機能 webkit 390 計測 今=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth'] 保存=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth']
+OK 機能 webkit 390 エラー 今=[] 保存=[]
+OK 押せるか webkit 390 部品 205 押した 26 変化あり 24 かぶり [] 違い [] エラー []
+OK 見た目 webkit 390 高さ 27844/27844 はみ出し 0 比較 1340 消えた [] 違い 1
+      ('P||SaaS・インターネットサービス企業の求人（2026年11月、ホワイトグラッシーズが紹介できる求人を編集部が集計）', [26, 2764, 338, 35], [26, 2764, 327, 35], [])
+OK ちらつき webkit 1280  保存方式=1 コマ=331 検知=1 変化=[]
+OK ちらつき webkit 1280 書体遅れ 保存方式=1 コマ=506 検知=1 変化=[]
+OK 自己診断のボタン webkit 1280 今
+OK 自己診断のボタン webkit 1280 保存
+OK 機能 webkit 1280 いいね 今=[True, ['up'], True] 保存=[True, ['up'], True]
+OK 機能 webkit 1280 言語 今=ja 保存=ja
+OK 機能 webkit 1280 シェア 今=[2, 12] 保存=[2, 12]
+OK 機能 webkit 1280 メニュー 今=6 保存=6
+OK 機能 webkit 1280 目次 今=23 保存=23
+OK 機能 webkit 1280 上部の帯 今=[True, True] 保存=[True, True]
+OK 機能 webkit 1280 下に進んだときの帯とヘッダーの高さ 今=[True, 70] 保存=[True, 70]
+OK 機能 webkit 1280 自己診断 今=[] 保存=[]
+OK 機能 webkit 1280 自己診断を押す 今=[] 保存=[]
+OK 機能 webkit 1280 4択 今=[4, 'true', 'ご経験と年収をうかがい、業界の相場で見た今の立ち位置と、次に狙える選択肢を一緒に整理します。'] 保存=[4, 'true', 'ご経験と年収をうかがい、業界の相場で見た今の立ち位置と、次に狙える選択肢を一緒に整理します。']
+OK 機能 webkit 1280 計測 今=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth'] 保存=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth']
+OK 機能 webkit 1280 エラー 今=[] 保存=[]
+OK 押せるか webkit 1280 部品 205 押した 30 変化あり 27 かぶり [] 違い [] エラー []
+OK 見た目 webkit 1280 高さ 18907/18907 はみ出し 0 比較 1340 消えた [] 違い 0
+結果 すべてOK
