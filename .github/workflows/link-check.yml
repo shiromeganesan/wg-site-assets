@@ -1,0 +1,25 @@
+name: link-check
+# リンクの点検（2026-12-26 白メガネ社長）。リンク内の一部だけ色が違う・かっこの片方だけがリンクに入る・空のリンクを、
+# 全ページ×PC・スマホ（iPhoneと同じWebKit）で確かめる。毎朝1回と、共通ファイルを変えたときに動く。NGなら失敗になり、GitHubからメールが届く。
+on:
+  push:
+    branches: [main]
+    paths: ['mz.js','mz.css','site-font.js','tools/linkcheck.py','.github/workflows/link-check.yml']
+  schedule:
+    - cron: '10 21 * * *'   # 毎日 6:10（日本時間）
+  workflow_dispatch:
+permissions: { contents: read }
+concurrency: { group: link-check, cancel-in-progress: true }
+jobs:
+  linkcheck:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install -q playwright && playwright install --with-deps chromium webkit
+      - name: wait for GitHub Pages
+        if: github.event_name == 'push'
+        run: sleep 150
+      - run: python3 tools/linkcheck.py --webkit
