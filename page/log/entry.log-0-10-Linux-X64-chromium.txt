@@ -1,0 +1,34 @@
+OK フォーム chromium 空で送信 今=['INPUT.ng:', 'INPUT.ng:', 'SELECT.ng:----20112010200920082007200620052004200320022001200019991998', 'SELECT.ng:--123456789101112', 'SELECT.ng:--123456789101112 保存=['INPUT.ng:', 'INPUT.ng:', 'SELECT.ng:----20112010200920082007200620052004200320022001200019991998', 'SELECT.ng:--123456789101112', 'SELECT.ng:--123456789101112
+OK フォーム chromium 入力 今=name=text:テスト 太郎&kana=text:テスト タロウ&by=select-one:2009&bm=select-one:3&bdd=select-one:3&status=radio:true&status=radio:false&org=text:テスト 太郎&position=checkbox:tr 保存=name=text:テスト 太郎&kana=text:テスト タロウ&by=select-one:2009&bm=select-one:3&bdd=select-one:3&status=radio:true&status=radio:false&org=text:テスト 太郎&position=checkbox:tr
+OK フォーム chromium 入力後の表示 今=['BUTTON:ファイルを選択', 'BUTTON:ファイルを選択', 'BUTTON:エントリーする'] 保存=['BUTTON:ファイルを選択', 'BUTTON:ファイルを選択', 'BUTTON:エントリーする']
+OK フォーム chromium 送信の中身 今=['{"token":"wgtv_tSzt2a6trBaNYZzJeLbhJo9Ar2d6OezU","src":"ent","dry":false,"rc":"テスト 太郎",,"website":"","ref":"テスト 太郎","name":"テスト 太郎","kana":"テスト タロウ","birth":" 保存=['{"token":"wgtv_tSzt2a6trBaNYZzJeLbhJo9Ar2d6OezU","src":"ent","dry":false,"rc":"テスト 太郎",,"website":"","ref":"テスト 太郎","name":"テスト 太郎","kana":"テスト タロウ","birth":"
+OK フォーム chromium 送信できた 今=1 保存=1
+OK フォーム chromium エラー 今=[] 保存=[]
+OK ちらつき chromium 390   保存方式=1 コマ=393 検知=1 変化=[] エラー=[]
+OK ちらつき chromium 390 書体遅れ  保存方式=1 コマ=532 検知=1 変化=[] エラー=[]
+OK ちらつき chromium 390  初めての人 保存方式=1 コマ=402 検知=1 変化=[] エラー=[]
+OK メニューの＋ chromium 390 今 [True, False, True, False, True, False, True, False]
+OK メニューの＋ chromium 390 保存 [True, False, True, False, True, False, True, False]
+OK 機能 chromium 390 言語 今=ja 保存=ja
+OK 機能 chromium 390 メニューの＋ 今=[True, False, True, False, True, False, True, False] 保存=[True, False, True, False, True, False, True, False]
+OK 機能 chromium 390 リンク全部 今=46 931833220 保存=46 931833220
+OK 機能 chromium 390 本文 今=1428 736658163 保存=1428 736658163
+OK 機能 chromium 390 見出し 今=H1キャリア設計面談のエントリー,H3エントリーフォーム,H3エントリーありがとうございました。 保存=H1キャリア設計面談のエントリー,H3エントリーフォーム,H3エントリーありがとうございました。
+OK 機能 chromium 390 画像 今=b-8547-4a18-a12e-9a18db986c1b/wg_logo_official.png株式会社ホワイトグラッシーズ,-d6ac-422e-86c9-a28e5db7fd60/wg_light_company5.jpgホワイトグラッシーズのメンバー5名 保存=b-8547-4a18-a12e-9a18db986c1b/wg_logo_official.png株式会社ホワイトグラッシーズ,-d6ac-422e-86c9-a28e5db7fd60/wg_light_company5.jpgホワイトグラッシーズのメンバー5名
+OK 機能 chromium 390 構造化データ 今=734 保存=734
+OK 機能 chromium 390 固定ボタンとヘッダー 今=['-,15,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-', '-,15,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-', '-,15,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-', '-,15,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,- 保存=['-,15,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-', '-,15,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-', '-,15,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-', '-,15,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-
+OK 機能 chromium 390 計測 今=[] 保存=[]
+OK 機能 chromium 390 戻ったときの位置 今=45 保存=45
+OK 押せるか chromium 390 部品 89 押した 37 変化あり 32 かぶり [] 違い [] エラー []
+OK 見た目 chromium 390 開いた直後 高さ 3938/3938 はみ出し 0 比較 496 違い 0 消えた [] 結果 / 位置 0/0 エラー []
+OK 見た目 chromium 390 メニューの中を開く 高さ 3938/3938 はみ出し 0 比較 518 違い 0 消えた [] 結果 22/22 位置 0/0 エラー []
+OK 見た目 chromium 390 #section-9 高さ 3938/3938 はみ出し 0 比較 496 違い 0 消えた [] 結果 / 位置 67/67 エラー []
+OK 見た目 chromium 360 開いた直後 高さ 3988/3988 はみ出し 0 比較 497 違い 0 消えた [] 結果 / 位置 0/0 エラー []
+OK 見た目 chromium 430 開いた直後 高さ 3947/3947 はみ出し 0 比較 494 違い 0 消えた [] 結果 / 位置 0/0 エラー []
+OK 今までの方式の幅 chromium 320 保存方式=0 隠れたまま=False はみ出し 0 エラー=[]
+OK 今までの方式の幅 chromium 820 保存方式=0 隠れたまま=False はみ出し 0 エラー=[]
+OK 今までの方式の幅 chromium 1280 保存方式=0 隠れたまま=False はみ出し 0 エラー=[]
+OK 今までの方式の幅 chromium 1440 保存方式=0 隠れたまま=False はみ出し 0 エラー=[]
+OK 速さ 390 今 1691ms 保存 1168ms（上限 2500ms）
+不合格 0
+終了 0
