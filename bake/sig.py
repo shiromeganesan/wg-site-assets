@@ -23,5 +23,5 @@ if __name__=='__main__':
       except Exception as e:g=None;print(s,str(e)[:80],file=sys.stderr);time.sleep(3)
     if not g:continue  # 読めなかった記事は次回
     m=M.get(s,{})
-    if '--force' in sys.argv or not(g==m.get('sig') or g==m.get('ng') and m.get('nv')==VH):o.append({'slug':s,'sig':g})
+    if '--force' in sys.argv or not(g==m.get('sig') or g==m.get('ng') and m.get('nv')==VH and m.get('n',1)>=3):o.append({'slug':s,'sig':g})
   print(json.dumps(o))

@@ -29,7 +29,9 @@ for a in A:
     print(k,'は保存データがそろわず、変更なし')
   else:
     # 保存データがそろわなかった（GitHub側の都合など）ときは ng を空にして、次回やり直す
-    M[k]={'v':'','sig':'','ng':a['sig'] if os.path.exists(d+'/lite.js') else '','nv':VH};bad.append(k)
+    # 不合格でも、同じ内容なら3回までは自動でやり直す（sig.py。一覧・トップ・固定ページと同じ）
+    o=M.get(k,{});g=a['sig'] if os.path.exists(d+'/lite.js') else ''
+    M[k]={'v':'','sig':'','ng':g,'nv':VH,'n':o.get('n',1)+1 if g and o.get('ng')==g and o.get('nv')==VH else 1};bad.append(k)
 if not good and not any(os.path.exists(os.path.join(RES,a['slug'],'lite.js')) for a in A):
   # GitHub側の都合で1本も保存できなかった：公開中の分はそのまま残し、次回やり直す
   open(os.path.join(RES,'msg.txt'),'w').write('bake: GitHub側の都合で保存できず（公開中の表示は変更なし）');print('変更なし');sys.exit(0)
