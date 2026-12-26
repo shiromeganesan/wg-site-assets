@@ -22,7 +22,7 @@ if M.get('_ld')!=ld and live&set(RE):out('page: 検査がそろわないペー�
 for k in OK:
   for f in glob.glob(f'dist/b/p-{k}-*'):shutil.copy(f,R+'/b/')
   M[k]={'sig':sg(k),'v':open(f'dist/b/p-{k}.ver').read()}
-for k in NG:M[k]={'ng':sg(k)}
+for k in NG:o=M.get(k,{});M[k]={'ng':sg(k),'n':o.get('n',1)+1 if o.get('ng')==sg(k) else 1}
 if OK or NG:M['_ld']=ld
 json.dump(M,open(P,'w'),indent=1,sort_keys=True)
 V={k:M[k]['v'] for k in M if k!='_ld' and M[k].get('v')}

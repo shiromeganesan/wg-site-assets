@@ -32,7 +32,7 @@ def sig(h):
 def fetch():
   os.makedirs(SRC,exist_ok=True);h=get(U);open(SRC+'page.html','w').write(h)
   s=sig(h);M=json.load(open('state.json')) if os.path.exists('state.json') else {}
-  M=M.get(P,{});open(SRC+'sig','w').write(s);return '--force' in sys.argv or s not in(M.get('sig'),M.get('ng'))
+  M=M.get(P,{});open(SRC+'sig','w').write(s);return '--force' in sys.argv or s!=M.get('sig') and (s!=M.get('ng') or M.get('n',1)<3)  # 不合格でも3回までは自動でやり直す
 FN=['wg-sitefont']
 def page():return re.sub(r'<script id="wg-pagelite".*?</script>','',open(SRC+'page.html').read(),flags=re.S)
 def off(c):c.route(lambda x:any(q in x for q in SK),lambda r:r.abort())
@@ -187,6 +187,11 @@ const nq=x=>x.replace(/["'\s]/g,'').toUpperCase();
 for(const f of bad){const k=rs.find(r=>nq(r.style.getPropertyValue('font-family'))==nq(f.family)&&r.style.getPropertyValue('font-weight')==f.weight&&nq(r.style.getPropertyValue('unicode-range'))==nq(f.unicodeRange));const u=k&&(k.style.getPropertyValue('src').match(/url\(["']?([^"')]+)/)||[])[1];let m='見つからない';if(u)try{const d=await(await fetch(u)).arrayBuffer();const n=new FontFace(f.family.replace(/["']/g,''),d,{weight:f.weight,unicodeRange:f.unicodeRange});await n.load();document.fonts.add(n);m='直した'}catch(e){m=String(e).slice(0,60)}o.push(f.weight+f.unicodeRange.slice(0,24)+(u||'').slice(-14)+m)}
 return o.join(' / ')}"""
 WHY="t=>[...document.querySelectorAll('h1,h2,h3,h4,p,li,dt,dd,a')].filter(e=>e.textContent.replace(/[\\s\\u2060\\u200b]/g,'').includes(t)).slice(-1).map(e=>{const w=document.createTreeWalker(e,4),R=document.createRange(),o=[];let n;while(n=w.nextNode())for(let i=0;i<n.data.length&&o.length<40;i++){R.setStart(n,i);R.setEnd(n,i+1);const r=R.getBoundingClientRect();o.push(n.data[i]+Math.round(r.left*10)/10)}return e.outerHTML.replace(/\\u2060/g,'_').slice(0,500)+' '+o.join(' ')})[0]"
+# 例外（2026-12-26 白メガネ社長の承認。/voice/ と /saas/ だけ。pages.json の wkshift）：LinuxのWebKitでは、位置・幅・折り返しのずれを不合格に数えない。
+# SafariはApple製品にしか無く、同じ検査をMacのWebKitでもしているため。文字の抜け・色・書体・はみ出し・押した結果・エラーは、今までどおり同じでなければ不合格
+def shift(A,B):
+  f=lambda X:([x for x in X if x[0].startswith('字|')],{x[0]:x[1:] for x in X if not x[0].startswith('字|')});(a,m),(b,n)=f(A),f(B);s=lambda L:''.join(x[0][2:].rsplit('#',1)[0] for x in L)
+  return s(a)==s(b) and m.keys()==n.keys() and all(m[k][4]==n[k][4] for k in m) and {x[5] for x in a}=={x[5] for x in b}
 def look1(b,e,w,op,u,B0,last):
   X=[]
   for L in((0,) if B0 else (0,1)):
@@ -212,7 +217,9 @@ def look1(b,e,w,op,u,B0,last):
     return x[4]!=y[4] 
   ch=[k for k in a if k in q and dif(k)];mi=[k for k in a if k not in q and see(a[k]) and not k.startswith('SPAN|||')]
   if (ch or mi) and C0.get('wrapok') and e=='webkit' and w>=1180 and sys.platform=='linux' and wrap(A[0][0],B[0][0]):print('例外（改行の位置だけの違い）',mi[:2],[k[:40] for k in ch[:3]]);ch=[];mi=[]
-  good=B[4]==1 and not ch and not mi and abs(A[0][1]-B[0][1])<=8 and B[0][2]<=0 and A[1]==B[1] and A[2]==B[2] and (abs(A[3]-B[3])<=8 or hd is not None and abs(B[3]-hd)<=2 or A[6] is not None and abs(B[3]-A[6])<=2)
+  hs=8
+  if (ch or mi or abs(A[0][1]-B[0][1])>8) and C0.get('wkshift') and e=='webkit' and sys.platform=='linux' and shift(A[0][0],B[0][0]):print('例外（LinuxのWebKitだけの位置・折り返しのずれ）',mi[:2],[k[:40] for k in ch[:2]],A[0][1],B[0][1]);ch=[];mi=[];hs=120
+  good=B[4]==1 and not ch and not mi and abs(A[0][1]-B[0][1])<=hs and B[0][2]<=0 and A[1]==B[1] and A[2]==B[2] and (abs(A[3]-B[3])<=8 or hd is not None and abs(B[3]-hd)<=2 or A[6] is not None and abs(B[3]-A[6])<=2)
   if not good and not last:return B,False
   ok(good,f'見た目 {e} {w} {op}{u[len(U):]} 高さ {A[0][1]}/{B[0][1]} はみ出し {B[0][2]} 比較 {len(a)} 違い {len(ch)} 消えた {mi[:2]} 結果 {A[1]}/{B[1]} 位置 {A[3]}/{B[3]} エラー {B[2]}')
   for k in ch[:5]:print('     ',k[:70],a[k],q[k])

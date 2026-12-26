@@ -17,6 +17,7 @@
   "t": "a"
  },
  "voice": {
+  "wkshift": 1,
   "u": "voice/",
   "t": "a"
  },
@@ -48,6 +49,7 @@
   "t": "a"
  },
  "saas": {
+  "wkshift": 1,
   "u": "saas/",
   "t": "a"
  },
