@@ -83,7 +83,7 @@ def diff(A,B):
     if k.startswith('A|') and not k.startswith('A||') and not(a and b):continue
     if a and b and len(a)==len(b)==3 and a[0]==b[0] and None not in(a[2],b[2]) and abs(a[2]-b[2])<=60:continue
     # 下の固定ボタンの出し入れは、上の「固定ボタン」の項目で位置を決めて確かめている。ここでは押す順番で変わるので、見えない側があれば数えない
-    if k.startswith('A|') and re.search(r'/(entry|business)/?[#?]?[^|]*#\d+$',k) and a and b and '見えない' in(a[0],b[0]):continue
+    if k.startswith('A|') and (re.search(r'/(entry|business)/?[#?]?[^|]*#\d+$',k) or '採用について相談する|#section-' in k) and a and b and '見えない' in(a[0],b[0]):continue
     if a!=b:D.append([k,a,b])
   return D
 
