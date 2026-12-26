@@ -1,0 +1,52 @@
+name: nightly
+# 速い表示の検査（bake→list→top→page）を、夜中に1日1回だけ、1本ずつ順番に動かす（2026-12-27 白メガネ社長）。
+# 急ぐときは、bake・list・top・page をそれぞれ手動で起動する（Actions の Run workflow）。4本まとめて動かすときは、この nightly を手動で起動する。
+# GitHubの時刻起動は数時間遅れたり抜けたりするため、1:07〜5:37に30分おきの枠を置き、その日の1回目だけが動く。2回目からは何もせず終わる。
+on:
+  schedule:
+    - cron: '7,37 16-20 * * *'   # 1:07〜5:37（日本時間）
+  workflow_dispatch:
+permissions: { contents: read, actions: write }
+env: { GH_TOKEN: '${{ github.token }}', GH_REPO: '${{ github.repository }}' }
+jobs:
+  start:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency: { group: nightly-start, cancel-in-progress: false }
+    outputs: { go: '${{ steps.s.outputs.go }}' }
+    steps:
+      - uses: actions/checkout@v4
+      - id: s
+        run: bash tools/nightly.sh start "${{ github.event_name }}" | tee -a $GITHUB_OUTPUT
+  bake:
+    needs: start
+    if: needs.start.outputs.go == '1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash tools/nightly.sh wait bake
+  list:
+    needs: [start, bake]
+    if: ${{ !cancelled() && needs.start.outputs.go == '1' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash tools/nightly.sh run list
+  top:
+    needs: [start, list]
+    if: ${{ !cancelled() && needs.start.outputs.go == '1' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash tools/nightly.sh run top
+  page:
+    needs: [start, top]
+    if: ${{ !cancelled() && needs.start.outputs.go == '1' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash tools/nightly.sh run page
