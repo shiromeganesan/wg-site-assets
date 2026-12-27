@@ -37,7 +37,7 @@ FN=['wg-sitefont']
 def page():return re.sub(r'<script id="wg-pagelite".*?</script>','',open(SRC+'page.html').read(),flags=re.S)
 def off(c):c.route(lambda x:any(q in x for q in SK),lambda r:r.abort())
 def pin(c):
-  for f,ty in(('site-font.js',JS),):
+  for f,ty in(('site-font.js',JS),('forms/csform.js',JS),('forms/cxpage.js',JS)):
     def z(f=f,ty=ty):c.route(lambda x:'wg-site-assets/'+f in x,lambda r:r.fulfill(path=os.path.join(ROOT,f),headers={'access-control-allow-origin':'*','content-type':ty}))
     z()
 J="""()=>{const D=document,c=D.body.cloneNode(true);/* 申し込みフォームは、開くたびに組み立てて動きを付ける。改行・書体などの見た目だけを別に保存して、あとから写す */const fm=[];c.querySelectorAll('#wgent-slot,#wgbiz-slot,#wgcs-slot,#wgrec-slot').forEach(e=>{e.querySelectorAll('.g-recaptcha').forEach(x=>{x.innerHTML=''});if(e.children.length)fm.push([e.id,e.innerHTML.replace(/ data-bk="\\d+"/g,''),e.className,e.getAttribute('style')||'']);e.innerHTML='';[...e.attributes].forEach(a=>{if(/^data-/.test(a.name)&&a.name!='data-bk')e.removeAttribute(a.name)})});c.querySelectorAll('script:not([type="application/ld+json"])').forEach(x=>x.remove());[...c.querySelectorAll('*')].forEach(e=>{/* スクロールで出る演出の印は、開くたびにペライチが付けるので保存しない */['data-aos','data-aos-duration','data-aos-easing','data-aos-delay'].forEach(k=>e.removeAttribute(k));if(/aos-/.test(e.className)&&e.classList){e.classList.remove('aos-init','aos-animate')}});c.querySelectorAll('.wgelp-fab').forEach(e=>e.remove());/* フォームが自分で足すボタン */c.querySelectorAll('svg wbr').forEach(e=>e.remove());/* 図（SVG）の中の改行の目印は、読み直すと後ろの文字を飲み込んで消してしまう */const sl=[];[...c.querySelectorAll('p p,p div,p ul,p ol,p table,p section,p h2,p h3,p dl,a a')].reverse().forEach(e=>{const k=D.createElement('i');k.setAttribute('data-wgslot',sl.length);sl.push(e.outerHTML);e.replaceWith(k)});const secs=[...c.children].filter(s=>!/^(STYLE|SCRIPT|LINK|NOSCRIPT|IFRAME)$/.test(s.tagName)).map(s=>({t:s.tagName,i:s.id,a:[...s.attributes].filter(x=>x.name!='id'&&x.name!='data-bk').map(x=>[x.name,x.value]),h:s.innerHTML}));return {fm,sl,rt:secs.filter(s=>{const q=D.createElement('div');q.innerHTML=s.h;return q.innerHTML!==s.h}).map(s=>s.i),secs,st:[...D.head.querySelectorAll('style'),...[...D.body.children].filter(x=>x.tagName=='STYLE')].map(x=>[x.id,x.textContent]),html:D.documentElement.className,body:[...D.body.attributes].map(x=>[x.name,x.value])}}"""
@@ -242,7 +242,7 @@ def func1(b,e,w):
     c=ctx(b,w,L,init="window.__g=[];window.dataLayer=window.dataLayer||[];const _p=dataLayer.push;dataLayer.push=function(a){try{if(a&&a[0]=='event')__g.push(a[1]+JSON.stringify(a[2]||{}).slice(0,80))}catch(e){}return _p.apply(this,arguments)}")
     g=c.new_page();go(g);g.wait_for_timeout(5500);o={};o['言語']=g.evaluate('document.documentElement.lang')
     if w>=769:g.evaluate('scrollTo(0,1500)');g.wait_for_timeout(900);o['下に進んだときのヘッダーの高さ']=settle(g,'.p-header-fixed');g.evaluate('scrollTo(0,0)');g.wait_for_timeout(700)
-    if w<600:o['メニューの＋']=plus(g);ok(o['メニューの＋'] and o['メニューの＋']==[True,False]*(len(o['メニューの＋'])//2),f'メニューの＋ {e} {w} {"保存" if L else "今"} {o["メニューの＋"]}');g.evaluate('window.__g=[]')
+    if w<600:o['メニューの＋']=plus(g);ok(not any(o['メニューの＋']) if C0.get('nomenu') else o['メニューの＋'] and o['メニューの＋']==[True,False]*(len(o['メニューの＋'])//2),f'メニューの＋ {e} {w} {"保存" if L else "今"} {o["メニューの＋"]}');g.evaluate('window.__g=[]')
     o['リンク全部']=g.evaluate("(()=>{const l=[...document.querySelectorAll('body a')].map(a=>a.getAttribute('href')+(a.target||''));return l.length+' '+l.join().split('').reduce((h,c)=>(h*33+c.charCodeAt(0))>>>0,5381)})()")
     o['本文']=g.evaluate("(()=>{const t=document.body.innerText.replace(/[\\s\\u2060\\u200b]/g,'');return t.length+' '+t.split('').reduce((h,c)=>(h*33+c.charCodeAt(0))>>>0,5381)})()")
     o['見出し']=g.evaluate("[...document.querySelectorAll('h1,h2,h3')].map(x=>x.tagName+x.textContent.replace(/[\\s\\u2060\\u200b]/g,'')).join()")
@@ -275,7 +275,7 @@ def speed(b,w,th,lim):
 # 押せる部品を全部押して、今までの方式と同じ反応か（bake/press.py）
 def pushes(b,e,w):
   def once(L):
-    c=ctx(b,w,L);press.guard(c);g=c.new_page();er=[];g.on('pageerror',lambda x:er.append(str(x)[:90]));go(g);g.wait_for_timeout(5500);L and not g.evaluate('window.__wgLitePage') and er.append('保存方式で開けていない');r=press.run(g,w<600);c.close();return r,er
+    c=ctx(b,w,L);press.guard(c);g=c.new_page();er=[];g.on('pageerror',lambda x:er.append(str(x)[:90]));go(g);g.wait_for_timeout(5500);L and not g.evaluate('window.__wgLitePage') and er.append('保存方式で開けていない');r=press.run(g,w<600,C0.get('skip',''));c.close();return r,er
   D,er,n,m,v,kb=press.check(once)
   ok(not D and not er and n>5 and m>0,f'押せるか {e} {w} 部品 {n} 押した {m} 変化あり {v} かぶり {kb[:4]} 違い {json.dumps(D[:5],ensure_ascii=False)[:900]} エラー {er}')
 # 申し込みフォーム：実際に入力・送信して、エラー表示と送信内容が今までの方式と同じか（送信は止めて、中身だけ見る）
@@ -353,4 +353,5 @@ if __name__=='__main__':
   if a=='compile':compile_()
   if a=='verify':
     if C0.get('form'):form(sys.argv[2].split(','))
+    if C0.get('steps'):import steps;steps.main(sys.argv[2].split(','))
     verify(sys.argv[2].split(','),'--nospeed' not in sys.argv)

@@ -106,5 +106,22 @@
  "ad-ops": {
   "u": "ad-ops/",
   "t": "a"
+ },
+ "career-sheet": {
+  "nomenu": 1,
+  "steps": 1,
+  "u": "career-sheet/",
+  "t": "a",
+  "dep": [
+   "forms/csform.js"
+  ]
+ },
+ "customer-experience": {
+  "skip": "LINEで送る|Messengerで送る",
+  "u": "customer-experience/",
+  "t": "a",
+  "dep": [
+   "forms/cxpage.js"
+  ]
  }
 }
