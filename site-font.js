@@ -298,3 +298,5 @@ function go(){f();var o=new MutationObserver(f);o.observe(document.documentEleme
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()})();
 
 /* 20261226 初回電話ヒアリングに統一（保存方式を作り直すための印） */
+
+/* field gothic 1227：入力欄・プルダウンの文字（選んだあとの表示・記入例を含む）をゴシックに。本文・ラベルと同じ書体。保存方式のページにもすぐ効くよう、wg-sitefont-css とは別の style にする。マガジンの記事内（.wgmz）は mz.css に任せる（2026-12-27 白メガネ社長） */(function(){if(document.getElementById('wg-field-g'))return;var r=document.head||document.documentElement;if(!r)return;var s=document.createElement('style');s.id='wg-field-g';s.textContent='html body :is(select,input,textarea):not(#wgz0):not(#wgz1):not(.wgmz *),html body :is(select,input,textarea):not(#wgz0):not(#wgz1):not(.wgmz *)::placeholder,html body select:not(#wgz0):not(#wgz1):not(.wgmz *) :is(option,optgroup){font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic Medium","Yu Gothic",YuGothic,Meiryo,"Noto Sans CJK JP",sans-serif!important}';r.appendChild(s)})();
