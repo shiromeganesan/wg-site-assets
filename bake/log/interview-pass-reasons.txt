@@ -29,15 +29,15 @@ No user sessions are running outdated binaries.
 No VM guests are running outdated hypervisor (qemu) binaries on this host.
 func 63 KB / mz.js 224 KB
 いいね 13
-c-pc 235 KB gz 41 keys 0 hc ['wg-fh0']
+c-pc 236 KB gz 41 keys 0 hc ['wg-fh0']
 w-sp 244 KB gz 43 keys 2 hc ['wg-fh0', 'wgjbr']
 w-pc 243 KB gz 43 keys 0 hc ['wg-fh0', 'wgjbr']
-c-sp 236 KB gz 41 keys 2 hc ['wg-fh0']
+c-sp 237 KB gz 41 keys 2 hc ['wg-fh0']
 明朝の文字数 213
 500 56 KB
 700 57 KB
 lite.js 141 KB
-OK ちらつき chromium 390  保存方式=1 コマ=360 検知=1 変化=[]
+OK ちらつき chromium 390  保存方式=1 コマ=359 検知=1 変化=[]
 OK ちらつき chromium 390 書体遅れ 保存方式=1 コマ=539 検知=1 変化=[]
 OK メニューの＋ chromium 390 今 [True, False, True, False, True, False, True, False]
 OK 自己診断のボタン chromium 390 今
@@ -58,8 +58,8 @@ OK 機能 chromium 390 計測 今=['magazine_like', 'magazine_mid_choice', 'maga
 OK 機能 chromium 390 エラー 今=[] 保存=[]
 OK 押せるか chromium 390 部品 201 押した 21 変化あり 19 かぶり [] 違い [] エラー []
 OK 見た目 chromium 390 高さ 29220/29220 はみ出し 0 比較 1203 消えた [] 違い 0
-OK ちらつき chromium 1280  保存方式=1 コマ=359 検知=1 変化=[]
-OK ちらつき chromium 1280 書体遅れ 保存方式=1 コマ=539 検知=1 変化=[]
+OK ちらつき chromium 1280  保存方式=1 コマ=358 検知=1 変化=[]
+OK ちらつき chromium 1280 書体遅れ 保存方式=1 コマ=538 検知=1 変化=[]
 OK 自己診断のボタン chromium 1280 今
 OK 自己診断のボタン chromium 1280 保存
 OK 機能 chromium 1280 いいね 今=[True, ['up'], True] 保存=[True, ['up'], True]
@@ -76,10 +76,10 @@ OK 機能 chromium 1280 計測 今=['magazine_like', 'magazine_mid_choice', 'mag
 OK 機能 chromium 1280 エラー 今=[] 保存=[]
 OK 押せるか chromium 1280 部品 201 押した 25 変化あり 22 かぶり [] 違い [] エラー []
 OK 見た目 chromium 1280 高さ 20431/20431 はみ出し 0 比較 1203 消えた [] 違い 0
-OK 速さ 390 今 2814ms 保存 1438ms（上限 2000ms）
-OK 速さ 1280 今 2010ms 保存 1165ms（上限 2000ms）
-OK ちらつき webkit 390  保存方式=1 コマ=289 検知=1 変化=[]
-OK ちらつき webkit 390 書体遅れ 保存方式=1 コマ=507 検知=1 変化=[]
+OK 速さ 390 今 3432ms 保存 1610ms（上限 2000ms）
+OK 速さ 1280 今 2203ms 保存 1220ms（上限 2000ms）
+OK ちらつき webkit 390  保存方式=1 コマ=255 検知=1 変化=[]
+OK ちらつき webkit 390 書体遅れ 保存方式=1 コマ=503 検知=1 変化=[]
 OK メニューの＋ webkit 390 今 [True, False, True, False, True, False, True, False]
 OK 自己診断のボタン webkit 390 今
 OK メニューの＋ webkit 390 保存 [True, False, True, False, True, False, True, False]
@@ -99,8 +99,8 @@ OK 機能 webkit 390 計測 今=['magazine_like', 'magazine_mid_choice', 'magazi
 OK 機能 webkit 390 エラー 今=[] 保存=[]
 OK 押せるか webkit 390 部品 201 押した 21 変化あり 19 かぶり [] 違い [] エラー []
 OK 見た目 webkit 390 高さ 29424/29424 はみ出し 0 比較 1203 消えた [] 違い 0
-OK ちらつき webkit 1280  保存方式=1 コマ=331 検知=1 変化=[]
-OK ちらつき webkit 1280 書体遅れ 保存方式=1 コマ=507 検知=1 変化=[]
+OK ちらつき webkit 1280  保存方式=1 コマ=319 検知=1 変化=[]
+OK ちらつき webkit 1280 書体遅れ 保存方式=1 コマ=501 検知=1 変化=[]
 OK 自己診断のボタン webkit 1280 今
 OK 自己診断のボタン webkit 1280 保存
 OK 機能 webkit 1280 いいね 今=[True, ['up'], True] 保存=[True, ['up'], True]
@@ -115,42 +115,6 @@ OK 機能 webkit 1280 自己診断を押す 今=[] 保存=[]
 OK 機能 webkit 1280 4択 今=[4, 'true', 'ご経験と年収をうかがい、業界の相場で見た今の立ち位置と、次に狙える選択肢を一緒に整理します。'] 保存=[4, 'true', 'ご経験と年収をうかがい、業界の相場で見た今の立ち位置と、次に狙える選択肢を一緒に整理します。']
 OK 機能 webkit 1280 計測 今=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth'] 保存=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth']
 OK 機能 webkit 1280 エラー 今=[] 保存=[]
-Traceback (most recent call last):
-  File "/home/runner/work/wg-site-assets/wg-site-assets/bake/verify.py", line 107, in <module>
-    func(b,eng,w);pushes(b,eng,w);look(b,eng,w)
-                  ^^^^^^^^^^^^^^^
-  File "/home/runner/work/wg-site-assets/wg-site-assets/bake/verify.py", line 72, in pushes
-    D,er,n,m,v,kb=press.check(once)
-                  ^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/wg-site-assets/wg-site-assets/bake/press.py", line 94, in check
-    (A,ea),(B,eb)=once(0),once(1);D={d[0]:d for d in diff(A,B)};K=D if K is None else {k:D[k] for k in K if k in D};er=[x for x in eb if x not in ea]
-                  ^^^^^^^
-  File "/home/runner/work/wg-site-assets/wg-site-assets/bake/verify.py", line 71, in once
-    c=ctx(b,w,L);press.guard(c);g=c.new_page();er=[];g.on('pageerror',lambda e:er.append(str(e)[:90]));go(g);g.wait_for_timeout(5000);r=press.run(g,w<600);c.close();return r,er
-                                                                                                                                        ^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/wg-site-assets/wg-site-assets/bake/press.py", line 60, in run
-    z=g.evaluate(Y,i);n=n+1 if z==y else 0;y=z
-      ^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/sync_api/_generated.py", line 17106, in evaluate
-    self._sync(
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/_sync_base.py", line 125, in _sync
-    return task.result()
-           ^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/page.py", line 895, in evaluate
-    return await self._main_frame.evaluate(expression=expression, arg=arg)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/frame.py", line 380, in evaluate
-    result = await self._channel.evaluateExpression(
-             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py", line 410, in _mapped
-    return mapper(await awaitable)
-                  ^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py", line 394, in finish
-    raise e from None
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py", line 353, in finish
-    result = await zone.run_async(lambda: awaitable)
-             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/utils/zones.py", line 58, in run_async
-    return await func()
-           ^^^^^^^^^^^^
-playwright._impl._errors.Error: Page.evaluate: ReferenceError: Can't find variable: __P
+OK 押せるか webkit 1280 部品 201 押した 25 変化あり 22 かぶり [] 違い [] エラー []
+OK 見た目 webkit 1280 高さ 20489/20489 はみ出し 0 比較 1203 消えた [] 違い 0
+結果 すべてOK
