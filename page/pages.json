@@ -121,7 +121,8 @@
   "u": "customer-experience/",
   "t": "a",
   "dep": [
-   "forms/cxpage.js"
+   "forms/cxpage.js",
+   "ig-site/cx_dm.html"
   ]
  }
 }
