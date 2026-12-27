@@ -102,5 +102,9 @@
  "scout": {
   "u": "scout/",
   "t": "a"
+ },
+ "ad-ops": {
+  "u": "ad-ops/",
+  "t": "a"
  }
 }
