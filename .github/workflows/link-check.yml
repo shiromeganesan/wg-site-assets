@@ -1,10 +1,10 @@
 name: link-check
-# リンクの点検（2026-12-26 白メガネ社長）。リンク内の一部だけ色が違う・かっこの片方だけがリンクに入る・空のリンクを、
+# リンク切れ（12/27に追加。tools/deadlink.py）と、リンクの見た目の点検（2026-12-26 白メガネ社長）。リンク内の一部だけ色が違う・かっこの片方だけがリンクに入る・空のリンクを、
 # 全ページ×PC・スマホ（iPhoneと同じWebKit）で確かめる。毎朝1回と、共通ファイルを変えたときに動く。NGなら失敗になり、GitHubからメールが届く。
 on:
   push:
     branches: [main]
-    paths: ['mz.js','mz.css','site-font.js','tools/linkcheck.py','.github/workflows/link-check.yml']
+    paths: ['mz.js','mz.css','site-font.js','tools/linkcheck.py','tools/deadlink.py','.github/workflows/link-check.yml']
   schedule:
     - cron: '10 21 * * *'   # 毎日 6:10（日本時間）
   workflow_dispatch:
@@ -23,3 +23,6 @@ jobs:
         if: github.event_name == 'push'
         run: sleep 150
       - run: python3 tools/linkcheck.py --webkit
+      - name: リンク切れ
+        if: always()
+        run: python3 tools/deadlink.py
