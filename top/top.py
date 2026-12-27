@@ -152,6 +152,8 @@ def look(b,e,w,op,u=U):
 def old(b,e,w):
   c=ctx(b,w,1);g=c.new_page();er=[];g.on('pageerror',lambda x:er.append(str(x)[:80]));go(g);g.wait_for_timeout(6000);l=g.evaluate('window.__wgLiteTop||0');v=g.evaluate("document.documentElement.hasAttribute('data-wglh')||getComputedStyle(document.body).opacity!='1'");x=g.evaluate('document.documentElement.scrollWidth-innerWidth');c.close()
   ok(l==0 and not v and x<=0 and not er,f'今までの方式の幅 {e} {w} 保存方式={l} 隠れたまま={v} はみ出し {x} エラー={er}')
+# 不合格の原因を調べるための記録（合否には使わない）：冒頭の区画の部品ごとの高さ・文字の大きさ・書体（IntelのMacのChromiumで、今までの方式の側だけ高さが3〜4px変わるため。2026-12-27）
+HERO='''()=>[...document.querySelectorAll('#wgx-hero *')].filter(e=>e.offsetHeight&&!e.closest('svg')).map(e=>{const s=getComputedStyle(e);return e.tagName+'.'+String(e.className).slice(0,30)+' '+Math.round(e.getBoundingClientRect().height*10)/10+' '+s.fontSize+'/'+s.lineHeight+' '+s.fontFamily.slice(0,18)+' '+e.textContent.trim().slice(0,8)})'''
 def look1(b,e,w,op,u,B0,last):
   X=[]
   for L in((0,) if B0 else (0,1)):
@@ -159,7 +161,7 @@ def look1(b,e,w,op,u,B0,last):
     g.add_style_tag(content='.mz-card{content-visibility:visible!important}*{animation:none!important;transition:none!important}');r=g.evaluate(OPS[op]) if OPS.get(op) else ''
     hd=g.evaluate("Math.round(document.getElementById('section-93').getBoundingClientRect().height)") if u!=U else None  # 保存の側が、ヘッダーのすぐ下（本来の位置）に止まっていればよい。今までの方式は、縮む途中で決まって最大22pxずれることがある
     y=g.evaluate("i=>Math.round(document.getElementById(i).getBoundingClientRect().top)",u.split('#')[1]) if u!=U else 0  # ページ内リンクは、行き先の区画が画面のどこに出るかで比べる（ページの高さは今までの方式では開くたびに変わる）
-    g.evaluate("async()=>{for(let y=0;y<document.documentElement.scrollHeight;y+=700){scrollTo(0,y);await new Promise(r=>setTimeout(r,120))}scrollTo(0,0)}");g.wait_for_timeout(900);X.append((g.evaluate(JV),r,er,y,g.evaluate('window.__wgLiteTop||0')));c.close()
+    g.evaluate("async()=>{for(let y=0;y<document.documentElement.scrollHeight;y+=700){scrollTo(0,y);await new Promise(r=>setTimeout(r,120))}scrollTo(0,0)}");g.wait_for_timeout(900);X.append((g.evaluate(JV),r,er,y,g.evaluate('window.__wgLiteTop||0'),g.evaluate(HERO)));c.close()
   A,B=(X[0],B0) if B0 else X;a={x[0]:x[1:] for x in A[0][0]};q={x[0]:x[1:] for x in B[0][0]};see=lambda t:t[2]*t[3]>0
   # 日付の文字の大きさは、今までの方式では開くたびに12pxと13pxが入れ替わることがあるため、カードの日付は位置と大きさ（2pxまで）で比べる
   def dif(k):
@@ -172,6 +174,7 @@ def look1(b,e,w,op,u,B0,last):
   if not good and not last:return B,False
   ok(good,f'見た目 {e} {w} {op}{u[len(U):]} 高さ {A[0][1]}/{B[0][1]} はみ出し {B[0][2]} 比較 {len(a)} 違い {len(ch)} 消えた {mi[:2]} 結果 {A[1]}/{B[1]} 位置 {A[3]}/{B[3]} エラー {B[2]}')
   for k in ch[:5]:print('     ',k[:70],a[k],q[k])
+  if not good:print('      冒頭の内訳（今→保存）',[(x,y) for x,y in zip(A[5],B[5]) if x!=y][:8],len(A[5]),len(B[5]))
   return B,True
 def func1(b,e,w):
   R=[]
