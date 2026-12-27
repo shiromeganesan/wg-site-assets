@@ -169,8 +169,14 @@ def func(b,e,w):
     if w>=769:g.evaluate('scrollTo(0,1500)');g.wait_for_timeout(900);o['下に進んだときのヘッダーの高さ']=settle(g,'section-27');g.evaluate('scrollTo(0,0)');g.wait_for_timeout(700)
     if w<600:o['メニューの＋']=plus(g);ok(o['メニューの＋'] and o['メニューの＋']==[True,False]*(len(o['メニューの＋'])//2),f'メニューの＋ {e} {w} {"保存" if L else "今"} {o["メニューの＋"]}');g.evaluate('window.__g=[]')
     q="(()=>{const e=document.querySelectorAll('.mz-cl');return [e.length,e[1].classList.contains('on'),e[1].textContent.trim(),e[1].getAttribute('aria-pressed')]})()"
-    o['いいね前']=g.evaluate(q);g.evaluate("document.querySelectorAll('.mz-cl')[1].click()");g.wait_for_timeout(700);o['いいね']=[g.evaluate(q),n[:],g.url]
-    g.evaluate("document.querySelectorAll('.mz-cl')[1].click()");g.wait_for_timeout(700);o['いいね取消']=[g.evaluate(q),n[:]]
+    # 押したあと、件数の応答（検査では17で固定）が画面に出るまで待って読む（最長6秒。遅い検査機で、応答の前の数を読んで不合格になったため。2026-12-27）。出なければそのまま比べるので、反映されない不具合は不合格になる
+    def lk():
+      g.wait_for_timeout(700)
+      for _ in range(53):
+        if g.evaluate(q)[2]=='17':break
+        g.wait_for_timeout(100)
+    o['いいね前']=g.evaluate(q);g.evaluate("document.querySelectorAll('.mz-cl')[1].click()");lk();o['いいね']=[g.evaluate(q),n[:],g.url]
+    g.evaluate("document.querySelectorAll('.mz-cl')[1].click()");lk();o['いいね取消']=[g.evaluate(q),n[:]]
     o['カード']=g.evaluate("[...document.querySelectorAll('a.mz-card')].map(a=>a.getAttribute('href')).join()");o['順位']=g.evaluate("[...document.querySelectorAll('.mz-pick a')].map(a=>a.getAttribute('href')+a.textContent.replace(/[\\s\\u2060]/g,'')).join()")
     o['構造化データ']=g.evaluate("[...document.querySelectorAll('script[type=\"application/ld+json\"]')].map(s=>s.textContent.length).join()")
     o['リンク全部']=g.evaluate("(()=>{const l=[...document.querySelectorAll('[id^=section-] a')].map(a=>a.getAttribute('href')+(a.target||''));return l.length+' '+l.join().split('').reduce((h,c)=>(h*33+c.charCodeAt(0))>>>0,5381)})()")
