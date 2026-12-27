@@ -29,8 +29,8 @@ No user sessions are running outdated binaries.
 No VM guests are running outdated hypervisor (qemu) binaries on this host.
 func 63 KB / mz.js 224 KB
 いいね 5
-c-pc 179 KB gz 35 keys 0 hc ['wg-fh0']
-w-sp 187 KB gz 36 keys 3 hc ['wg-fh0', 'wgjbr']
+c-pc 178 KB gz 34 keys 0 hc ['wg-fh0']
+w-sp 188 KB gz 36 keys 3 hc ['wg-fh0', 'wgjbr']
 w-pc 185 KB gz 36 keys 0 hc ['wg-fh0', 'wgjbr']
 c-sp 181 KB gz 35 keys 3 hc ['wg-fh0']
 明朝の文字数 203
@@ -58,7 +58,7 @@ OK 機能 chromium 390 計測 今=['magazine_like', 'magazine_mid_choice', 'maga
 OK 機能 chromium 390 エラー 今=[] 保存=[]
 OK 押せるか chromium 390 部品 190 押した 18 変化あり 16 かぶり [] 違い [] エラー []
 OK 見た目 chromium 390 高さ 20955/20955 はみ出し 0 比較 775 消えた [] 違い 0
-OK ちらつき chromium 1280  保存方式=1 コマ=359 検知=1 変化=[]
+OK ちらつき chromium 1280  保存方式=1 コマ=360 検知=1 変化=[]
 OK ちらつき chromium 1280 書体遅れ 保存方式=1 コマ=539 検知=1 変化=[]
 OK 自己診断のボタン chromium 1280 今
 OK 自己診断のボタン chromium 1280 保存
@@ -76,10 +76,10 @@ OK 機能 chromium 1280 計測 今=['magazine_like', 'magazine_mid_choice', 'mag
 OK 機能 chromium 1280 エラー 今=[] 保存=[]
 OK 押せるか chromium 1280 部品 190 押した 22 変化あり 19 かぶり [] 違い [] エラー []
 OK 見た目 chromium 1280 高さ 13658/13658 はみ出し 0 比較 775 消えた [] 違い 0
-OK 速さ 390 今 2585ms 保存 1529ms（上限 2000ms）
-OK 速さ 1280 今 1894ms 保存 1257ms（上限 2000ms）
-OK ちらつき webkit 390  保存方式=1 コマ=286 検知=1 変化=[]
-OK ちらつき webkit 390 書体遅れ 保存方式=1 コマ=507 検知=1 変化=[]
+OK 速さ 390 今 1903ms 保存 1282ms（上限 2000ms）
+OK 速さ 1280 今 1461ms 保存 822ms（上限 2000ms）
+OK ちらつき webkit 390  保存方式=1 コマ=292 検知=1 変化=[]
+OK ちらつき webkit 390 書体遅れ 保存方式=1 コマ=511 検知=1 変化=[]
 OK メニューの＋ webkit 390 今 [True, False, True, False, True, False, True, False]
 OK 自己診断のボタン webkit 390 今
 OK メニューの＋ webkit 390 保存 [True, False, True, False, True, False, True, False]
@@ -100,7 +100,7 @@ OK 機能 webkit 390 エラー 今=[] 保存=[]
 OK 押せるか webkit 390 部品 190 押した 18 変化あり 16 かぶり [] 違い [] エラー []
 OK 見た目 webkit 390 高さ 20955/20955 はみ出し 0 比較 775 消えた [] 違い 0
 OK ちらつき webkit 1280  保存方式=1 コマ=325 検知=1 変化=[]
-OK ちらつき webkit 1280 書体遅れ 保存方式=1 コマ=510 検知=1 変化=[]
+OK ちらつき webkit 1280 書体遅れ 保存方式=1 コマ=509 検知=1 変化=[]
 OK 自己診断のボタン webkit 1280 今
 OK 自己診断のボタン webkit 1280 保存
 OK 機能 webkit 1280 いいね 今=[True, ['up'], True] 保存=[True, ['up'], True]

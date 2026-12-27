@@ -32,13 +32,13 @@ func 63 KB / mz.js 224 KB
 c-pc 200 KB gz 38 keys 0 hc ['wg-fh0']
 w-sp 212 KB gz 40 keys 6 hc ['wg-fh0', 'wgjbr']
 w-pc 208 KB gz 40 keys 0 hc ['wg-fh0', 'wgjbr']
-c-sp 205 KB gz 38 keys 6 hc ['wg-fh0']
+c-sp 204 KB gz 38 keys 6 hc ['wg-fh0']
 明朝の文字数 207
 500 53 KB
 700 54 KB
 lite.js 141 KB
 OK ちらつき chromium 390  保存方式=1 コマ=360 検知=1 変化=[]
-OK ちらつき chromium 390 書体遅れ 保存方式=1 コマ=539 検知=1 変化=[]
+OK ちらつき chromium 390 書体遅れ 保存方式=1 コマ=540 検知=1 変化=[]
 OK メニューの＋ chromium 390 今 [True, False, True, False, True, False, True, False]
 OK 自己診断のボタン chromium 390 今
 OK メニューの＋ chromium 390 保存 [True, False, True, False, True, False, True, False]
@@ -58,8 +58,8 @@ OK 機能 chromium 390 計測 今=['magazine_like', 'magazine_mid_choice', 'maga
 OK 機能 chromium 390 エラー 今=[] 保存=[]
 OK 押せるか chromium 390 部品 188 押した 18 変化あり 16 かぶり [] 違い [] エラー []
 OK 見た目 chromium 390 高さ 21403/21403 はみ出し 0 比較 917 消えた [] 違い 0
-OK ちらつき chromium 1280  保存方式=1 コマ=359 検知=1 変化=[]
-OK ちらつき chromium 1280 書体遅れ 保存方式=1 コマ=539 検知=1 変化=[]
+OK ちらつき chromium 1280  保存方式=1 コマ=360 検知=1 変化=[]
+OK ちらつき chromium 1280 書体遅れ 保存方式=1 コマ=540 検知=1 変化=[]
 OK 自己診断のボタン chromium 1280 今
 OK 自己診断のボタン chromium 1280 保存
 OK 機能 chromium 1280 いいね 今=[True, ['up'], True] 保存=[True, ['up'], True]
@@ -77,10 +77,10 @@ OK 機能 chromium 1280 エラー 今=[] 保存=[]
 OK 押せるか chromium 1280 部品 188 押した 22 変化あり 19 かぶり [] 違い [] エラー []
 OK 見た目 chromium 1280 高さ 15622/15622 はみ出し 0 比較 917 消えた [] 違い 1
       ('P||2029年までの伸び（予測）#1', [333, 1953, 92, 46], [307, 1953, 145, 46], [])
-OK 速さ 390 今 2710ms 保存 1304ms（上限 2000ms）
-OK 速さ 1280 今 1774ms 保存 1135ms（上限 2000ms）
-OK ちらつき webkit 390  保存方式=1 コマ=285 検知=1 変化=[]
-OK ちらつき webkit 390 書体遅れ 保存方式=1 コマ=505 検知=1 変化=[]
+OK 速さ 390 今 2010ms 保存 995ms（上限 2000ms）
+OK 速さ 1280 今 1294ms 保存 770ms（上限 2000ms）
+OK ちらつき webkit 390  保存方式=1 コマ=299 検知=1 変化=[]
+OK ちらつき webkit 390 書体遅れ 保存方式=1 コマ=515 検知=1 変化=[]
 OK メニューの＋ webkit 390 今 [True, False, True, False, True, False, True, False]
 OK 自己診断のボタン webkit 390 今
 OK メニューの＋ webkit 390 保存 [True, False, True, False, True, False, True, False]
@@ -105,8 +105,8 @@ OK 見た目 webkit 390 高さ 21373/21495 はみ出し 0 比較 917 消えた [
       ('DIV||インターネット広告費は、18年で約6.7倍に6,003億円2007年1兆1,594億円2015年4兆459億円', [26, 6014, 338, 315], [26, 6043, 338, 407], [])
       ('DIV||6,003億円2007年1兆1,594億円2015年4兆459億円2025年今のリテールと同じ規模18年で約6', [26, 6049, 338, 253], [26, 6078, 338, 346], [])
       ('P||マーケティングの転職エージェントとして、担当メンバーと転職先を見る#1', [52, 19757, 287, 52], [49, 19878, 292, 52], [])
-OK ちらつき webkit 1280  保存方式=1 コマ=333 検知=1 変化=[]
-OK ちらつき webkit 1280 書体遅れ 保存方式=1 コマ=507 検知=1 変化=[]
+OK ちらつき webkit 1280  保存方式=1 コマ=336 検知=1 変化=[]
+OK ちらつき webkit 1280 書体遅れ 保存方式=1 コマ=517 検知=1 変化=[]
 OK 自己診断のボタン webkit 1280 今
 OK 自己診断のボタン webkit 1280 保存
 OK 機能 webkit 1280 いいね 今=[True, ['up'], True] 保存=[True, ['up'], True]

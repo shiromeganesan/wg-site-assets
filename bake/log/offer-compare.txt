@@ -38,7 +38,7 @@ c-sp 191 KB gz 36 keys 4 hc ['wg-fh0']
 700 54 KB
 lite.js 141 KB
 OK ちらつき chromium 390  保存方式=1 コマ=360 検知=1 変化=[]
-OK ちらつき chromium 390 書体遅れ 保存方式=1 コマ=541 検知=1 変化=[]
+OK ちらつき chromium 390 書体遅れ 保存方式=1 コマ=540 検知=1 変化=[]
 OK メニューの＋ chromium 390 今 [True, False, True, False, True, False, True, False]
 OK 自己診断のボタン chromium 390 今
 OK メニューの＋ chromium 390 保存 [True, False, True, False, True, False, True, False]
@@ -76,10 +76,10 @@ OK 機能 chromium 1280 計測 今=['magazine_like', 'magazine_mid_choice', 'mag
 OK 機能 chromium 1280 エラー 今=[] 保存=[]
 OK 押せるか chromium 1280 部品 194 押した 21 変化あり 18 かぶり [] 違い [] エラー []
 OK 見た目 chromium 1280 高さ 15984/15984 はみ出し 0 比較 883 消えた [] 違い 0
-OK 速さ 390 今 2088ms 保存 1006ms（上限 2000ms）
-OK 速さ 1280 今 1422ms 保存 790ms（上限 2000ms）
-OK ちらつき webkit 390  保存方式=1 コマ=296 検知=1 変化=[]
-OK ちらつき webkit 390 書体遅れ 保存方式=1 コマ=519 検知=1 変化=[]
+OK 速さ 390 今 2502ms 保存 1403ms（上限 2000ms）
+OK 速さ 1280 今 1905ms 保存 1165ms（上限 2000ms）
+OK ちらつき webkit 390  保存方式=1 コマ=289 検知=1 変化=[]
+OK ちらつき webkit 390 書体遅れ 保存方式=1 コマ=512 検知=1 変化=[]
 OK メニューの＋ webkit 390 今 [True, False, True, False, True, False, True, False]
 OK 自己診断のボタン webkit 390 今
 OK メニューの＋ webkit 390 保存 [True, False, True, False, True, False, True, False]
@@ -100,7 +100,7 @@ OK 機能 webkit 390 エラー 今=[] 保存=[]
 OK 押せるか webkit 390 部品 194 押した 17 変化あり 15 かぶり [] 違い [] エラー []
 OK 見た目 webkit 390 高さ 22537/22537 はみ出し 0 比較 883 消えた [] 違い 0
 OK ちらつき webkit 1280  保存方式=1 コマ=337 検知=1 変化=[]
-OK ちらつき webkit 1280 書体遅れ 保存方式=1 コマ=516 検知=1 変化=[]
+OK ちらつき webkit 1280 書体遅れ 保存方式=1 コマ=511 検知=1 変化=[]
 OK 自己診断のボタン webkit 1280 今
 OK 自己診断のボタン webkit 1280 保存
 OK 機能 webkit 1280 いいね 今=[True, ['up'], True] 保存=[True, ['up'], True]

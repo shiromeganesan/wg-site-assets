@@ -31,13 +31,13 @@ func 63 KB / mz.js 224 KB
 いいね 10
 c-pc 212 KB gz 41 keys 0 hc ['wg-fh0']
 w-sp 223 KB gz 42 keys 3 hc ['wg-fh0', 'wgjbr']
-w-pc 222 KB gz 42 keys 0 hc ['wg-fh0', 'wgjbr']
+w-pc 221 KB gz 42 keys 0 hc ['wg-fh0', 'wgjbr']
 c-sp 212 KB gz 41 keys 3 hc ['wg-fh0']
 明朝の文字数 205
 500 53 KB
 700 54 KB
 lite.js 141 KB
-OK ちらつき chromium 390  保存方式=1 コマ=359 検知=1 変化=[]
+OK ちらつき chromium 390  保存方式=1 コマ=360 検知=1 変化=[]
 OK ちらつき chromium 390 書体遅れ 保存方式=1 コマ=539 検知=1 変化=[]
 OK メニューの＋ chromium 390 今 [True, False, True, False, True, False, True, False]
 OK 自己診断のボタン chromium 390 今
@@ -76,10 +76,10 @@ OK 機能 chromium 1280 計測 今=['magazine_like', 'magazine_mid_choice', 'mag
 OK 機能 chromium 1280 エラー 今=[] 保存=[]
 OK 押せるか chromium 1280 部品 206 押した 24 変化あり 21 かぶり [] 違い [] エラー []
 OK 見た目 chromium 1280 高さ 17078/17078 はみ出し 0 比較 1067 消えた [] 違い 0
-OK 速さ 390 今 2625ms 保存 1247ms（上限 2000ms）
-OK 速さ 1280 今 1790ms 保存 950ms（上限 2000ms）
-OK ちらつき webkit 390  保存方式=1 コマ=287 検知=1 変化=[]
-OK ちらつき webkit 390 書体遅れ 保存方式=1 コマ=517 検知=1 変化=[]
+OK 速さ 390 今 2528ms 保存 1168ms（上限 2000ms）
+OK 速さ 1280 今 1803ms 保存 909ms（上限 2000ms）
+OK ちらつき webkit 390  保存方式=1 コマ=286 検知=1 変化=[]
+OK ちらつき webkit 390 書体遅れ 保存方式=1 コマ=513 検知=1 変化=[]
 OK メニューの＋ webkit 390 今 [True, False, True, False, True, False, True, False]
 OK 自己診断のボタン webkit 390 今
 OK メニューの＋ webkit 390 保存 [True, False, True, False, True, False, True, False]
@@ -100,8 +100,8 @@ OK 機能 webkit 390 エラー 今=[] 保存=[]
 OK 押せるか webkit 390 部品 206 押した 20 変化あり 18 かぶり [] 違い [] エラー []
 OK 見た目 webkit 390 高さ 25459/25459 はみ出し 0 比較 1067 消えた [] 違い 1
       ('P||2026年12月、ホワイトグラッシーズが紹介できる求人を編集部が集計#1', [26, 3147, 200, 35], [26, 3147, 210, 35], [])
-OK ちらつき webkit 1280  保存方式=1 コマ=332 検知=1 変化=[]
-OK ちらつき webkit 1280 書体遅れ 保存方式=1 コマ=512 検知=1 変化=[]
+OK ちらつき webkit 1280  保存方式=1 コマ=330 検知=1 変化=[]
+OK ちらつき webkit 1280 書体遅れ 保存方式=1 コマ=507 検知=1 変化=[]
 OK 自己診断のボタン webkit 1280 今
 OK 自己診断のボタン webkit 1280 保存
 OK 機能 webkit 1280 いいね 今=[True, ['up'], True] 保存=[True, ['up'], True]
