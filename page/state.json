@@ -9,8 +9,8 @@
   "ng": "a089da15d84d"
  },
  "agency": {
-  "n": 1,
-  "ng": "f73145fc8c90"
+  "sig": "f73145fc8c90",
+  "v": "331835fd"
  },
  "business": {
   "sig": "b54b3758743d",
@@ -29,8 +29,8 @@
   "v": "ec67a8c7"
  },
  "customer-experience": {
-  "n": 2,
-  "ng": "68f26999e49d"
+  "sig": "35205b2d1b2f",
+  "v": "eca69aa9"
  },
  "entry": {
   "sig": "4a48876991fe",
@@ -41,24 +41,24 @@
   "v": "5e0aa9d0"
  },
  "letters": {
-  "n": 1,
-  "ng": "e821ceeec2d6"
+  "sig": "d1ac15fda85d",
+  "v": "46d72db9"
  },
  "marketing": {
   "sig": "3a4e29e959ec",
   "v": "68256401"
  },
  "member": {
-  "sig": "df51b49c408f",
-  "v": "a77d86d6"
+  "sig": "af7b2ae87d9f",
+  "v": "f0a21b51"
  },
  "member-haraguchi": {
   "sig": "686dc7e438c4",
   "v": "79c021d0"
  },
  "member-nozaki": {
-  "sig": "e2e7a4e009a7",
-  "v": "cf13ec56"
+  "sig": "fad721ff2dca",
+  "v": "433b38a2"
  },
  "member-shikami": {
   "sig": "8356ee85a58b",
@@ -69,8 +69,8 @@
   "v": "2653d58b"
  },
  "news": {
-  "sig": "6b1647967907",
-  "v": "337e7e6b"
+  "sig": "c02ce73b3aaf",
+  "v": "f3430c1b"
  },
  "privacy": {
   "sig": "06b7b64e4e48",
@@ -85,8 +85,8 @@
   "v": "518a6a8c"
  },
  "scout": {
-  "sig": "6611a48307fb",
-  "v": "e973598a"
+  "sig": "31b6f1585f51",
+  "v": "962ce271"
  },
  "voice": {
   "sig": "7fc79fc94388",
