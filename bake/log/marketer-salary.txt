@@ -27,11 +27,11 @@ No containers need to be restarted.
 No user sessions are running outdated binaries.
 
 No VM guests are running outdated hypervisor (qemu) binaries on this host.
-func 63 KB / mz.js 224 KB
+func 63 KB / mz.js 225 KB
 いいね 17
-c-pc 245 KB gz 44 keys 0 hc ['wg-fh0']
+c-pc 245 KB gz 44 keys 1 hc ['wg-fh0']
 w-sp 266 KB gz 46 keys 6 hc ['wg-fh0', 'wgjbr']
-w-pc 264 KB gz 46 keys 1 hc ['wg-fh0', 'wgjbr']
+w-pc 264 KB gz 46 keys 2 hc ['wg-fh0', 'wgjbr']
 c-sp 247 KB gz 44 keys 6 hc ['wg-fh0']
 明朝の文字数 216
 500 56 KB
@@ -57,9 +57,9 @@ OK 機能 chromium 390 4択 今=[0, None, None] 保存=[0, None, None]
 OK 機能 chromium 390 計測 今=['magazine_like', 'magazine_read_depth', 'magazine_tool'] 保存=['magazine_like', 'magazine_read_depth', 'magazine_tool']
 OK 機能 chromium 390 エラー 今=[] 保存=[]
 OK 押せるか chromium 390 部品 220 押した 33 変化あり 32 かぶり [] 違い [] エラー []
-OK 見た目 chromium 390 高さ 31391/31391 はみ出し 0 比較 1318 消えた [] 違い 0
+OK 見た目 chromium 390 高さ 31451/31451 はみ出し 0 比較 1318 消えた [] 違い 0
 OK ちらつき chromium 1280  保存方式=1 コマ=358 検知=1 変化=[]
-OK ちらつき chromium 1280 書体遅れ 保存方式=1 コマ=539 検知=1 変化=[]
+OK ちらつき chromium 1280 書体遅れ 保存方式=1 コマ=538 検知=1 変化=[]
 OK 自己診断のボタン chromium 1280 今
 OK 自己診断のボタン chromium 1280 保存
 OK 機能 chromium 1280 いいね 今=[True, ['up'], True] 保存=[True, ['up'], True]
@@ -75,11 +75,11 @@ OK 機能 chromium 1280 4択 今=[0, None, None] 保存=[0, None, None]
 OK 機能 chromium 1280 計測 今=['magazine_like', 'magazine_read_depth', 'magazine_tool'] 保存=['magazine_like', 'magazine_read_depth', 'magazine_tool']
 OK 機能 chromium 1280 エラー 今=[] 保存=[]
 OK 押せるか chromium 1280 部品 220 押した 37 変化あり 35 かぶり [] 違い [] エラー []
-OK 見た目 chromium 1280 高さ 21486/21486 はみ出し 0 比較 1318 消えた [] 違い 0
-OK 速さ 390 今 3328ms 保存 1399ms（上限 2000ms）
-OK 速さ 1280 今 2077ms 保存 1008ms（上限 2000ms）
-OK ちらつき webkit 390  保存方式=1 コマ=256 検知=1 変化=[]
-OK ちらつき webkit 390 書体遅れ 保存方式=1 コマ=503 検知=1 変化=[]
+OK 見た目 chromium 1280 高さ 21519/21519 はみ出し 0 比較 1318 消えた [] 違い 0
+OK 速さ 390 今 3761ms 保存 1650ms（上限 2000ms）
+OK 速さ 1280 今 2329ms 保存 1262ms（上限 2000ms）
+OK ちらつき webkit 390  保存方式=1 コマ=258 検知=1 変化=[]
+OK ちらつき webkit 390 書体遅れ 保存方式=1 コマ=509 検知=1 変化=[]
 OK メニューの＋ webkit 390 今 [True, False, True, False, True, False, True, False]
 OK 自己診断のボタン webkit 390 今
 OK メニューの＋ webkit 390 保存 [True, False, True, False, True, False, True, False]
@@ -98,10 +98,10 @@ OK 機能 webkit 390 4択 今=[0, None, None] 保存=[0, None, None]
 OK 機能 webkit 390 計測 今=['magazine_like', 'magazine_read_depth', 'magazine_tool'] 保存=['magazine_like', 'magazine_read_depth', 'magazine_tool']
 OK 機能 webkit 390 エラー 今=[] 保存=[]
 OK 押せるか webkit 390 部品 220 押した 33 変化あり 32 かぶり [] 違い [] エラー []
-OK 見た目 webkit 390 高さ 31538/31538 はみ出し 0 比較 1318 消えた [] 違い 1
+OK 見た目 webkit 390 高さ 31597/31597 はみ出し 0 比較 1318 消えた [] 違い 1
       ('P||2022年10月〜2026年12月にホワイトグラッシーズの支援で入社が決まった方を、編集部が集計#1', [26, 2455, 276, 35], [26, 2455, 293, 35], [])
-OK ちらつき webkit 1280  保存方式=1 コマ=318 検知=1 変化=[]
-OK ちらつき webkit 1280 書体遅れ 保存方式=1 コマ=513 検知=1 変化=[]
+OK ちらつき webkit 1280  保存方式=1 コマ=319 検知=1 変化=[]
+OK ちらつき webkit 1280 書体遅れ 保存方式=1 コマ=507 検知=1 変化=[]
 OK 自己診断のボタン webkit 1280 今
 OK 自己診断のボタン webkit 1280 保存
 OK 機能 webkit 1280 いいね 今=[True, ['up'], True] 保存=[True, ['up'], True]
@@ -117,5 +117,5 @@ OK 機能 webkit 1280 4択 今=[0, None, None] 保存=[0, None, None]
 OK 機能 webkit 1280 計測 今=['magazine_like', 'magazine_read_depth', 'magazine_tool'] 保存=['magazine_like', 'magazine_read_depth', 'magazine_tool']
 OK 機能 webkit 1280 エラー 今=[] 保存=[]
 OK 押せるか webkit 1280 部品 220 押した 37 変化あり 35 かぶり [] 違い [] エラー []
-OK 見た目 webkit 1280 高さ 21492/21492 はみ出し 0 比較 1318 消えた [] 違い 0
+OK 見た目 webkit 1280 高さ 21524/21524 はみ出し 0 比較 1318 消えた [] 違い 0
 結果 すべてOK

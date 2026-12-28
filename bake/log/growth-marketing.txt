@@ -27,18 +27,18 @@ No containers need to be restarted.
 No user sessions are running outdated binaries.
 
 No VM guests are running outdated hypervisor (qemu) binaries on this host.
-func 63 KB / mz.js 224 KB
+func 63 KB / mz.js 225 KB
 いいね 10
 c-pc 218 KB gz 40 keys 2 hc ['wg-fh0']
-w-sp 227 KB gz 41 keys 6 hc ['wg-fh0', 'wgjbr']
+w-sp 227 KB gz 40 keys 6 hc ['wg-fh0', 'wgjbr']
 w-pc 225 KB gz 40 keys 2 hc ['wg-fh0', 'wgjbr']
-c-sp 219 KB gz 40 keys 6 hc ['wg-fh0']
+c-sp 219 KB gz 39 keys 6 hc ['wg-fh0']
 明朝の文字数 207
 500 53 KB
 700 54 KB
 lite.js 141 KB
-OK ちらつき chromium 390  保存方式=1 コマ=359 検知=1 変化=[]
-OK ちらつき chromium 390 書体遅れ 保存方式=1 コマ=538 検知=1 変化=[]
+OK ちらつき chromium 390  保存方式=1 コマ=360 検知=1 変化=[]
+OK ちらつき chromium 390 書体遅れ 保存方式=1 コマ=539 検知=1 変化=[]
 OK メニューの＋ chromium 390 今 [True, False, True, False, True, False, True, False]
 OK 自己診断のボタン chromium 390 今
 OK メニューの＋ chromium 390 保存 [True, False, True, False, True, False, True, False]
@@ -57,9 +57,9 @@ OK 機能 chromium 390 4択 今=[4, 'true', 'ご経験と年収をうかがい�
 OK 機能 chromium 390 計測 今=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth'] 保存=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth']
 OK 機能 chromium 390 エラー 今=[] 保存=[]
 OK 押せるか chromium 390 部品 200 押した 22 変化あり 20 かぶり [] 違い [] エラー []
-OK 見た目 chromium 390 高さ 25015/25015 はみ出し 0 比較 1158 消えた [] 違い 0
+OK 見た目 chromium 390 高さ 25027/25027 はみ出し 0 比較 1158 消えた [] 違い 0
 OK ちらつき chromium 1280  保存方式=1 コマ=359 検知=1 変化=[]
-OK ちらつき chromium 1280 書体遅れ 保存方式=1 コマ=538 検知=1 変化=[]
+OK ちらつき chromium 1280 書体遅れ 保存方式=1 コマ=539 検知=1 変化=[]
 OK 自己診断のボタン chromium 1280 今
 OK 自己診断のボタン chromium 1280 保存
 OK 機能 chromium 1280 いいね 今=[True, ['up'], True] 保存=[True, ['up'], True]
@@ -75,17 +75,17 @@ OK 機能 chromium 1280 4択 今=[4, 'true', 'ご経験と年収をうかがい�
 OK 機能 chromium 1280 計測 今=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth'] 保存=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth']
 OK 機能 chromium 1280 エラー 今=[] 保存=[]
 OK 押せるか chromium 1280 部品 200 押した 26 変化あり 23 かぶり [] 違い [] エラー []
-OK 見た目 chromium 1280 高さ 17446/17446 はみ出し 0 比較 1158 消えた [] 違い 6
+OK 見た目 chromium 1280 高さ 17458/17458 はみ出し 0 比較 1158 消えた [] 違い 6
       ('P||650万〜1,000万円#1', [125, 2485, 202, 35], [125, 2485, 202, 35], [('27px', '22.5px'), ('31.05px', '25.875px')])
       ('SPAN||650万#1', [125, 2481, 65, 39], [125, 2481, 57, 32], [('27px', '22.5px'), ('31.05px', '25.875px')])
       ('SMALL||万#1', [174, 2495, 15, 21], [166, 2490, 15, 21], [])
       ('SPAN||1,000万円#1', [217, 2481, 105, 39], [204, 2481, 92, 32], [('27px', '22.5px'), ('31.05px', '25.875px')])
       ('SMALL||万円#1', [290, 2495, 30, 21], [266, 2490, 30, 21], [])
       ('DIV||CRM・MA（メールやLINE、会員向けの施策）#1', [129, 7627, 152, 41], [129, 7627, 158, 41], [])
-OK 速さ 390 今 2901ms 保存 1316ms（上限 2000ms）
-OK 速さ 1280 今 1860ms 保存 878ms（上限 2000ms）
-OK ちらつき webkit 390  保存方式=1 コマ=258 検知=1 変化=[]
-OK ちらつき webkit 390 書体遅れ 保存方式=1 コマ=510 検知=1 変化=[]
+OK 速さ 390 今 3260ms 保存 1403ms（上限 2000ms）
+OK 速さ 1280 今 1858ms 保存 1001ms（上限 2000ms）
+OK ちらつき webkit 390  保存方式=1 コマ=251 検知=1 変化=[]
+OK ちらつき webkit 390 書体遅れ 保存方式=1 コマ=503 検知=1 変化=[]
 OK メニューの＋ webkit 390 今 [True, False, True, False, True, False, True, False]
 OK 自己診断のボタン webkit 390 今
 OK メニューの＋ webkit 390 保存 [True, False, True, False, True, False, True, False]
@@ -104,10 +104,10 @@ OK 機能 webkit 390 4択 今=[4, 'true', 'ご経験と年収をうかがい、�
 OK 機能 webkit 390 計測 今=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth'] 保存=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth']
 OK 機能 webkit 390 エラー 今=[] 保存=[]
 OK 押せるか webkit 390 部品 200 押した 22 変化あり 20 かぶり [] 違い [] エラー []
-OK 見た目 webkit 390 高さ 25010/25010 はみ出し 0 比較 1158 消えた [] 違い 1
+OK 見た目 webkit 390 高さ 25022/25022 はみ出し 0 比較 1158 消えた [] 違い 1
       ('P||2026年12月、ホワイトグラッシーズが紹介できる求人を編集部が集計#1', [26, 2782, 200, 35], [26, 2782, 210, 35], [])
-OK ちらつき webkit 1280  保存方式=1 コマ=321 検知=1 変化=[]
-OK ちらつき webkit 1280 書体遅れ 保存方式=1 コマ=511 検知=1 変化=[]
+OK ちらつき webkit 1280  保存方式=1 コマ=319 検知=1 変化=[]
+OK ちらつき webkit 1280 書体遅れ 保存方式=1 コマ=520 検知=1 変化=[]
 OK 自己診断のボタン webkit 1280 今
 OK 自己診断のボタン webkit 1280 保存
 OK 機能 webkit 1280 いいね 今=[True, ['up'], True] 保存=[True, ['up'], True]
@@ -123,7 +123,7 @@ OK 機能 webkit 1280 4択 今=[4, 'true', 'ご経験と年収をうかがい、
 OK 機能 webkit 1280 計測 今=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth'] 保存=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth']
 OK 機能 webkit 1280 エラー 今=[] 保存=[]
 OK 押せるか webkit 1280 部品 200 押した 26 変化あり 23 かぶり [] 違い [] エラー []
-OK 見た目 webkit 1280 高さ 17478/17478 はみ出し 0 比較 1158 消えた [] 違い 5
+OK 見た目 webkit 1280 高さ 17490/17490 はみ出し 0 比較 1158 消えた [] 違い 5
       ('P||650万〜1,000万円#1', [125, 2485, 202, 35], [125, 2485, 202, 35], [('27px', '22.5px'), ('31.049999px', '25.875px')])
       ('SPAN||650万#1', [125, 2481, 65, 39], [125, 2482, 57, 32], [('27px', '22.5px'), ('31.049999px', '25.875px')])
       ('SMALL||万#1', [174, 2495, 15, 21], [166, 2491, 15, 21], [])
