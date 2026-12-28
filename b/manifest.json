@@ -10,11 +10,9 @@
   "hash": "3966064947-16785"
  },
  "digital-marketing-jobs": {
-  "v": "",
-  "sig": "",
-  "ng": "8867d41a4b62",
-  "nv": "0436af77",
-  "n": 1
+  "v": "2a066242",
+  "sig": "8867d41a4b62",
+  "hash": "3529997587-28060"
  },
  "interview-pass-reasons": {
   "v": "3de2e65d",
@@ -52,16 +50,16 @@
   "hash": "3545908772-13740"
  },
  "agency-to-inhouse": {
-  "v": "4b0f989b",
-  "sig": "e1ee6f1c2184",
-  "hash": "2184214871-21251"
- },
- "brand-manager": {
   "v": "",
   "sig": "",
-  "ng": "a83714c2b187",
+  "ng": "35b4988c534f",
   "nv": "0436af77",
   "n": 1
+ },
+ "brand-manager": {
+  "v": "ce7a5261",
+  "sig": "a83714c2b187",
+  "hash": "2863570527-17420"
  },
  "business-planning": {
   "v": "e69a70c2",
@@ -74,9 +72,9 @@
   "hash": "2661680945-21085"
  },
  "corporate-planning": {
-  "v": "226a5830",
-  "sig": "ba9ed4ef5b07",
-  "hash": "778656689-19012"
+  "v": "2055a151",
+  "sig": "8e111a38e61c",
+  "hash": "2072888171-19016"
  },
  "crm-ma": {
   "v": "b9d37d50",
@@ -134,8 +132,8 @@
   "hash": "1831210930-15133"
  },
  "marketer-generalist": {
-  "v": "70f1116f",
-  "sig": "f0c0e3800d3c",
+  "v": "8a17c7cf",
+  "sig": "1d3b7b31043e",
   "hash": "1158175969-16648"
  },
  "marketer-interview": {
