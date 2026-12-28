@@ -383,3 +383,7 @@ html body article.wgmz:not(#zz0):not(#zz1):not(#zz2) .mz-adv .aq a{color:#063067
 
 /* 1228：速い表示の保存版に残る旧写真（wg_stamp_*）を、保存し直しまでの間も新しい写真で出す */
 html body .wgmz:not(#zz0):not(#zz1):not(#zz2) .wgltr .w img[src*="wg_stamp_nozaki"]{content:url(https://shiromeganesan.github.io/wg-site-assets/img/cut_nozaki_1228.webp)!important}html body .wgmz:not(#zz0):not(#zz1):not(#zz2) .wgltr .w img[src*="wg_stamp_haraguchi"]{content:url(https://shiromeganesan.github.io/wg-site-assets/img/cut_haraguchi_1228.webp)!important}html body .wgmz:not(#zz0):not(#zz1):not(#zz2) .wgltr .w img[src*="wg_stamp_watanabe"]{content:url(https://shiromeganesan.github.io/wg-site-assets/img/cut_watanabe_1228.webp)!important}html body .wgmz:not(#zz0):not(#zz1):not(#zz2) .wgltr .w img[src*="wg_stamp_shikami"]{content:url(https://shiromeganesan.github.io/wg-site-assets/img/cut_shikami_1228.webp)!important}
+/* 1228b：手紙カードの見出しは、スマホだけ決まった位置（br.wl）で2行に（「…の方／へ」を防ぐ。社長OK 12/28 12:55） */
+html body .wgmz:not(#zy0):not(#zy1):not(#zy2):not(#zy3):not(#zy4):not(#zy5) a.wgltr .t br.wl{display:none!important}
+@media(max-width:640px){html body .wgmz:not(#zy0):not(#zy1):not(#zy2):not(#zy3):not(#zy4):not(#zy5) a.wgltr .t br.wl{display:inline!important}}
+@media(max-width:359px){html body .wgmz:not(#zy0):not(#zy1):not(#zy2):not(#zy3):not(#zy4):not(#zy5) a.wgltr .t{font-size:17px!important}}
