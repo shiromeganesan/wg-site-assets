@@ -345,7 +345,7 @@ html body .wgmz:not(#zz0):not(#zz1):not(#zz2) .wgltr .k{font-size:13px!important
 html body .wgmz:not(#zz0):not(#zz1):not(#zz2) .wgltr .t{font-size:19px!important;font-weight:700!important;color:#063067!important;line-height:1.5!important}
 html body .wgmz:not(#zz0):not(#zz1):not(#zz2) .wgltr .h{font-size:15px!important;line-height:1.8!important}
 html body .wgmz:not(#zz0):not(#zz1):not(#zz2) .wgltr .w{display:flex!important;align-items:center!important;gap:10px!important;margin-top:6px!important}
-html body .wgmz:not(#zz0):not(#zz1):not(#zz2) .wgltr .w img{width:48px!important;height:60px!important;object-fit:cover!important;margin:0!important;border-radius:0!important}
+html body .wgmz:not(#zz0):not(#zz1):not(#zz2) .wgltr .w img{width:72px!important;height:72px!important;object-fit:cover!important;object-position:center bottom!important;background:#c8dcf1!important;margin:0!important;border-radius:0!important}
 html body .wgmz:not(#zz0):not(#zz1):not(#zz2) .wgltr .w b{display:block!important;font-size:15px!important;line-height:1.4!important}
 html body .wgmz:not(#zz0):not(#zz1):not(#zz2) .wgltr .w i{display:block!important;font-style:normal!important;font-size:11px!important;letter-spacing:.1em!important;color:#566374!important}
 html body .wgmz:not(#zz0):not(#zz1):not(#zz2) .wgltr .o{align-self:center!important;font-size:14px!important;font-weight:700!important;color:#063067!important;white-space:nowrap!important}
