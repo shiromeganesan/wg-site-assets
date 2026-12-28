@@ -1,10 +1,11 @@
 name: nightly
 # 速い表示の検査（bake→list→top→page）を、夜中に1日1回だけ、1本ずつ順番に動かす（2026-12-27 白メガネ社長）。
 # 急ぐときは、bake・list・top・page をそれぞれ手動で起動する（Actions の Run workflow）。4本まとめて動かすときは、この nightly を手動で起動する。
-# GitHubの時刻起動は数時間遅れたり抜けたりするため、1:07〜5:37に30分おきの枠を置き、その日の1回目だけが動く。2回目からは何もせず終わる。
+# GitHubの時刻起動は数時間遅れたり抜けたりするため、0:03〜5:53に10分おきの枠を置き、その日の1回目だけが動く。2回目からは何もせず終わる。
+# （12/28は1:07〜5:37の30分おきで、最初に届いたのが5:35だったため、枠を増やした）
 on:
   schedule:
-    - cron: '7,37 16-20 * * *'   # 1:07〜5:37（日本時間）
+    - cron: '3,13,23,33,43,53 15-20 * * *'   # 0:03〜5:53（日本時間）
   workflow_dispatch:
 permissions: { contents: read, actions: write }
 env: { GH_TOKEN: '${{ github.token }}', GH_REPO: '${{ github.repository }}' }
