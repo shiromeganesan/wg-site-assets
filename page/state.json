@@ -1,16 +1,16 @@
 {
  "_ld": "ec3790bd72",
  "about": {
-  "sig": "541ee9f386fb",
-  "v": "feac8689"
+  "sig": "d7b45ec16b4b",
+  "v": "20875fe3"
  },
  "ad-ops": {
-  "n": 2,
-  "ng": "a089da15d84d"
+  "sig": "3f94407512ec",
+  "v": "eb9662f4"
  },
  "agency": {
-  "sig": "f73145fc8c90",
-  "v": "331835fd"
+  "sig": "77a1f9b84b4c",
+  "v": "e42585e6"
  },
  "business": {
   "sig": "b54b3758743d",
