@@ -1,42 +1,42 @@
-OK ちらつき chromium 390   保存方式=1 コマ=191 検知=1 変化=[] エラー=[]
-OK ちらつき chromium 390 書体遅れ  保存方式=1 コマ=218 検知=1 変化=[] エラー=[]
-OK ちらつき chromium 390  初めての人 保存方式=1 コマ=244 検知=1 変化=[] エラー=[]
+OK ちらつき chromium 390   保存方式=1 コマ=169 検知=1 変化=[] エラー=[]
+OK ちらつき chromium 390 書体遅れ  保存方式=1 コマ=247 検知=1 変化=[] エラー=[]
+OK ちらつき chromium 390  初めての人 保存方式=1 コマ=170 検知=1 変化=[] エラー=[]
 OK メニューの＋ chromium 390 今 [True, False, True, False, True, False, True, False]
 OK メニューの＋ chromium 390 保存 [True, False, True, False, True, False, True, False]
 OK 機能 chromium 390 言語 今=ja 保存=ja
 OK 機能 chromium 390 メニューの＋ 今=[True, False, True, False, True, False, True, False] 保存=[True, False, True, False, True, False, True, False]
-OK 機能 chromium 390 いいね前 今=[42, False, '2', 'false'] 保存=[42, False, '2', 'false']
+OK 機能 chromium 390 いいね前 今=[42, False, '3', 'false'] 保存=[42, False, '3', 'false']
 OK 機能 chromium 390 いいね 今=[[42, True, '17', 'true'], ['up'], 'https://whiteglasses.co.jp/magazine/'] 保存=[[42, True, '17', 'true'], ['up'], 'https://whiteglasses.co.jp/magazine/']
 OK 機能 chromium 390 いいね取消 今=[[42, False, '17', 'false'], ['up', 'down']] 保存=[[42, False, '17', 'false'], ['up', 'down']]
 OK 機能 chromium 390 カード 今=/magazine/business-producer/,/magazine/agency-to-agency/,/magazine/agency-to-consulting/,/magazine/agency-sales-ai/,/magazine/retail-media-career/,/magazine/dig 保存=/magazine/business-producer/,/magazine/agency-to-agency/,/magazine/agency-to-consulting/,/magazine/agency-sales-ai/,/magazine/retail-media-career/,/magazine/dig
-OK 機能 chromium 390 順位 今=https://whiteglasses.co.jp/magazine/marketer-salary/マーケターの年収相場は？転職で決まった年収データと、提示額が決まるまで,https://whiteglasses.co.jp/magazine/digital-marketing-jobs/マーケティングの職種一覧。 保存=https://whiteglasses.co.jp/magazine/marketer-salary/マーケターの年収相場は？転職で決まった年収データと、提示額が決まるまで,https://whiteglasses.co.jp/magazine/digital-marketing-jobs/マーケティングの職種一覧。
+OK 機能 chromium 390 順位 今=https://whiteglasses.co.jp/magazine/digital-marketing-jobs/マーケティングの職種一覧。12職種の違いと必須条件を、求人データで比べる,https://whiteglasses.co.jp/magazine/interview-pass-reasons/面接に受か 保存=https://whiteglasses.co.jp/magazine/digital-marketing-jobs/マーケティングの職種一覧。12職種の違いと必須条件を、求人データで比べる,https://whiteglasses.co.jp/magazine/interview-pass-reasons/面接に受か
 OK 機能 chromium 390 構造化データ 今=3844 保存=3844
-OK 機能 chromium 390 リンク全部 今=147 1207380756 保存=147 1207380756
+OK 機能 chromium 390 リンク全部 今=147 1236427893 保存=147 1236427893
 OK 機能 chromium 390 計測 今=['magazine_like', 'magazine_more', 'magazine_tag_filter', 'magazine_unlike', 'magazine_zukan_open'] 保存=['magazine_like', 'magazine_more', 'magazine_tag_filter', 'magazine_unlike', 'magazine_zukan_open']
 OK 機能 chromium 390 戻ったときの位置 今=45 保存=45
 OK 押せるか chromium 390 部品 219 押した 17 変化あり 16 かぶり [] 違い [] エラー []
-OK 見た目 chromium 390 開いた直後 高さ 7812/7812 はみ出し 0 比較 982 違い 0 消えた [] 結果 / 位置 0/0 エラー []
-OK 見た目 chromium 390 もっと見る 高さ 9732/9732 はみ出し 0 比較 982 違い 0 消えた [] 結果 True/True 位置 0/0 エラー []
-OK 見た目 chromium 390 メニュー 高さ 7812/7812 はみ出し 0 比較 982 違い 0 消えた [] 結果 5/5 位置 0/0 エラー []
-OK 見た目 chromium 390 テーマ1 高さ 7469/7469 はみ出し 0 比較 981 違い 0 消えた [] 結果 すべての記事/すべての記事 位置 0/0 エラー []
-OK 見た目 chromium 390 テーマ2 高さ 7634/7634 はみ出し 0 比較 981 違い 0 消えた [] 結果 職種図鑑/職種図鑑 位置 0/0 エラー []
-OK 見た目 chromium 390 テーマ3 高さ 7474/7474 はみ出し 0 比較 981 違い 0 消えた [] 結果 キャリアと年収/キャリアと年収 位置 0/0 エラー []
-OK 見た目 chromium 390 テーマ4 高さ 6348/6348 はみ出し 0 比較 982 違い 0 消えた [] 結果 書類・面接/書類・面接 位置 0/0 エラー []
-OK 見た目 chromium 390 #all 高さ 7471/7471 はみ出し 0 比較 982 違い 0 消えた [] 結果 / 位置 199/199 エラー []
-OK 見た目 chromium 390 #career 高さ 7476/7476 はみ出し 0 比較 982 違い 0 消えた [] 結果 / 位置 199/199 エラー []
-OK 見た目 chromium 390 #job-mkt 高さ 7639/7639 はみ出し 0 比較 982 違い 0 消えた [] 結果 / 位置 199/199 エラー []
-OK ちらつき chromium 1280   保存方式=1 コマ=239 検知=1 変化=[] エラー=[]
-OK ちらつき chromium 1280 書体遅れ  保存方式=1 コマ=251 検知=1 変化=[] エラー=[]
-OK ちらつき chromium 1280  初めての人 保存方式=1 コマ=203 検知=1 変化=[] エラー=[]
+OK 見た目 chromium 390 開いた直後 高さ 7790/7790 はみ出し 0 比較 982 違い 0 消えた [] 結果 / 位置 0/0 エラー []
+OK 見た目 chromium 390 もっと見る 高さ 9710/9710 はみ出し 0 比較 982 違い 0 消えた [] 結果 True/True 位置 0/0 エラー []
+OK 見た目 chromium 390 メニュー 高さ 7790/7790 はみ出し 0 比較 982 違い 0 消えた [] 結果 5/5 位置 0/0 エラー []
+OK 見た目 chromium 390 テーマ1 高さ 7447/7447 はみ出し 0 比較 981 違い 0 消えた [] 結果 すべての記事/すべての記事 位置 0/0 エラー []
+OK 見た目 chromium 390 テーマ2 高さ 7613/7613 はみ出し 0 比較 981 違い 0 消えた [] 結果 職種図鑑/職種図鑑 位置 0/0 エラー []
+OK 見た目 chromium 390 テーマ3 高さ 7452/7452 はみ出し 0 比較 981 違い 0 消えた [] 結果 キャリアと年収/キャリアと年収 位置 0/0 エラー []
+OK 見た目 chromium 390 テーマ4 高さ 6327/6327 はみ出し 0 比較 982 違い 0 消えた [] 結果 書類・面接/書類・面接 位置 0/0 エラー []
+OK 見た目 chromium 390 #all 高さ 7449/7449 はみ出し 0 比較 982 違い 0 消えた [] 結果 / 位置 199/199 エラー []
+OK 見た目 chromium 390 #career 高さ 7454/7454 はみ出し 0 比較 982 違い 0 消えた [] 結果 / 位置 199/199 エラー []
+OK 見た目 chromium 390 #job-mkt 高さ 7618/7618 はみ出し 0 比較 982 違い 0 消えた [] 結果 / 位置 199/199 エラー []
+OK ちらつき chromium 1280   保存方式=1 コマ=129 検知=1 変化=[] エラー=[]
+OK ちらつき chromium 1280 書体遅れ  保存方式=1 コマ=189 検知=1 変化=[] エラー=[]
+OK ちらつき chromium 1280  初めての人 保存方式=1 コマ=146 検知=1 変化=[] エラー=[]
 OK 機能 chromium 1280 言語 今=ja 保存=ja
 OK 機能 chromium 1280 下に進んだときのヘッダーの高さ 今=70 保存=70
-OK 機能 chromium 1280 いいね前 今=[42, False, '2', 'false'] 保存=[42, False, '2', 'false']
+OK 機能 chromium 1280 いいね前 今=[42, False, '3', 'false'] 保存=[42, False, '3', 'false']
 OK 機能 chromium 1280 いいね 今=[[42, True, '17', 'true'], ['up'], 'https://whiteglasses.co.jp/magazine/'] 保存=[[42, True, '17', 'true'], ['up'], 'https://whiteglasses.co.jp/magazine/']
 OK 機能 chromium 1280 いいね取消 今=[[42, False, '17', 'false'], ['up', 'down']] 保存=[[42, False, '17', 'false'], ['up', 'down']]
 OK 機能 chromium 1280 カード 今=/magazine/business-producer/,/magazine/agency-to-agency/,/magazine/agency-to-consulting/,/magazine/agency-sales-ai/,/magazine/retail-media-career/,/magazine/dig 保存=/magazine/business-producer/,/magazine/agency-to-agency/,/magazine/agency-to-consulting/,/magazine/agency-sales-ai/,/magazine/retail-media-career/,/magazine/dig
-OK 機能 chromium 1280 順位 今=https://whiteglasses.co.jp/magazine/marketer-salary/マーケターの年収相場は？転職で決まった年収データと、提示額が決まるまで,https://whiteglasses.co.jp/magazine/digital-marketing-jobs/マーケティングの職種一覧。 保存=https://whiteglasses.co.jp/magazine/marketer-salary/マーケターの年収相場は？転職で決まった年収データと、提示額が決まるまで,https://whiteglasses.co.jp/magazine/digital-marketing-jobs/マーケティングの職種一覧。
+OK 機能 chromium 1280 順位 今=https://whiteglasses.co.jp/magazine/digital-marketing-jobs/マーケティングの職種一覧。12職種の違いと必須条件を、求人データで比べる,https://whiteglasses.co.jp/magazine/interview-pass-reasons/面接に受か 保存=https://whiteglasses.co.jp/magazine/digital-marketing-jobs/マーケティングの職種一覧。12職種の違いと必須条件を、求人データで比べる,https://whiteglasses.co.jp/magazine/interview-pass-reasons/面接に受か
 OK 機能 chromium 1280 構造化データ 今=3844 保存=3844
-OK 機能 chromium 1280 リンク全部 今=147 1207380756 保存=147 1207380756
+OK 機能 chromium 1280 リンク全部 今=147 1236427893 保存=147 1236427893
 OK 機能 chromium 1280 計測 今=['magazine_like', 'magazine_more', 'magazine_tag_filter', 'magazine_unlike', 'magazine_zukan_open', 'pr_impression'] 保存=['magazine_like', 'magazine_more', 'magazine_tag_filter', 'magazine_unlike', 'magazine_zukan_open', 'pr_impression']
 OK 機能 chromium 1280 戻ったときの位置 今=45 保存=45
 OK 押せるか chromium 1280 部品 219 押した 25 変化あり 24 かぶり [] 違い [] エラー []
@@ -46,15 +46,15 @@ OK 見た目 chromium 1280 メニュー 高さ 4887/4887 はみ出し 0 比較 9
 OK 見た目 chromium 1280 テーマ1 高さ 4779/4779 はみ出し 0 比較 981 違い 0 消えた [] 結果 すべての記事/すべての記事 位置 0/0 エラー []
 OK 見た目 chromium 1280 テーマ2 高さ 4939/4939 はみ出し 0 比較 981 違い 0 消えた [] 結果 職種図鑑/職種図鑑 位置 0/0 エラー []
 OK 見た目 chromium 1280 テーマ3 高さ 4749/4749 はみ出し 0 比較 981 違い 0 消えた [] 結果 キャリアと年収/キャリアと年収 位置 0/0 エラー []
-OK 見た目 chromium 1280 テーマ4 高さ 4734/4734 はみ出し 0 比較 982 違い 0 消えた [] 結果 書類・面接/書類・面接 位置 0/0 エラー []
+OK 見た目 chromium 1280 テーマ4 高さ 4667/4667 はみ出し 0 比較 982 違い 0 消えた [] 結果 書類・面接/書類・面接 位置 0/0 エラー []
 OK 見た目 chromium 1280 #all 高さ 4780/4780 はみ出し 0 比較 982 違い 0 消えた [] 結果 / 位置 252/252 エラー []
 OK 見た目 chromium 1280 #career 高さ 4750/4750 はみ出し 0 比較 982 違い 0 消えた [] 結果 / 位置 252/252 エラー []
 OK 見た目 chromium 1280 #job-mkt 高さ 5330/5330 はみ出し 0 比較 981 違い 0 消えた [] 結果 / 位置 252/252 エラー []
-OK 見た目 chromium 320 開いた直後 高さ 8702/8702 はみ出し 0 比較 982 違い 0 消えた [] 結果 / 位置 0/0 エラー []
-OK 見た目 chromium 360 開いた直後 高さ 8129/8129 はみ出し 0 比較 982 違い 0 消えた [] 結果 / 位置 0/0 エラー []
-OK 見た目 chromium 375 開いた直後 高さ 7993/7993 はみ出し 0 比較 982 違い 0 消えた [] 結果 / 位置 0/0 エラー []
-OK 見た目 chromium 430 開いた直後 高さ 7557/7557 はみ出し 0 比較 982 違い 0 消えた [] 結果 / 位置 0/0 エラー []
-OK 見た目 chromium 560 開いた直後 高さ 7314/7314 はみ出し 0 比較 982 違い 0 消えた [] 結果 / 位置 0/0 エラー []
+OK 見た目 chromium 320 開いた直後 高さ 8635/8635 はみ出し 0 比較 982 違い 0 消えた [] 結果 / 位置 0/0 エラー []
+OK 見た目 chromium 360 開いた直後 高さ 8107/8107 はみ出し 0 比較 982 違い 0 消えた [] 結果 / 位置 0/0 エラー []
+OK 見た目 chromium 375 開いた直後 高さ 7971/7971 はみ出し 0 比較 982 違い 0 消えた [] 結果 / 位置 0/0 エラー []
+OK 見た目 chromium 430 開いた直後 高さ 7513/7513 はみ出し 0 比較 982 違い 0 消えた [] 結果 / 位置 0/0 エラー []
+OK 見た目 chromium 560 開いた直後 高さ 7270/7270 はみ出し 0 比較 982 違い 0 消えた [] 結果 / 位置 0/0 エラー []
 OK 見た目 chromium 1180 開いた直後 高さ 4924/4924 はみ出し 0 比較 982 違い 0 消えた [] 結果 / 位置 0/0 エラー []
 OK 見た目 chromium 1440 開いた直後 高さ 4887/4887 はみ出し 0 比較 982 違い 0 消えた [] 結果 / 位置 0/0 エラー []
 不合格 0
