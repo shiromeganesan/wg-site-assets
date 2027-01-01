@@ -1,12 +1,12 @@
-OK ちらつき chromium 390   保存方式=1 コマ=169 検知=1 変化=[] エラー=[]
-OK ちらつき chromium 390 書体遅れ  保存方式=1 コマ=243 検知=1 変化=[] エラー=[]
-OK ちらつき chromium 390  初めての人 保存方式=1 コマ=194 検知=1 変化=[] エラー=[]
+OK ちらつき chromium 390   保存方式=1 コマ=234 検知=1 変化=[] エラー=[]
+OK ちらつき chromium 390 書体遅れ  保存方式=1 コマ=271 検知=1 変化=[] エラー=[]
+OK ちらつき chromium 390  初めての人 保存方式=1 コマ=207 検知=1 変化=[] エラー=[]
 OK メニューの＋ chromium 390 今 [True, False, True, False, True, False, True, False]
 OK メニューの＋ chromium 390 保存 [True, False, True, False, True, False, True, False]
 OK 機能 chromium 390 言語 今=ja 保存=ja
 OK 機能 chromium 390 メニューの＋ 今=[True, False, True, False, True, False, True, False] 保存=[True, False, True, False, True, False, True, False]
 OK 機能 chromium 390 リンク全部 今=112 4169860041 保存=112 4169860041
-OK 機能 chromium 390 本文 今=3627 3956863675 保存=3627 3956863675
+OK 機能 chromium 390 本文 今=3627 1583002540 保存=3627 1583002540
 OK 機能 chromium 390 見出し 今=H1可能性を広げる、キャリア設計。,H2私たちの存在意義,H2事業内容,H3広告・マーケティング・SaaS業界専門の転職エージェント,H3企業向け採用コンサルティング,H3セミナー企画運営,H3採用広報支援,H2メンバー紹介,H2転職支援事例,H2,H2あなたの経歴に、勝手に手紙を書きました。,H2お知らせ,H2キャリア設計に悩みはじめたらぜひ一度、ご相談ください。,H2デジタル人材の採用を検討中 保存=H1可能性を広げる、キャリア設計。,H2私たちの存在意義,H2事業内容,H3広告・マーケティング・SaaS業界専門の転職エージェント,H3企業向け採用コンサルティング,H3セミナー企画運営,H3採用広報支援,H2メンバー紹介,H2転職支援事例,H2,H2あなたの経歴に、勝手に手紙を書きました。,H2お知らせ,H2キャリア設計に悩みはじめたらぜひ一度、ご相談ください。,H2デジタル人材の採用を検討中
 OK 機能 chromium 390 画像 今=b-8547-4a18-a12e-9a18db986c1b/wg_logo_official.png株式会社ホワイトグラッシーズ,/s3bucket/images/default/others/im_parts_medal.png,/s3bucket/images/default/others/im_parts_medal.png,/s3bucket/images/default/others/i 保存=b-8547-4a18-a12e-9a18db986c1b/wg_logo_official.png株式会社ホワイトグラッシーズ,/s3bucket/images/default/others/im_parts_medal.png,/s3bucket/images/default/others/im_parts_medal.png,/s3bucket/images/default/others/i
 OK 機能 chromium 390 構造化データ 今=2649 保存=2649
@@ -17,13 +17,13 @@ OK 見た目 chromium 390 開いた直後 高さ 11389/11389 はみ出し 0 比�
 OK 見た目 chromium 390 メニュー 高さ 11389/11389 はみ出し 0 比較 834 違い 0 消えた [] 結果 5/5 位置 0/0 エラー []
 OK 見た目 chromium 390 メニューの中を開く 高さ 11389/11389 はみ出し 0 比較 852 違い 0 消えた [] 結果 23/23 位置 0/0 エラー []
 OK 見た目 chromium 390 #section-90 高さ 11389/11389 はみ出し 0 比較 829 違い 0 消えた [] 結果 / 位置 67/67 エラー []
-OK ちらつき chromium 1280   保存方式=1 コマ=127 検知=1 変化=[] エラー=[]
-OK ちらつき chromium 1280 書体遅れ  保存方式=1 コマ=212 検知=1 変化=[] エラー=[]
-OK ちらつき chromium 1280  初めての人 保存方式=1 コマ=131 検知=1 変化=[] エラー=[]
+OK ちらつき chromium 1280   保存方式=1 コマ=191 検知=1 変化=[] エラー=[]
+OK ちらつき chromium 1280 書体遅れ  保存方式=1 コマ=265 検知=1 変化=[] エラー=[]
+OK ちらつき chromium 1280  初めての人 保存方式=1 コマ=200 検知=1 変化=[] エラー=[]
 OK 機能 chromium 1280 言語 今=ja 保存=ja
 OK 機能 chromium 1280 下に進んだときのヘッダーの高さ 今=70 保存=70
 OK 機能 chromium 1280 リンク全部 今=112 4169860041 保存=112 4169860041
-OK 機能 chromium 1280 本文 今=3669 3757127596 保存=3669 3757127596
+OK 機能 chromium 1280 本文 今=3669 1383266461 保存=3669 1383266461
 OK 機能 chromium 1280 見出し 今=H1可能性を広げる、キャリア設計。,H2私たちの存在意義,H2事業内容,H3広告・マーケティング・SaaS業界専門の転職エージェント,H3企業向け採用コンサルティング,H3セミナー企画運営,H3採用広報支援,H2メンバー紹介,H2転職支援事例,H2,H2あなたの経歴に、勝手に手紙を書きました。,H2お知らせ,H2キャリア設計に悩みはじめたらぜひ一度、ご相談ください。,H2デジタル人材の採用を検討中 保存=H1可能性を広げる、キャリア設計。,H2私たちの存在意義,H2事業内容,H3広告・マーケティング・SaaS業界専門の転職エージェント,H3企業向け採用コンサルティング,H3セミナー企画運営,H3採用広報支援,H2メンバー紹介,H2転職支援事例,H2,H2あなたの経歴に、勝手に手紙を書きました。,H2お知らせ,H2キャリア設計に悩みはじめたらぜひ一度、ご相談ください。,H2デジタル人材の採用を検討中
 OK 機能 chromium 1280 画像 今=b-8547-4a18-a12e-9a18db986c1b/wg_logo_official.png株式会社ホワイトグラッシーズ,/s3bucket/images/default/others/im_parts_medal.png,/s3bucket/images/default/others/im_parts_medal.png,/s3bucket/images/default/others/i 保存=b-8547-4a18-a12e-9a18db986c1b/wg_logo_official.png株式会社ホワイトグラッシーズ,/s3bucket/images/default/others/im_parts_medal.png,/s3bucket/images/default/others/im_parts_medal.png,/s3bucket/images/default/others/i
 OK 機能 chromium 1280 構造化データ 今=2649 保存=2649
@@ -33,7 +33,7 @@ OK 機能 chromium 1280 戻ったときの位置 今=45 保存=45
 OK 見た目 chromium 1280 開いた直後 高さ 7499/7499 はみ出し 0 比較 800 違い 0 消えた [] 結果 / 位置 0/0 エラー []
 OK 見た目 chromium 1280 メニュー 高さ 7499/7499 はみ出し 0 比較 800 違い 0 消えた [] 結果 5/5 位置 0/0 エラー []
 OK 見た目 chromium 1280 メニューの中を開く 高さ 7499/7499 はみ出し 0 比較 800 違い 0 消えた [] 結果 5/5 位置 0/0 エラー []
-OK 見た目 chromium 1280 #section-90 高さ 7499/7499 はみ出し 0 比較 800 違い 0 消えた [] 結果 / 位置 70/70 エラー []
+OK 見た目 chromium 1280 #section-90 高さ 7499/7499 はみ出し 0 比較 800 違い 0 消えた [] 結果 / 位置 95/70 エラー []
 OK 見た目 chromium 360 開いた直後 高さ 11789/11789 はみ出し 0 比較 845 違い 0 消えた [] 結果 / 位置 0/0 エラー []
 OK 見た目 chromium 375 開いた直後 高さ 11486/11486 はみ出し 0 比較 833 違い 0 消えた [] 結果 / 位置 0/0 エラー []
 OK 見た目 chromium 430 開いた直後 高さ 11189/11189 はみ出し 0 比較 818 違い 0 消えた [] 結果 / 位置 0/0 エラー []

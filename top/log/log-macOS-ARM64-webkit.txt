@@ -1,12 +1,12 @@
-OK ちらつき webkit 390   保存方式=1 コマ=398 検知=1 変化=[] エラー=[]
-OK ちらつき webkit 390 書体遅れ  保存方式=1 コマ=527 検知=1 変化=[] エラー=[]
-OK ちらつき webkit 390  初めての人 保存方式=1 コマ=398 検知=1 変化=[] エラー=[]
+OK ちらつき webkit 390   保存方式=1 コマ=382 検知=1 変化=[] エラー=[]
+OK ちらつき webkit 390 書体遅れ  保存方式=1 コマ=531 検知=1 変化=[] エラー=[]
+OK ちらつき webkit 390  初めての人 保存方式=1 コマ=395 検知=1 変化=[] エラー=[]
 OK メニューの＋ webkit 390 今 [True, False, True, False, True, False, True, False]
 OK メニューの＋ webkit 390 保存 [True, False, True, False, True, False, True, False]
 OK 機能 webkit 390 言語 今=ja 保存=ja
 OK 機能 webkit 390 メニューの＋ 今=[True, False, True, False, True, False, True, False] 保存=[True, False, True, False, True, False, True, False]
 OK 機能 webkit 390 リンク全部 今=112 4169860041 保存=112 4169860041
-OK 機能 webkit 390 本文 今=3627 3956863675 保存=3627 3956863675
+OK 機能 webkit 390 本文 今=3627 1583002540 保存=3627 1583002540
 OK 機能 webkit 390 見出し 今=H1可能性を広げる、キャリア設計。,H2私たちの存在意義,H2事業内容,H3広告・マーケティング・SaaS業界専門の転職エージェント,H3企業向け採用コンサルティング,H3セミナー企画運営,H3採用広報支援,H2メンバー紹介,H2転職支援事例,H2,H2あなたの経歴に、勝手に手紙を書きました。,H2お知らせ,H2キャリア設計に悩みはじめたらぜひ一度、ご相談ください。,H2デジタル人材の採用を検討中 保存=H1可能性を広げる、キャリア設計。,H2私たちの存在意義,H2事業内容,H3広告・マーケティング・SaaS業界専門の転職エージェント,H3企業向け採用コンサルティング,H3セミナー企画運営,H3採用広報支援,H2メンバー紹介,H2転職支援事例,H2,H2あなたの経歴に、勝手に手紙を書きました。,H2お知らせ,H2キャリア設計に悩みはじめたらぜひ一度、ご相談ください。,H2デジタル人材の採用を検討中
 OK 機能 webkit 390 画像 今=b-8547-4a18-a12e-9a18db986c1b/wg_logo_official.png株式会社ホワイトグラッシーズ,/s3bucket/images/default/others/im_parts_medal.png,/s3bucket/images/default/others/im_parts_medal.png,/s3bucket/images/default/others/i 保存=b-8547-4a18-a12e-9a18db986c1b/wg_logo_official.png株式会社ホワイトグラッシーズ,/s3bucket/images/default/others/im_parts_medal.png,/s3bucket/images/default/others/im_parts_medal.png,/s3bucket/images/default/others/i
 OK 機能 webkit 390 構造化データ 今=2649 保存=2649
@@ -17,13 +17,13 @@ OK 見た目 webkit 390 開いた直後 高さ 11393/11393 はみ出し 0 比較
 OK 見た目 webkit 390 メニュー 高さ 11393/11393 はみ出し 0 比較 828 違い 0 消えた [] 結果 5/5 位置 0/0 エラー []
 OK 見た目 webkit 390 メニューの中を開く 高さ 11393/11393 はみ出し 0 比較 846 違い 0 消えた [] 結果 23/23 位置 0/0 エラー []
 OK 見た目 webkit 390 #section-90 高さ 11393/11393 はみ出し 0 比較 823 違い 0 消えた [] 結果 / 位置 68/68 エラー []
-OK ちらつき webkit 1280   保存方式=1 コマ=374 検知=1 変化=[] エラー=[]
-OK ちらつき webkit 1280 書体遅れ  保存方式=1 コマ=511 検知=1 変化=[] エラー=[]
-OK ちらつき webkit 1280  初めての人 保存方式=1 コマ=397 検知=1 変化=[] エラー=[]
+OK ちらつき webkit 1280   保存方式=1 コマ=387 検知=1 変化=[] エラー=[]
+OK ちらつき webkit 1280 書体遅れ  保存方式=1 コマ=492 検知=1 変化=[] エラー=[]
+OK ちらつき webkit 1280  初めての人 保存方式=1 コマ=402 検知=1 変化=[] エラー=[]
 OK 機能 webkit 1280 言語 今=ja 保存=ja
 OK 機能 webkit 1280 下に進んだときのヘッダーの高さ 今=70 保存=70
 OK 機能 webkit 1280 リンク全部 今=112 4169860041 保存=112 4169860041
-OK 機能 webkit 1280 本文 今=3669 3757127596 保存=3669 3757127596
+OK 機能 webkit 1280 本文 今=3669 1383266461 保存=3669 1383266461
 OK 機能 webkit 1280 見出し 今=H1可能性を広げる、キャリア設計。,H2私たちの存在意義,H2事業内容,H3広告・マーケティング・SaaS業界専門の転職エージェント,H3企業向け採用コンサルティング,H3セミナー企画運営,H3採用広報支援,H2メンバー紹介,H2転職支援事例,H2,H2あなたの経歴に、勝手に手紙を書きました。,H2お知らせ,H2キャリア設計に悩みはじめたらぜひ一度、ご相談ください。,H2デジタル人材の採用を検討中 保存=H1可能性を広げる、キャリア設計。,H2私たちの存在意義,H2事業内容,H3広告・マーケティング・SaaS業界専門の転職エージェント,H3企業向け採用コンサルティング,H3セミナー企画運営,H3採用広報支援,H2メンバー紹介,H2転職支援事例,H2,H2あなたの経歴に、勝手に手紙を書きました。,H2お知らせ,H2キャリア設計に悩みはじめたらぜひ一度、ご相談ください。,H2デジタル人材の採用を検討中
 OK 機能 webkit 1280 画像 今=b-8547-4a18-a12e-9a18db986c1b/wg_logo_official.png株式会社ホワイトグラッシーズ,/s3bucket/images/default/others/im_parts_medal.png,/s3bucket/images/default/others/im_parts_medal.png,/s3bucket/images/default/others/i 保存=b-8547-4a18-a12e-9a18db986c1b/wg_logo_official.png株式会社ホワイトグラッシーズ,/s3bucket/images/default/others/im_parts_medal.png,/s3bucket/images/default/others/im_parts_medal.png,/s3bucket/images/default/others/i
 OK 機能 webkit 1280 構造化データ 今=2649 保存=2649
