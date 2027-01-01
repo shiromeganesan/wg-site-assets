@@ -17,7 +17,6 @@ No VM guests are running outdated hypervisor (qemu) binaries on this host.
 Running kernel seems to be up-to-date.
 
 Restarting services...
- systemctl restart packagekit.service
 
 Service restarts being deferred:
  systemctl restart hosted-compute-agent.service
@@ -31,14 +30,14 @@ func 63 KB / mz.js 225 KB
 いいね 9
 c-pc 226 KB gz 43 keys 2 hc ['wg-fh0']
 w-sp 238 KB gz 44 keys 5 hc ['wg-fh0', 'wgjbr']
-w-pc 236 KB gz 44 keys 2 hc ['wg-fh0', 'wgjbr']
+w-pc 235 KB gz 44 keys 2 hc ['wg-fh0', 'wgjbr']
 c-sp 228 KB gz 43 keys 5 hc ['wg-fh0']
 明朝の文字数 206
 500 53 KB
 700 54 KB
 lite.js 141 KB
-OK ちらつき chromium 390  保存方式=1 コマ=360 検知=1 変化=[]
-OK ちらつき chromium 390 書体遅れ 保存方式=1 コマ=539 検知=1 変化=[]
+OK ちらつき chromium 390  保存方式=1 コマ=359 検知=1 変化=[]
+OK ちらつき chromium 390 書体遅れ 保存方式=1 コマ=538 検知=1 変化=[]
 OK メニューの＋ chromium 390 今 [True, False, True, False, True, False, True, False]
 OK 自己診断のボタン chromium 390 今
 OK メニューの＋ chromium 390 保存 [True, False, True, False, True, False, True, False]
@@ -57,9 +56,9 @@ OK 機能 chromium 390 4択 今=[4, 'true', 'ご経験と年収をうかがい�
 OK 機能 chromium 390 計測 今=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth', 'magazine_tool'] 保存=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth', 'magazine_tool']
 OK 機能 chromium 390 エラー 今=[] 保存=[]
 OK 押せるか chromium 390 部品 200 押した 28 変化あり 26 かぶり [] 違い [] エラー []
-OK 見た目 chromium 390 高さ 28042/28042 はみ出し 0 比較 1137 消えた [] 違い 0
-OK ちらつき chromium 1280  保存方式=1 コマ=359 検知=1 変化=[]
-OK ちらつき chromium 1280 書体遅れ 保存方式=1 コマ=540 検知=1 変化=[]
+OK 見た目 chromium 390 高さ 28021/28021 はみ出し 0 比較 1137 消えた [] 違い 0
+OK ちらつき chromium 1280  保存方式=1 コマ=358 検知=1 変化=[]
+OK ちらつき chromium 1280 書体遅れ 保存方式=1 コマ=538 検知=1 変化=[]
 OK 自己診断のボタン chromium 1280 今
 OK 自己診断のボタン chromium 1280 保存
 OK 機能 chromium 1280 いいね 今=[True, ['up'], True] 保存=[True, ['up'], True]
@@ -77,10 +76,10 @@ OK 機能 chromium 1280 エラー 今=[] 保存=[]
 OK 押せるか chromium 1280 部品 200 押した 32 変化あり 29 かぶり [] 違い [] エラー []
 OK 見た目 chromium 1280 高さ 19260/19260 はみ出し 0 比較 1137 消えた [] 違い 1
       ('DIV||ピープルマネジメント（メンバーの育成・評価）#1', [129, 7698, 161, 41], [129, 7698, 221, 41], [])
-OK 速さ 390 今 2758ms 保存 1408ms（上限 2000ms）
-OK 速さ 1280 今 1962ms 保存 1157ms（上限 2000ms）
-OK ちらつき webkit 390  保存方式=1 コマ=284 検知=1 変化=[]
-OK ちらつき webkit 390 書体遅れ 保存方式=1 コマ=523 検知=1 変化=[]
+OK 速さ 390 今 3106ms 保存 1304ms（上限 2000ms）
+OK 速さ 1280 今 1902ms 保存 939ms（上限 2000ms）
+OK ちらつき webkit 390  保存方式=1 コマ=252 検知=1 変化=[]
+OK ちらつき webkit 390 書体遅れ 保存方式=1 コマ=511 検知=1 変化=[]
 OK メニューの＋ webkit 390 今 [True, False, True, False, True, False, True, False]
 OK 自己診断のボタン webkit 390 今
 OK メニューの＋ webkit 390 保存 [True, False, True, False, True, False, True, False]
@@ -99,10 +98,10 @@ OK 機能 webkit 390 4択 今=[4, 'true', 'ご経験と年収をうかがい、�
 OK 機能 webkit 390 計測 今=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth', 'magazine_tool'] 保存=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth', 'magazine_tool']
 OK 機能 webkit 390 エラー 今=[] 保存=[]
 OK 押せるか webkit 390 部品 200 押した 28 変化あり 26 かぶり [] 違い [] エラー []
-OK 見た目 webkit 390 高さ 28044/28044 はみ出し 0 比較 1137 消えた [] 違い 1
+OK 見た目 webkit 390 高さ 28023/28023 はみ出し 0 比較 1137 消えた [] 違い 1
       ('P||2026年12月、ホワイトグラッシーズが紹介できる求人を編集部が集計#1', [26, 2841, 200, 35], [26, 2841, 210, 35], [])
-OK ちらつき webkit 1280  保存方式=1 コマ=332 検知=1 変化=[]
-OK ちらつき webkit 1280 書体遅れ 保存方式=1 コマ=511 検知=1 変化=[]
+OK ちらつき webkit 1280  保存方式=1 コマ=318 検知=1 変化=[]
+OK ちらつき webkit 1280 書体遅れ 保存方式=1 コマ=508 検知=1 変化=[]
 OK 自己診断のボタン webkit 1280 今
 OK 自己診断のボタン webkit 1280 保存
 OK 機能 webkit 1280 いいね 今=[True, ['up'], True] 保存=[True, ['up'], True]

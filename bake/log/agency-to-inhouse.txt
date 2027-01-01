@@ -17,7 +17,6 @@ No VM guests are running outdated hypervisor (qemu) binaries on this host.
 Running kernel seems to be up-to-date.
 
 Restarting services...
- systemctl restart packagekit.service
 
 Service restarts being deferred:
  systemctl restart hosted-compute-agent.service
@@ -29,16 +28,16 @@ No user sessions are running outdated binaries.
 No VM guests are running outdated hypervisor (qemu) binaries on this host.
 func 63 KB / mz.js 225 KB
 いいね 16
-c-pc 253 KB gz 47 keys 1 hc ['wg-fh0']
-w-sp 265 KB gz 49 keys 4 hc ['wg-fh0', 'wgjbr']
-w-pc 263 KB gz 49 keys 1 hc ['wg-fh0', 'wgjbr']
-c-sp 255 KB gz 47 keys 4 hc ['wg-fh0']
+c-pc 251 KB gz 47 keys 2 hc ['wg-fh0']
+w-sp 264 KB gz 49 keys 4 hc ['wg-fh0', 'wgjbr']
+w-pc 262 KB gz 49 keys 2 hc ['wg-fh0', 'wgjbr']
+c-sp 254 KB gz 47 keys 4 hc ['wg-fh0']
 明朝の文字数 208
 500 52 KB
 700 54 KB
 lite.js 141 KB
 OK ちらつき chromium 390  保存方式=1 コマ=359 検知=1 変化=[]
-OK ちらつき chromium 390 書体遅れ 保存方式=1 コマ=538 検知=1 変化=[]
+OK ちらつき chromium 390 書体遅れ 保存方式=1 コマ=540 検知=1 変化=[]
 OK メニューの＋ chromium 390 今 [True, False, True, False, True, False, True, False]
 OK 自己診断のボタン chromium 390 今
 OK メニューの＋ chromium 390 保存 [True, False, True, False, True, False, True, False]
@@ -57,9 +56,9 @@ OK 機能 chromium 390 4択 今=[0, None, None] 保存=[0, None, None]
 OK 機能 chromium 390 計測 今=['magazine_like', 'magazine_read_depth'] 保存=['magazine_like', 'magazine_read_depth']
 OK 機能 chromium 390 エラー 今=[] 保存=[]
 OK 押せるか chromium 390 部品 213 押した 17 変化あり 16 かぶり [] 違い [] エラー []
-OK 見た目 chromium 390 高さ 35679/35679 はみ出し 0 比較 1256 消えた [] 違い 0
-OK ちらつき chromium 1280  保存方式=1 コマ=359 検知=1 変化=[]
-OK ちらつき chromium 1280 書体遅れ 保存方式=1 コマ=539 検知=1 変化=[]
+OK 見た目 chromium 390 高さ 35673/35673 はみ出し 0 比較 1245 消えた [] 違い 0
+OK ちらつき chromium 1280  保存方式=1 コマ=360 検知=1 変化=[]
+OK ちらつき chromium 1280 書体遅れ 保存方式=1 コマ=540 検知=1 変化=[]
 OK 自己診断のボタン chromium 1280 今
 OK 自己診断のボタン chromium 1280 保存
 OK 機能 chromium 1280 いいね 今=[True, ['up'], True] 保存=[True, ['up'], True]
@@ -75,10 +74,11 @@ OK 機能 chromium 1280 4択 今=[0, None, None] 保存=[0, None, None]
 OK 機能 chromium 1280 計測 今=['magazine_like', 'magazine_read_depth'] 保存=['magazine_like', 'magazine_read_depth']
 OK 機能 chromium 1280 エラー 今=[] 保存=[]
 OK 押せるか chromium 1280 部品 213 押した 21 変化あり 19 かぶり [] 違い [] エラー []
-OK 見た目 chromium 1280 高さ 23558/23558 はみ出し 0 比較 1256 消えた [] 違い 0
-OK 速さ 390 今 3319ms 保存 1467ms（上限 2000ms）
-OK 速さ 1280 今 2231ms 保存 1126ms（上限 2000ms）
-OK ちらつき webkit 390  保存方式=1 コマ=278 検知=1 変化=[]
+OK 見た目 chromium 1280 高さ 23576/23576 はみ出し 0 比較 1245 消えた [] 違い 1
+      ('P||ホワイトグラッシーズの支援で支援会社から転職し、入社した方（2022年10月〜2026年12月）を編集部が集計。ど', [110, 3591, 453, 35], [110, 3591, 460, 35], [])
+OK 速さ 390 今 2522ms 保存 880ms（上限 2000ms）
+OK 速さ 1280 今 1861ms 保存 962ms（上限 2000ms）
+OK ちらつき webkit 390  保存方式=1 コマ=297 検知=1 変化=[]
 OK ちらつき webkit 390 書体遅れ 保存方式=1 コマ=509 検知=1 変化=[]
 OK メニューの＋ webkit 390 今 [True, False, True, False, True, False, True, False]
 OK 自己診断のボタン webkit 390 今
@@ -98,9 +98,10 @@ OK 機能 webkit 390 4択 今=[0, None, None] 保存=[0, None, None]
 OK 機能 webkit 390 計測 今=['magazine_like', 'magazine_read_depth'] 保存=['magazine_like', 'magazine_read_depth']
 OK 機能 webkit 390 エラー 今=[] 保存=[]
 OK 押せるか webkit 390 部品 213 押した 17 変化あり 16 かぶり [] 違い [] エラー []
-OK 見た目 webkit 390 高さ 35564/35564 はみ出し 0 比較 1256 消えた [] 違い 0
-OK ちらつき webkit 1280  保存方式=1 コマ=329 検知=1 変化=[]
-OK ちらつき webkit 1280 書体遅れ 保存方式=1 コマ=504 検知=1 変化=[]
+OK 見た目 webkit 390 高さ 35581/35581 はみ出し 0 比較 1245 消えた [] 違い 1
+      ('P||ホワイトグラッシーズの支援で支援会社から転職し、入社した方（2022年10月〜2026年12月）を編集部が集計。ど', [26, 4479, 338, 52], [26, 4479, 327, 52], [])
+OK ちらつき webkit 1280  保存方式=1 コマ=337 検知=1 変化=[]
+OK ちらつき webkit 1280 書体遅れ 保存方式=1 コマ=512 検知=1 変化=[]
 OK 自己診断のボタン webkit 1280 今
 OK 自己診断のボタン webkit 1280 保存
 OK 機能 webkit 1280 いいね 今=[True, ['up'], True] 保存=[True, ['up'], True]
@@ -116,5 +117,5 @@ OK 機能 webkit 1280 4択 今=[0, None, None] 保存=[0, None, None]
 OK 機能 webkit 1280 計測 今=['magazine_like', 'magazine_read_depth'] 保存=['magazine_like', 'magazine_read_depth']
 OK 機能 webkit 1280 エラー 今=[] 保存=[]
 OK 押せるか webkit 1280 部品 213 押した 21 変化あり 19 かぶり [] 違い [] エラー []
-OK 見た目 webkit 1280 高さ 23585/23585 はみ出し 0 比較 1256 消えた [] 違い 0
+OK 見た目 webkit 1280 高さ 23603/23603 はみ出し 0 比較 1245 消えた [] 違い 0
 結果 すべてOK

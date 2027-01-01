@@ -17,7 +17,6 @@ No VM guests are running outdated hypervisor (qemu) binaries on this host.
 Running kernel seems to be up-to-date.
 
 Restarting services...
- systemctl restart packagekit.service
 
 Service restarts being deferred:
  systemctl restart hosted-compute-agent.service
@@ -29,7 +28,7 @@ No user sessions are running outdated binaries.
 No VM guests are running outdated hypervisor (qemu) binaries on this host.
 func 63 KB / mz.js 225 KB
 いいね 10
-c-pc 268 KB gz 45 keys 1 hc ['wg-fh0']
+c-pc 269 KB gz 45 keys 1 hc ['wg-fh0']
 w-sp 282 KB gz 46 keys 4 hc ['wg-fh0', 'wgjbr']
 w-pc 280 KB gz 46 keys 1 hc ['wg-fh0', 'wgjbr']
 c-sp 270 KB gz 45 keys 4 hc ['wg-fh0']
@@ -57,9 +56,9 @@ OK 機能 chromium 390 4択 今=[4, 'true', 'ご経験と年収をうかがい�
 OK 機能 chromium 390 計測 今=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth'] 保存=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth']
 OK 機能 chromium 390 エラー 今=[] 保存=[]
 OK 押せるか chromium 390 部品 223 押した 29 変化あり 27 かぶり [] 違い [] エラー []
-OK 見た目 chromium 390 高さ 32228/32228 はみ出し 0 比較 1610 消えた [] 違い 0
-OK ちらつき chromium 1280  保存方式=1 コマ=358 検知=1 変化=[]
-OK ちらつき chromium 1280 書体遅れ 保存方式=1 コマ=538 検知=1 変化=[]
+OK 見た目 chromium 390 高さ 32336/32336 はみ出し 0 比較 1611 消えた [] 違い 0
+OK ちらつき chromium 1280  保存方式=1 コマ=359 検知=1 変化=[]
+OK ちらつき chromium 1280 書体遅れ 保存方式=1 コマ=539 検知=1 変化=[]
 OK 自己診断のボタン chromium 1280 今
 OK 自己診断のボタン chromium 1280 保存
 OK 機能 chromium 1280 いいね 今=[True, ['up'], True] 保存=[True, ['up'], True]
@@ -75,11 +74,11 @@ OK 機能 chromium 1280 4択 今=[4, 'true', 'ご経験と年収をうかがい�
 OK 機能 chromium 1280 計測 今=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth'] 保存=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth']
 OK 機能 chromium 1280 エラー 今=[] 保存=[]
 OK 押せるか chromium 1280 部品 223 押した 33 変化あり 30 かぶり [] 違い [] エラー []
-OK 見た目 chromium 1280 高さ 20986/20986 はみ出し 0 比較 1610 消えた [] 違い 0
-OK 速さ 390 今 2832ms 保存 1253ms（上限 2000ms）
-OK 速さ 1280 今 1804ms 保存 849ms（上限 2000ms）
-OK ちらつき webkit 390  保存方式=1 コマ=286 検知=1 変化=[]
-OK ちらつき webkit 390 書体遅れ 保存方式=1 コマ=513 検知=1 変化=[]
+OK 見た目 chromium 1280 高さ 21066/21066 はみ出し 0 比較 1611 消えた [] 違い 0
+OK 速さ 390 今 3018ms 保存 1319ms（上限 2000ms）
+OK 速さ 1280 今 1970ms 保存 986ms（上限 2000ms）
+OK ちらつき webkit 390  保存方式=1 コマ=289 検知=1 変化=[]
+OK ちらつき webkit 390 書体遅れ 保存方式=1 コマ=511 検知=1 変化=[]
 OK メニューの＋ webkit 390 今 [True, False, True, False, True, False, True, False]
 OK 自己診断のボタン webkit 390 今
 OK メニューの＋ webkit 390 保存 [True, False, True, False, True, False, True, False]
@@ -98,10 +97,10 @@ OK 機能 webkit 390 4択 今=[4, 'true', 'ご経験と年収をうかがい、�
 OK 機能 webkit 390 計測 今=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth'] 保存=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth']
 OK 機能 webkit 390 エラー 今=[] 保存=[]
 OK 押せるか webkit 390 部品 223 押した 29 変化あり 27 かぶり [] 違い [] エラー []
-OK 見た目 webkit 390 高さ 32234/32234 はみ出し 0 比較 1610 消えた [] 違い 1
+OK 見た目 webkit 390 高さ 32342/32342 はみ出し 0 比較 1611 消えた [] 違い 1
       ('P||2026年12月、ホワイトグラッシーズが紹介できるSaaS企業の求人を編集部が集計#1', [26, 2842, 263, 35], [26, 2842, 267, 35], [])
 OK ちらつき webkit 1280  保存方式=1 コマ=330 検知=1 変化=[]
-OK ちらつき webkit 1280 書体遅れ 保存方式=1 コマ=515 検知=1 変化=[]
+OK ちらつき webkit 1280 書体遅れ 保存方式=1 コマ=517 検知=1 変化=[]
 OK 自己診断のボタン webkit 1280 今
 OK 自己診断のボタン webkit 1280 保存
 OK 機能 webkit 1280 いいね 今=[True, ['up'], True] 保存=[True, ['up'], True]
@@ -117,5 +116,5 @@ OK 機能 webkit 1280 4択 今=[4, 'true', 'ご経験と年収をうかがい、
 OK 機能 webkit 1280 計測 今=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth'] 保存=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth']
 OK 機能 webkit 1280 エラー 今=[] 保存=[]
 OK 押せるか webkit 1280 部品 223 押した 33 変化あり 30 かぶり [] 違い [] エラー []
-OK 見た目 webkit 1280 高さ 20993/20993 はみ出し 0 比較 1610 消えた [] 違い 0
+OK 見た目 webkit 1280 高さ 21074/21074 はみ出し 0 比較 1611 消えた [] 違い 0
 結果 すべてOK

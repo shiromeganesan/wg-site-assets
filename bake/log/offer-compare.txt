@@ -17,7 +17,6 @@ No VM guests are running outdated hypervisor (qemu) binaries on this host.
 Running kernel seems to be up-to-date.
 
 Restarting services...
- systemctl restart packagekit.service
 
 Service restarts being deferred:
  systemctl restart hosted-compute-agent.service
@@ -29,7 +28,7 @@ No user sessions are running outdated binaries.
 No VM guests are running outdated hypervisor (qemu) binaries on this host.
 func 63 KB / mz.js 225 KB
 いいね 10
-c-pc 189 KB gz 36 keys 2 hc ['wg-fh0']
+c-pc 190 KB gz 36 keys 2 hc ['wg-fh0']
 w-sp 196 KB gz 37 keys 4 hc ['wg-fh0', 'wgjbr']
 w-pc 194 KB gz 37 keys 2 hc ['wg-fh0', 'wgjbr']
 c-sp 191 KB gz 36 keys 4 hc ['wg-fh0']
@@ -38,7 +37,7 @@ c-sp 191 KB gz 36 keys 4 hc ['wg-fh0']
 700 54 KB
 lite.js 141 KB
 OK ちらつき chromium 390  保存方式=1 コマ=360 検知=1 変化=[]
-OK ちらつき chromium 390 書体遅れ 保存方式=1 コマ=541 検知=1 変化=[]
+OK ちらつき chromium 390 書体遅れ 保存方式=1 コマ=539 検知=1 変化=[]
 OK メニューの＋ chromium 390 今 [True, False, True, False, True, False, True, False]
 OK 自己診断のボタン chromium 390 今
 OK メニューの＋ chromium 390 保存 [True, False, True, False, True, False, True, False]
@@ -57,9 +56,9 @@ OK 機能 chromium 390 4択 今=[4, 'true', '転職は前提にしません。�
 OK 機能 chromium 390 計測 今=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth'] 保存=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth']
 OK 機能 chromium 390 エラー 今=[] 保存=[]
 OK 押せるか chromium 390 部品 194 押した 17 変化あり 15 かぶり [] 違い [] エラー []
-OK 見た目 chromium 390 高さ 22550/22550 はみ出し 0 比較 883 消えた [] 違い 0
-OK ちらつき chromium 1280  保存方式=1 コマ=360 検知=1 変化=[]
-OK ちらつき chromium 1280 書体遅れ 保存方式=1 コマ=540 検知=1 変化=[]
+OK 見た目 chromium 390 高さ 22668/22668 はみ出し 0 比較 880 消えた [] 違い 0
+OK ちらつき chromium 1280  保存方式=1 コマ=358 検知=1 変化=[]
+OK ちらつき chromium 1280 書体遅れ 保存方式=1 コマ=539 検知=1 変化=[]
 OK 自己診断のボタン chromium 1280 今
 OK 自己診断のボタン chromium 1280 保存
 OK 機能 chromium 1280 いいね 今=[True, ['up'], True] 保存=[True, ['up'], True]
@@ -75,11 +74,11 @@ OK 機能 chromium 1280 4択 今=[4, 'true', '転職は前提にしません。�
 OK 機能 chromium 1280 計測 今=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth'] 保存=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth']
 OK 機能 chromium 1280 エラー 今=[] 保存=[]
 OK 押せるか chromium 1280 部品 194 押した 21 変化あり 18 かぶり [] 違い [] エラー []
-OK 見た目 chromium 1280 高さ 15996/15996 はみ出し 0 比較 883 消えた [] 違い 0
-OK 速さ 390 今 2012ms 保存 1002ms（上限 2000ms）
-OK 速さ 1280 今 1483ms 保存 787ms（上限 2000ms）
-OK ちらつき webkit 390  保存方式=1 コマ=299 検知=1 変化=[]
-OK ちらつき webkit 390 書体遅れ 保存方式=1 コマ=514 検知=1 変化=[]
+OK 見た目 chromium 1280 高さ 16087/16087 はみ出し 0 比較 880 消えた [] 違い 0
+OK 速さ 390 今 2933ms 保存 1430ms（上限 2000ms）
+OK 速さ 1280 今 1941ms 保存 1086ms（上限 2000ms）
+OK ちらつき webkit 390  保存方式=1 コマ=262 検知=1 変化=[]
+OK ちらつき webkit 390 書体遅れ 保存方式=1 コマ=504 検知=1 変化=[]
 OK メニューの＋ webkit 390 今 [True, False, True, False, True, False, True, False]
 OK 自己診断のボタン webkit 390 今
 OK メニューの＋ webkit 390 保存 [True, False, True, False, True, False, True, False]
@@ -98,9 +97,9 @@ OK 機能 webkit 390 4択 今=[4, 'true', '転職は前提にしません。い�
 OK 機能 webkit 390 計測 今=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth'] 保存=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth']
 OK 機能 webkit 390 エラー 今=[] 保存=[]
 OK 押せるか webkit 390 部品 194 押した 17 変化あり 15 かぶり [] 違い [] エラー []
-OK 見た目 webkit 390 高さ 22549/22549 はみ出し 0 比較 883 消えた [] 違い 0
-OK ちらつき webkit 1280  保存方式=1 コマ=338 検知=1 変化=[]
-OK ちらつき webkit 1280 書体遅れ 保存方式=1 コマ=516 検知=1 変化=[]
+OK 見た目 webkit 390 高さ 22667/22667 はみ出し 0 比較 880 消えた [] 違い 0
+OK ちらつき webkit 1280  保存方式=1 コマ=322 検知=1 変化=[]
+OK ちらつき webkit 1280 書体遅れ 保存方式=1 コマ=504 検知=1 変化=[]
 OK 自己診断のボタン webkit 1280 今
 OK 自己診断のボタン webkit 1280 保存
 OK 機能 webkit 1280 いいね 今=[True, ['up'], True] 保存=[True, ['up'], True]
@@ -116,5 +115,5 @@ OK 機能 webkit 1280 4択 今=[4, 'true', '転職は前提にしません。い
 OK 機能 webkit 1280 計測 今=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth'] 保存=['magazine_like', 'magazine_mid_choice', 'magazine_mid_cta_click', 'magazine_read_depth']
 OK 機能 webkit 1280 エラー 今=[] 保存=[]
 OK 押せるか webkit 1280 部品 194 押した 21 変化あり 18 かぶり [] 違い [] エラー []
-OK 見た目 webkit 1280 高さ 16027/16027 はみ出し 0 比較 883 消えた [] 違い 0
+OK 見た目 webkit 1280 高さ 16118/16118 はみ出し 0 比較 880 消えた ['SPAN||主な6職種#1'] 違い 0
 結果 すべてOK
